@@ -48,6 +48,225 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "projectGridFull",
+      "name": "Project Grid — Full",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Full row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "project_1": {
+          "type": "Link",
+          "config": {
+            "label": "Project 1",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "projectGridDouble",
+      "name": "Project Grid — Double",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Double row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "project_1": {
+          "type": "Link",
+          "config": {
+            "label": "Project 1",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        },
+        "project_2": {
+          "type": "Link",
+          "config": {
+            "label": "Project 2",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "projectGridTriple",
+      "name": "Project Grid — Triple",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Triple row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "project_1": {
+          "type": "Link",
+          "config": {
+            "label": "Project 1",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        },
+        "project_2": {
+          "type": "Link",
+          "config": {
+            "label": "Project 2",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        },
+        "project_3": {
+          "type": "Link",
+          "config": {
+            "label": "Project 3",
+            "select": "document",
+            "repeat": false,
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "thumbnail",
+                  "feature_media"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }

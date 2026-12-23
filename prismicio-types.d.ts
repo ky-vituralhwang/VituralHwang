@@ -1638,7 +1638,11 @@ export type ProjectListingSliceDefault = prismic.SharedSliceVariation<
 /**
  * Slice variation for *ProjectListing*
  */
-type ProjectListingSliceVariation = ProjectListingSliceDefault;
+type ProjectListingSliceVariation =
+  | prismic.SharedSliceVariation<"projectGridFull", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; project_1: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; }, never>
+  | prismic.SharedSliceVariation<"projectGridDouble", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; project_1: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; project_2: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; }, never>
+  | prismic.SharedSliceVariation<"projectGridTriple", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; project_1: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; project_2: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; project_3: ProjectListingSliceDefaultPrimaryFeatureProjectsItem["project"]; }, never>
+  | ProjectListingSliceDefault;
 
 /**
  * ProjectListing Shared Slice
@@ -2605,6 +2609,9 @@ export type ProjectSliceSliceVisualReferences = prismic.SharedSliceVariation<
  * Slice variation for *ProjectSlice*
  */
 type ProjectSliceSliceVariation =
+  | prismic.SharedSliceVariation<"mediaGridFull", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; }, never>
+  | prismic.SharedSliceVariation<"mediaGridDouble", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; media_2: prismic.LinkToMediaField; }, never>
+  | prismic.SharedSliceVariation<"mediaGridTriple", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; media_2: prismic.LinkToMediaField; media_3: prismic.LinkToMediaField; }, never>
   | ProjectSliceSliceDefault
   | ProjectSliceSliceSingleImage
   | ProjectSliceSliceListImage

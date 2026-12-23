@@ -1,6 +1,7 @@
 
 'use client';
 
+import gridStyle from '@/modules/PortfolioGrid/style.module.scss';
 import { isEmpty } from 'lodash';
 import style from './style.module.scss'
 import ProjectItem from './Item';
@@ -10,7 +11,7 @@ import gsap from 'gsap';
 import { useDesktopMatch } from '@/hooks/useMediaQuery';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const ProjectListing = ({ slice }: any) => {
+const ProjectListing = ({ slice, grid = false }: any) => {
     const { feature_projects } = slice?.primary || {};
 
     const container = useRef<HTMLElement>(null);
@@ -154,7 +155,8 @@ const ProjectListing = ({ slice }: any) => {
 
     return (
         <section
-            className={style.projectList}
+            className={grid ? gridStyle.projects : style.projectList}
+            style={grid ? {"--tile-ratio": feature_projects[0].aspect_ratio} as React.CSSProperties : undefined}
             data-slice-type={slice.slice_type}
             data-slice-variation={slice.variation}
             ref={container}
