@@ -647,6 +647,34 @@
       "docURL": "",
       "imageUrl": "",
       "primary": {
+        "section_title": {
+          "type": "Text",
+          "config": {
+            "label": "Section Title (optional)",
+            "placeholder": "Creative DNA"
+          }
+        },
+        "column_1_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Column 1 Heading (optional)",
+            "placeholder": "Reference"
+          }
+        },
+        "column_2_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Column 2 Heading (optional)",
+            "placeholder": "What I drew from it"
+          }
+        },
+        "column_3_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Column 3 Heading (optional)",
+            "placeholder": "Creative function"
+          }
+        },
         "intro": {
           "type": "StructuredText",
           "config": {

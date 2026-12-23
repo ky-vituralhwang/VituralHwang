@@ -2570,6 +2570,10 @@ export interface ProjectSliceSliceCreativeDnaPrimaryRowsItem {
 }
 
 export interface ProjectSliceSliceCreativeDnaPrimary {
+  section_title: prismic.KeyTextField;
+  column_1_heading: prismic.KeyTextField;
+  column_2_heading: prismic.KeyTextField;
+  column_3_heading: prismic.KeyTextField;
   intro: prismic.RichTextField;
   rows: prismic.GroupField<Simplify<ProjectSliceSliceCreativeDnaPrimaryRowsItem>>;
 }
