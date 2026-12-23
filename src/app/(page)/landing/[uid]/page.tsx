@@ -30,7 +30,8 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
     const isTextColorFilled = isFilled.color(text_color)
 
     const wrapperStyle = {
-        ...(isBackgroundColorFilled && { backgroundColor: background_color }),
+        backgroundColor: isBackgroundColorFilled ? background_color : "#090a0b",
+        color: "#eee",
         ...(isTextColorFilled && { color: text_color }),
     } as React.CSSProperties
 
@@ -45,6 +46,7 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
                 <SliceZone
                     slices={page.data.slices}
                     components={components}
+                    context={{ landing: true }}
                 />
             </div>
 

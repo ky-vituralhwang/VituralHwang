@@ -1,61 +1,30 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Content, isFilled } from "@prismicio/client";
+import s from "./style.module.scss";
 
+type HeroData = Content.LandingPageDocument["data"] & {
+  client_name?: string | null;
+  intro?: string | null;
+};
 
-import TypoDisplay from '@/components/Typo/Display';
-import style from './style.module.scss';
-import ImagePlaceholder from '@/base/Image';
-import Link from 'next/link';
-import { isEmpty } from 'lodash';
-import { isFilled } from '@prismicio/client';
-
-
-const LandingHeroModule = ({ data }: any) => {
-    const { label_big_text, image_under_title, profile_link_url } = data || {};
-    const { url } = profile_link_url || {};
-
-
-    const title = (!isEmpty(url)) ? (
-        <Link
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={style.landingHero__title}
-        >
-            <TypoDisplay
-                tag="h1"
-                size={90}
-                className={style.landingHero__title}
-            >
-                {label_big_text}
-            </TypoDisplay>
-        </Link>
-    ) : (
-        <TypoDisplay
-            tag="h1"
-            size={90}
-            className={style.landingHero__title}
-        >
-            {label_big_text}
-        </TypoDisplay>
-    )
-
-    return (
-        <section className={style.landingHero}>
-            <div className="container grid">
-                {title}
-                {isFilled.image(image_under_title) && (
-                    <div className={style.landingHero__image}>
-                        <ImagePlaceholder
-                            src={image_under_title.url}
-                            alt={image_under_title.alt ?? undefined}
-                            dimensions={image_under_title.dimensions}
-                            optimized={false}
-                        />
-                    </div>
-                )}
-            </div>
-        </section>
-    )
+export default function LandingHero({data}: {data: HeroData}) {
+  const {client_name, intro, profile_link_url, label_big_text, image_under_title: image} = data;
+  const profile = isFilled.link(profile_link_url) && profile_link_url.url;
+  return (
+    <section className={s.hero}>
+      <div className={s.brand}>
+        <strong>Hoang Anh Ky</strong>
+        <Link href={profile || "/about"}>About me</Link>
+      </div>
+      <div className={s.intro}>
+        <div>
+          <small>{client_name ? "Selected work for " + client_name : "Selected work"}</small>
+          <h1>{label_big_text || "Hoang Anh Ky"}</h1>
+        </div>
+        {intro && <p>{intro}</p>}
+      </div>
+      {isFilled.image(image) && <Image unoptimized src={image.url} alt={image.alt || ""} {...image.dimensions} />}
+    </section>
+  );
 }
-
-
-export default LandingHeroModule;

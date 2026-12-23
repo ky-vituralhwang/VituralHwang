@@ -6,6 +6,9 @@ import { NextConfig } from "next";
 const nextConfig:NextConfig = async () => {
     return {
         reactStrictMode: false,
+        async rewrites() {
+            return [{ source: "/landing", destination: "/selection/index.html" }];
+        },
         experimental: {
           scrollRestoration: true,
         },

@@ -25,6 +25,8 @@
             "label": "List",
             "repeat": true,
             "fields": {
+              "project_title": {"type": "Text", "config": {"label": "Project Title"}},
+              "project_note": {"type": "Text", "config": {"label": "Project Note"}},
               "asset": {
                 "type": "Link",
                 "config": {

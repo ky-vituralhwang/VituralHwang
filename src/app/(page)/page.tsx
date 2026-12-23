@@ -1,3 +1,4 @@
+import PortfolioFooter from "@/components/PortfolioFooter";
 
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
@@ -22,6 +23,7 @@ const HomePage = async () => {
   return (
     <MainLayout>
       <SliceZone slices={page.data.slices} components={components} />
+      <PortfolioFooter />
     </MainLayout>
   )
 }
