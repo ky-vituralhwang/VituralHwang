@@ -1,3 +1,4 @@
+import { Content, asLink } from "@prismicio/client";
 import s from "./style.module.scss";
 
 const features = [
@@ -7,13 +8,20 @@ const features = [
   ["View the post on Instagram", "", "https://www.instagram.com/p/DW1Vw3mD-Ti/"],
 ];
 
-export default function FilmFeatures() {
+type Data = Content.ProjectSliceSliceFilmFeatures["primary"];
+
+export default function FilmFeatures({data}: {data?: Data}) {
+  const links = data ? data.links.flatMap(row => {
+    const url = asLink(row.destination);
+    return url && row.title ? [[row.title, row.caption, url]] : [];
+  }) : features;
+  if (!links.length) return null;
   return (
     <section className={s.features}>
-      <h2>Film &amp; features</h2>
+      <h2>{data?.heading || "Film & features"}</h2>
       <div>
-        {features.map(([title,caption,url]) => (
-          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+        {links.map(([title,caption,url],i) => (
+          <a key={i} href={url || undefined} target="_blank" rel="noopener noreferrer">
             <span>{title}{caption && <small>{caption}</small>}</span>
             <span aria-hidden="true">↗</span>
           </a>

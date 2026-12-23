@@ -39,6 +39,10 @@ export const routes: Route[] = [
     path: '/vituralight',
   },
   {
+    type: 'landing_page',
+    path: '/landing/:uid',
+  },
+  {
     type: 'project',
     path: '/work/:uid',
   },

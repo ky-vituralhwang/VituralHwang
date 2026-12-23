@@ -43,6 +43,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     const isYuki = uid === "yuki-chiba-vn-style"
     const slices = isYuki ? migrateYuki(page.data.slices) : page.data.slices
     // Group only the original Yuki links. Keep the article clip and wrap footage.
+    const hasFeatures = slices.some(s => s.variation === "filmFeatures")
     const featureIndex = isYuki ? slices.findIndex(s => s.variation === "embedVideo" &&
         JSON.stringify(s.primary).includes("9oWrhPcUZ1Y")) : -1
     const retained = (slice: typeof slices[number]) => {
@@ -55,7 +56,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     }
     const wrapperStyle = {
         ...(isBackgroundColorFilled && { backgroundColor: background_color }),
-        ...(isYuki && { backgroundColor: "#090a0b" }),
+        ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "#090a0b" }),
         ...(isTextColorFilled && { color: text_color }),
         ...(isSecondaryTextColorFilled && { "--secondary-text-color": secondary_text_color }),
     } as React.CSSProperties;
@@ -70,7 +71,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                     {featureIndex < 0 ? <SliceZone slices={slices} components={components} /> : (
                         <>
                             <SliceZone slices={slices.slice(0,featureIndex).filter(retained)} components={components} />
-                            <FilmFeatures />
+                            {!hasFeatures && <FilmFeatures />}
                             <SliceZone slices={slices.slice(featureIndex+1).filter(retained)} components={components} />
                         </>
                     )}

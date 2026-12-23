@@ -22,15 +22,43 @@
         "list": {
           "type": "Group",
           "config": {
-            "label": "List",
+            "label": "Projects and media",
             "repeat": true,
             "fields": {
-              "project_title": {"type": "Text", "config": {"label": "Project Title"}},
-              "project_note": {"type": "Text", "config": {"label": "Project Note"}},
+              "project": {
+                "type": "Link",
+                "config": {
+                  "label": "Project",
+                  "select": "document",
+                  "repeat": false,
+                  "customtypes": [
+                    {
+                      "id": "project",
+                      "fields": [
+                        "title",
+                        "work_detail_image",
+                        "thumbnail"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "project_title": {
+                "type": "Text",
+                "config": {
+                  "label": "Project Title"
+                }
+              },
+              "project_note": {
+                "type": "Text",
+                "config": {
+                  "label": "Project Note"
+                }
+              },
               "asset": {
                 "type": "Link",
                 "config": {
-                  "label": "Asset",
+                  "label": "Image or video override",
                   "placeholder": "",
                   "select": "media",
                   "allowText": false
@@ -48,6 +76,12 @@
                 }
               }
             }
+          }
+        },
+        "link_label": {
+          "type": "Text",
+          "config": {
+            "label": "Link Label"
           }
         }
       },

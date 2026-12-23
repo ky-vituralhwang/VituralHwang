@@ -337,8 +337,175 @@
                   "label": "Image",
                   "thumbnails": []
                 }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
               }
             }
+          }
+        },
+        "quote_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Quote Heading"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "filmFeatures",
+      "name": "Film & features",
+      "version": "initial",
+      "description": "External links",
+      "docURL": "",
+      "imageUrl": "",
+      "items": {},
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption"
+                }
+              },
+              "destination": {
+                "type": "Link",
+                "config": {
+                  "label": "Destination",
+                  "select": "web",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "technicalBreakdown",
+      "name": "Technical Breakdown",
+      "description": "Steps grouped by chapter",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "accent": {
+          "type": "Text",
+          "config": {
+            "label": "Accent"
+          }
+        },
+        "quote": {
+          "type": "Text",
+          "config": {
+            "label": "Quote"
+          }
+        },
+        "credit": {
+          "type": "Text",
+          "config": {
+            "label": "Credit"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Steps",
+            "repeat": true,
+            "fields": {
+              "chapter": {
+                "type": "Text",
+                "config": {
+                  "label": "Chapter (repeat the same name to group steps)"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description"
+                }
+              },
+              "highlight": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlight"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "thumbnails": []
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        },
+        "quote_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Quote Heading"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
           }
         }
       },

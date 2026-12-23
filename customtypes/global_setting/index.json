@@ -37,6 +37,44 @@
         },
         "type": "Image"
       }
+    },
+    "Footer": {
+      "display_name": {
+        "type": "Text",
+        "config": {
+          "label": "Display Name"
+        }
+      },
+      "role": {
+        "type": "Text",
+        "config": {
+          "label": "Role"
+        }
+      },
+      "email": {
+        "type": "Text",
+        "config": {
+          "label": "Email"
+        }
+      },
+      "contact_cta": {
+        "type": "Text",
+        "config": {
+          "label": "Contact Cta"
+        }
+      },
+      "wordmark": {
+        "type": "Text",
+        "config": {
+          "label": "Wordmark"
+        }
+      },
+      "rights": {
+        "type": "Text",
+        "config": {
+          "label": "Rights"
+        }
+      }
     }
   },
   "label": "Global Setting",

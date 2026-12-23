@@ -12,7 +12,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ uid: any 
     const { uid } = await params;
 
     const client = createClient();
-    const page =  await client.getByUID('landing_page', uid).catch(() => notFound());
+    const page =  await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
 
     return generateSEO(page);
 }
@@ -22,7 +22,7 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
     const { uid } = await params;
 
     const client = createClient();
-    const page = await client.getByUID('landing_page', uid).catch(() => notFound());
+    const page = await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
 
     const { background_color, text_color } = page.data;
 

@@ -4,27 +4,33 @@ import { Content, isFilled } from "@prismicio/client";
 import s from "./style.module.scss";
 
 type Grid = Content.LandingPageBodySlice;
-type Card = Grid["primary"]["list"][number] & {
-  project_title?: string | null;
-  project_note?: string | null;
-};
-
 export default function SelectionGrid({slice}: {slice: Grid}) {
-  const cards: Card[] = slice.primary.list;
+  const {list, link_label} = slice.primary;
+  const cards = list.flatMap(({project, asset, link_url, project_title, project_note}) => {
+    const linked = project && isFilled.contentRelationship(project) && !project.isBroken ? project : null;
+    // Older landing pages use Link URL as their project relationship.
+    const legacy = link_url?.link_type === "Document" && isFilled.link(link_url) && !link_url.isBroken &&
+      link_url.type === "project" ? link_url : null;
+    const data = linked?.data || (legacy?.data as Partial<Content.ProjectDocument["data"]> | undefined);
+    const media = isFilled.linkToMedia(asset) ? asset : null;
+    const src = media?.url || data?.work_detail_image?.url || data?.thumbnail?.url;
+    if (!src) return [];
+    const href = linked?.url || (isFilled.link(link_url) && link_url.url) ||
+      (linked?.uid ? "/work/" + linked.uid : null);
+    const slug = href?.split("/work/")[1]?.split(/[?#]/)[0];
+    const title = project_title || data?.title || slug?.replace(/-/g, " ") || "";
+    return [{src, href, title, project_note, video: media?.kind === "file"}];
+  });
   return (
     <section className={s.grid} style={{gridTemplateColumns: slice.primary.number_of_columns === 1 ? "100%" : undefined}}>
-      {cards.map(({asset,link_url,project_title,project_note},i) => {
-        if (!isFilled.linkToMedia(asset)) return null;
-        const href = isFilled.link(link_url) ? link_url.url : null;
-        const project = href?.split("/work/")[1]?.split(/[?#]/)[0];
-        const title = project_title || project?.replace(/-/g," ") || "";
+      {cards.map(({src,href,title,video,project_note},i) => {
         const media = <>
           <figure>
-            {asset.kind === "image" ?
-              <Image unoptimized fill src={asset.url} alt={title}/> :
-              <video src={asset.url} muted playsInline loop autoPlay preload="metadata" aria-label={title || "Project video"} />}
+            {!video ?
+              <Image unoptimized fill src={src} alt={title}/> :
+              <video src={src} muted playsInline loop autoPlay preload="metadata" aria-label={title || "Project video"} />}
           </figure>
-          {(title || href) && <div><h2>{title}</h2>{href && <span>View project</span>}</div>}
+          {(title || href) && <div><h2>{title}</h2>{href && <span>{link_label || "View project"}</span>}</div>}
         </>;
         return <article key={i}>
           {href ? <Link href={href}>{media}</Link> : media}
