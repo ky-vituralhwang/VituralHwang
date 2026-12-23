@@ -2563,6 +2563,23 @@ export type ProjectSliceSliceAdditionalChapter = prismic.SharedSliceVariation<
   never
 >;
 
+export interface ProjectSliceSliceVisualReferencesPrimaryReferencesItem {
+  image: prismic.ImageField;
+  title: prismic.KeyTextField;
+  caption: prismic.KeyTextField;
+}
+
+export interface ProjectSliceSliceVisualReferencesPrimary {
+  columns: prismic.SelectField<"2" | "3">;
+  references: prismic.GroupField<Simplify<ProjectSliceSliceVisualReferencesPrimaryReferencesItem>>;
+}
+
+export type ProjectSliceSliceVisualReferences = prismic.SharedSliceVariation<
+  "visualReferences",
+  Simplify<ProjectSliceSliceVisualReferencesPrimary>,
+  never
+>;
+
 /**
  * Slice variation for *ProjectSlice*
  */
@@ -2581,7 +2598,8 @@ type ProjectSliceSliceVariation =
   | ProjectSliceSliceTechnicalBreakdown
   | ProjectSliceSliceEditorialText
   | ProjectSliceSliceDivider
-  | ProjectSliceSliceAdditionalChapter;
+  | ProjectSliceSliceAdditionalChapter
+  | ProjectSliceSliceVisualReferences;
 
 /**
  * ProjectSlice Shared Slice
@@ -3242,6 +3260,9 @@ declare module "@prismicio/client" {
       ProjectSliceSliceEditorialText,
       ProjectSliceSliceDivider,
       ProjectSliceSliceAdditionalChapter,
+      ProjectSliceSliceVisualReferences,
+      ProjectSliceSliceVisualReferencesPrimary,
+      ProjectSliceSliceVisualReferencesPrimaryReferencesItem,
       SpacingSlice,
       SpacingSliceDefaultPrimary,
       SpacingSliceVariation,

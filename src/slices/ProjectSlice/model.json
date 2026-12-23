@@ -587,6 +587,57 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "visualReferences",
+      "name": "Visual References",
+      "description": "Independent visual reference gallery (up to 9 images). Place below Creative DNA or elsewhere.",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "columns": {
+          "type": "Select",
+          "config": {
+            "label": "Columns on desktop",
+            "options": [
+              "2",
+              "3"
+            ],
+            "default_value": "3"
+          }
+        },
+        "references": {
+          "type": "Group",
+          "config": {
+            "label": "References (up to 9 images)",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title (optional)"
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption (optional)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }
