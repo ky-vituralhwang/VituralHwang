@@ -268,6 +268,325 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "interactiveBreakdown",
+      "name": "Interactive Breakdown",
+      "description": "Shot development",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "accent": {
+          "type": "Text",
+          "config": {
+            "label": "Accent"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Slides (up to 7 with an image or video)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description"
+                }
+              },
+              "highlight": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlight"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "thumbnails": []
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "filmFeatures",
+      "name": "Film & features",
+      "version": "initial",
+      "description": "External links",
+      "docURL": "",
+      "imageUrl": "",
+      "items": {},
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption"
+                }
+              },
+              "destination": {
+                "type": "Link",
+                "config": {
+                  "label": "Destination",
+                  "select": "web",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "technicalBreakdown",
+      "name": "Technical Breakdown",
+      "description": "Steps grouped by chapter",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "accent": {
+          "type": "Text",
+          "config": {
+            "label": "Accent"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
+          }
+        },
+        "chapter": {
+          "type": "Text",
+          "config": {
+            "label": "First chapter name (add up to 4 Additional Chapter slices directly below)"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Slides (up to 7 with an image or video)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description"
+                }
+              },
+              "highlight": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlight"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "thumbnails": []
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialText",
+      "name": "Editorial Text",
+      "description": "Editorial Text",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Content",
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Caption or credit (optional)"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "divider",
+      "name": "Divider",
+      "description": "Divider",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "spacing": {
+          "type": "Select",
+          "config": {
+            "label": "Extra space above and below",
+            "options": [
+              "None",
+              "Small",
+              "Large"
+            ],
+            "default_value": "None"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "additionalChapter",
+      "name": "Additional Chapter",
+      "description": "Place directly after Technical Breakdown or another chapter",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "chapter": {
+          "type": "Text",
+          "config": {
+            "label": "Chapter name (chapters 2–5)"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Slides (up to 7 with an image or video)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description"
+                }
+              },
+              "highlight": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlight"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "thumbnails": []
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }

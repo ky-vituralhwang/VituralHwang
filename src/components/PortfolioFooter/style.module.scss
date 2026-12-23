@@ -1,0 +1,60 @@
+.footer {
+  width:100%;
+  display:grid;
+  grid-template: auto 1fr auto / minmax(0,1fr);
+  align-items:center;
+  min-height:clamp(540px,94svh,1150px);
+  padding:clamp(32px,3vw,60px) 3vw 3vw;
+  gap:54px;
+  background:#090a0b;
+  color:#eee;
+  font-size:14px;
+  a:hover { text-decoration:underline; }
+}
+.contact {
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px clamp(70px,11vw,240px);
+  line-height:1.28;
+  small {display:block;font-size:13px;color:#999;margin-bottom:11px}
+}
+.signature {
+  display:grid;
+  align-items:center;
+  grid-template-columns:20px minmax(0,1fr) 20px;
+  gap:14px;
+  span {
+    justify-self:start;
+    white-space:nowrap;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-size:12px;
+    color:#aaa;
+    letter-spacing:.055em;
+    &:last-child {justify-self:end}
+  }
+  a {
+    text-align:center;
+    justify-self:center;
+    letter-spacing:.66em;
+    text-transform:uppercase;
+    text-wrap:balance;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    line-height:1.6;
+  }
+}
+.wordmark {
+  display:flex;
+  justify-content:space-between;
+  font-size:6.1vw;
+  line-height:1.05;
+  color:#999a9c;
+  font-weight:700;
+}
+@media(max-width:740px){
+  .footer {padding:32px 5% 36px;min-height:65svh}
+  .contact {column-gap:10%}
+  .signature span {font-size:10px}
+  .signature a {font-size:12px;letter-spacing:.29em}
+}

@@ -1,4 +1,8 @@
+import directorNote from "@/modules/WorkDetail/Editorial/yuki.json";
+import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
+import PortfolioFooter from "@/components/PortfolioFooter";
 
+import yuki from "@/modules/WorkDetail/Breakdown/yuki.json";
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
 import WorkdetailModule from "@/modules/WorkDetail";
@@ -31,25 +35,29 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
 
     const listProjects = listOrder.data.list_ortder_projects
 
-    const currentIndex = listProjects.findIndex((item: any) => item.project.id === page.id)
-    let nextIndex = 0
-
-    if (currentIndex === -1) {
-        nextIndex = 0
-    } else {
-        nextIndex = (currentIndex + 1) % listProjects.length
-    }
-
-    const nextProject = listProjects[nextIndex].project
-
     const { background_color, text_color, secondary_text_color } = page.data;
 
     const isBackgroundColorFilled = isFilled.color(background_color)
     const isTextColorFilled = isFilled.color(text_color)
     const isSecondaryTextColorFilled = isFilled.color(secondary_text_color)
 
+    const isYuki = uid === "yuki-chiba-vn-style"
+    const slices = isYuki ? migrateYuki(page.data.slices) : page.data.slices
+    // Group only the original Yuki links. Keep the article clip and wrap footage.
+    const hasFeatures = slices.some(s => s.variation === "filmFeatures")
+    const featureIndex = isYuki ? slices.findIndex(s => s.variation === "embedVideo" &&
+        JSON.stringify(s.primary).includes("9oWrhPcUZ1Y")) : -1
+    const retained = (slice: typeof slices[number]) => {
+        if (slice.variation === "detail") {
+            const rows = slice.primary.list_content
+            return rows.length !== 1 || !["Cinematography Breakdown", "Featuring on Article"].includes(rows[0].title || "")
+        }
+        return !["instagramBlock", "embedVideo"].includes(slice.variation) ||
+            !/DW1Vw3mD-Ti|Adv7hY3j-Kg/.test(JSON.stringify(slice.primary))
+    }
     const wrapperStyle = {
         ...(isBackgroundColorFilled && { backgroundColor: background_color }),
+        ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "#090a0b" }),
         ...(isTextColorFilled && { color: text_color }),
         ...(isSecondaryTextColorFilled && { "--secondary-text-color": secondary_text_color }),
     } as React.CSSProperties;
@@ -61,12 +69,50 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
             >
                 <WorkdetailModule data={page}/>
                 <WorkDetailSliceWrapper>
-                    <SliceZone slices={page.data.slices} components={components} />
+                    {featureIndex < 0 ? <SliceZone slices={slices} components={components} /> : (
+                        <>
+                            <SliceZone slices={slices.slice(0,featureIndex).filter(retained)} components={components} />
+                            {!hasFeatures && <FilmFeatures />}
+                            <SliceZone slices={slices.slice(featureIndex+1).filter(retained)} components={components} />
+                        </>
+                    )}
                 </WorkDetailSliceWrapper>
-                <NextProjectModule data={nextProject}/>
+                <NextProjectModule projects={listProjects} current={page.id}/>
             </div>
+            <PortfolioFooter />
         </MainLayout>
     )
 }
 
 export default WorkDetailPage
+
+// Bridge the existing document until the editor supplies a native breakdown.
+function migrateYuki<T extends { id: string; slice_type: string; variation?: string; primary: unknown }>(slices: T[]) {
+    const native = slices.some(s => s.variation === "interactiveBreakdown")
+    const old = slices.find(s => s.slice_type === "project_slice" &&
+        ["instagramBlock", "embedVideo"].includes(s.variation || "") &&
+        JSON.stringify(s.primary).includes("DW4BkbZkrsB"))
+    if (!old && !native) return slices
+    const hasEditorial = slices.some(s => s.variation === "editorialText")
+    const hasDivider = slices.some(s => s.variation === "divider")
+    return slices.flatMap((s): T[] => {
+        if (s === old) {
+            if (native) return []
+            const gallery = { ...s, variation: "interactiveBreakdown", primary: yuki }
+            if (hasEditorial) return [gallery]
+            // Preview the original layout only while the legacy embed is in use.
+            const note = { ...s, id: s.id + "-note", variation: "editorialText", primary: directorNote }
+            const rule = (side: string) => ({
+                ...s, id: s.id + side, variation: "divider", primary: { spacing: "None" }
+            })
+            return hasDivider ? [gallery, note] : [gallery, rule("-before"), note, rule("-after")]
+        }
+        if (s.variation !== "detail") return [s]
+        const data = s.primary as { big_title?: string; list_content?: {title?: string; description?: unknown[]}[] }
+        const legacy = (title?: string) => /^VFX Breakdown & Art Development$/i.test(title?.trim() || "")
+        const rows = data.list_content?.filter(row => !legacy(row.title) || row.description?.length)
+        if (!legacy(data.big_title) && rows?.length === data.list_content?.length) return [s]
+        const big_title = legacy(data.big_title) ? null : data.big_title
+        return big_title || rows?.length ? [{...s, primary: {...data, big_title, list_content: rows}}] : []
+    })
+}

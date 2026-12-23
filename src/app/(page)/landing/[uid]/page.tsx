@@ -1,3 +1,4 @@
+import PortfolioFooter from "@/components/PortfolioFooter";
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
 import { createClient } from "@/prismicio";
@@ -11,7 +12,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ uid: any 
     const { uid } = await params;
 
     const client = createClient();
-    const page =  await client.getByUID('landing_page', uid).catch(() => notFound());
+    const page =  await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
 
     return generateSEO(page);
 }
@@ -21,7 +22,7 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
     const { uid } = await params;
 
     const client = createClient();
-    const page = await client.getByUID('landing_page', uid).catch(() => notFound());
+    const page = await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
 
     const { background_color, text_color } = page.data;
 
@@ -29,7 +30,8 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
     const isTextColorFilled = isFilled.color(text_color)
 
     const wrapperStyle = {
-        ...(isBackgroundColorFilled && { backgroundColor: background_color }),
+        backgroundColor: isBackgroundColorFilled ? background_color : "#090a0b",
+        color: "#eee",
         ...(isTextColorFilled && { color: text_color }),
     } as React.CSSProperties
 
@@ -44,9 +46,11 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
                 <SliceZone
                     slices={page.data.slices}
                     components={components}
+                    context={{ landing: true }}
                 />
             </div>
 
+            <PortfolioFooter />
         </MainLayout>
     )
 }
