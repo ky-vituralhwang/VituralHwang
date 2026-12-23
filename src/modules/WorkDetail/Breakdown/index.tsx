@@ -47,11 +47,11 @@ export default function Breakdown({ data }: { data: BreakdownData }) {
   const active = chapter < names.length ? chapter : 0;
   const steps = chapters.get(names[active]) ?? [];
   const count = steps.length;
-  const [selected, select] = useState(grouped ? 0 : count - 1);
+  const [selected, select] = useState(0);
   const start = useRef<[number, number] | null>(null);
   const id = useId();
   if (!count) return null;
-  const index = selected >= 0 && selected < count ? selected : count - 1;
+  const index = selected >= 0 && selected < count ? selected : 0;
   const current = steps[index];
   function move(delta: number) {
     const next = index + delta;
