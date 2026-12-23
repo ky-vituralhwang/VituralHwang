@@ -295,18 +295,6 @@
             "label": "Accent"
           }
         },
-        "quote": {
-          "type": "Text",
-          "config": {
-            "label": "Quote"
-          }
-        },
-        "credit": {
-          "type": "Text",
-          "config": {
-            "label": "Credit"
-          }
-        },
         "steps": {
           "type": "Group",
           "config": {
@@ -347,12 +335,6 @@
                 }
               }
             }
-          }
-        },
-        "quote_heading": {
-          "type": "Text",
-          "config": {
-            "label": "Quote Heading"
           }
         },
         "intro": {
@@ -436,18 +418,6 @@
             "label": "Accent"
           }
         },
-        "quote": {
-          "type": "Text",
-          "config": {
-            "label": "Quote"
-          }
-        },
-        "credit": {
-          "type": "Text",
-          "config": {
-            "label": "Credit"
-          }
-        },
         "steps": {
           "type": "Group",
           "config": {
@@ -496,16 +466,64 @@
             }
           }
         },
-        "quote_heading": {
-          "type": "Text",
-          "config": {
-            "label": "Quote Heading"
-          }
-        },
         "intro": {
           "type": "Text",
           "config": {
             "label": "Introduction"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialText",
+      "name": "Editorial Text",
+      "description": "Editorial Text",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Content",
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "caption": {
+          "type": "Text",
+          "config": {
+            "label": "Caption or credit (optional)"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "divider",
+      "name": "Divider",
+      "description": "Divider",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "spacing": {
+          "type": "Select",
+          "config": {
+            "label": "Extra space above and below",
+            "options": [
+              "None",
+              "Small",
+              "Large"
+            ],
+            "default_value": "None"
           }
         }
       },

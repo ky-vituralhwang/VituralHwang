@@ -1,3 +1,4 @@
+import { EditorialText, Divider } from "@/modules/WorkDetail/Editorial";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
 import Breakdown from "@/modules/WorkDetail/Breakdown";
 import { FC } from "react";
@@ -25,6 +26,10 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice }) => {
   const { variation } = slice || {};
 
   switch (slice.variation) {
+    case "editorialText":
+      return <EditorialText data={slice.primary} />;
+    case "divider":
+      return <Divider spacing={slice.primary.spacing} />;
     case "technicalBreakdown":
     case "interactiveBreakdown":
       return <Breakdown data={slice.primary} />;

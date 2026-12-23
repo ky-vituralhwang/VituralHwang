@@ -2245,26 +2245,6 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimary {
   accent: prismic.KeyTextField;
 
   /**
-   * Quote field in *ProjectSlice → Interactive Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.interactiveBreakdown.primary.quote
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  quote: prismic.KeyTextField;
-
-  /**
-   * Credit field in *ProjectSlice → Interactive Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.interactiveBreakdown.primary.credit
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  credit: prismic.KeyTextField;
-
-  /**
    * Steps field in *ProjectSlice → Interactive Breakdown → Primary*
    *
    * - **Field Type**: Group
@@ -2275,16 +2255,6 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimary {
   steps: prismic.GroupField<
     Simplify<ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem>
   >;
-
-  /**
-   * Quote Heading field in *ProjectSlice → Interactive Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.interactiveBreakdown.primary.quote_heading
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  quote_heading: prismic.KeyTextField;
 
   /**
    * Introduction field in *ProjectSlice → Interactive Breakdown → Primary*
@@ -2386,26 +2356,6 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimary {
   accent: prismic.KeyTextField;
 
   /**
-   * Quote field in *ProjectSlice → Technical Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.technicalBreakdown.primary.quote
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  quote: prismic.KeyTextField;
-
-  /**
-   * Credit field in *ProjectSlice → Technical Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.technicalBreakdown.primary.credit
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  credit: prismic.KeyTextField;
-
-  /**
    * Steps field in *ProjectSlice → Technical Breakdown → Primary*
    *
    * - **Field Type**: Group
@@ -2416,16 +2366,6 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimary {
   steps: prismic.GroupField<
     Simplify<ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem>
   >;
-
-  /**
-   * Quote Heading field in *ProjectSlice → Technical Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.technicalBreakdown.primary.quote_heading
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  quote_heading: prismic.KeyTextField;
 
   /**
    * Introduction field in *ProjectSlice → Technical Breakdown → Primary*
@@ -2452,6 +2392,83 @@ export type ProjectSliceSliceTechnicalBreakdown = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *ProjectSlice → Editorial Text → Primary*
+ */
+export interface ProjectSliceSliceEditorialTextPrimary {
+  /**
+   * Heading field in *ProjectSlice → Editorial Text → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.editorialText.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  heading: prismic.KeyTextField;
+
+  /**
+   * Content field in *ProjectSlice → Editorial Text → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.editorialText.primary.body
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  body: prismic.RichTextField;
+
+  /**
+   * Caption or credit (optional) field in *ProjectSlice → Editorial Text → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.editorialText.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Editorial Text variation for ProjectSlice Slice
+ *
+ * - **API ID**: `editorialText`
+ * - **Description**: Editorial Text
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProjectSliceSliceEditorialText = prismic.SharedSliceVariation<
+  "editorialText",
+  Simplify<ProjectSliceSliceEditorialTextPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *ProjectSlice → Divider → Primary*
+ */
+export interface ProjectSliceSliceDividerPrimary {
+  /**
+   * Extra space above and below field in *ProjectSlice → Divider → Primary*
+   *
+   * - **Field Type**: Select
+   * - **Placeholder**: *None*
+   * - **Default Value**: None
+   * - **API ID Path**: project_slice.divider.primary.spacing
+   * - **Documentation**: https://prismic.io/docs/fields/select
+   */
+  spacing: prismic.SelectField<"None" | "Small" | "Large", "filled">;
+}
+
+/**
+ * Divider variation for ProjectSlice Slice
+ *
+ * - **API ID**: `divider`
+ * - **Description**: Divider
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProjectSliceSliceDivider = prismic.SharedSliceVariation<
+  "divider",
+  Simplify<ProjectSliceSliceDividerPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *ProjectSlice*
  */
 type ProjectSliceSliceVariation =
@@ -2466,7 +2483,9 @@ type ProjectSliceSliceVariation =
   | ProjectSliceSliceSplit2Col
   | ProjectSliceSliceInteractiveBreakdown
   | ProjectSliceSliceFilmFeatures
-  | ProjectSliceSliceTechnicalBreakdown;
+  | ProjectSliceSliceTechnicalBreakdown
+  | ProjectSliceSliceEditorialText
+  | ProjectSliceSliceDivider;
 
 /**
  * ProjectSlice Shared Slice
@@ -3107,6 +3126,8 @@ declare module "@prismicio/client" {
       ProjectSliceSliceFilmFeaturesPrimary,
       ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem,
       ProjectSliceSliceTechnicalBreakdownPrimary,
+      ProjectSliceSliceEditorialTextPrimary,
+      ProjectSliceSliceDividerPrimary,
       ProjectSliceSliceVariation,
       ProjectSliceSliceDefault,
       ProjectSliceSliceSingleImage,
@@ -3120,6 +3141,8 @@ declare module "@prismicio/client" {
       ProjectSliceSliceInteractiveBreakdown,
       ProjectSliceSliceFilmFeatures,
       ProjectSliceSliceTechnicalBreakdown,
+      ProjectSliceSliceEditorialText,
+      ProjectSliceSliceDivider,
       SpacingSlice,
       SpacingSliceDefaultPrimary,
       SpacingSliceVariation,

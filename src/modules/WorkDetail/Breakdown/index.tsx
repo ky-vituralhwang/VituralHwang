@@ -18,9 +18,6 @@ export type BreakdownData = {
   heading?: string | null;
   accent?: string | null;
   steps?: Step[];
-  quote_heading?: string | null;
-  quote?: string | null;
-  credit?: string | null;
 };
 
 function Copy({ step }: { step: Step }) {
@@ -123,10 +120,5 @@ export default function Breakdown({ data }: { data: BreakdownData }) {
         <h3>{current.title}</h3><Copy step={current}/>
       </div>
     </div>
-    {data.quote && <aside>
-      <h3>{data.quote_heading || "In the director’s words"}</h3>
-      <div>{data.quote.split("\n").map((q,i) => <blockquote key={i}>“{q}”</blockquote>)}
-      <cite>{data.credit}</cite></div>
-    </aside>}
   </section>;
 }

@@ -1,3 +1,4 @@
+import directorNote from "@/modules/WorkDetail/Editorial/yuki.json";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
 import PortfolioFooter from "@/components/PortfolioFooter";
 
@@ -86,16 +87,26 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
 export default WorkDetailPage
 
 // Bridge the existing document until the editor supplies a native breakdown.
-function migrateYuki<T extends { slice_type: string; variation?: string; primary: unknown }>(slices: T[]) {
+function migrateYuki<T extends { id: string; slice_type: string; variation?: string; primary: unknown }>(slices: T[]) {
     const native = slices.some(s => s.variation === "interactiveBreakdown")
     const old = slices.find(s => s.slice_type === "project_slice" &&
         ["instagramBlock", "embedVideo"].includes(s.variation || "") &&
         JSON.stringify(s.primary).includes("DW4BkbZkrsB"))
     if (!old && !native) return slices
+    const hasEditorial = slices.some(s => s.variation === "editorialText")
+    const hasDivider = slices.some(s => s.variation === "divider")
     return slices.flatMap((s): T[] => {
-        if (s === old) return native ? [] : [
-            { ...s, variation: "interactiveBreakdown", primary: yuki }
-        ]
+        if (s === old) {
+            if (native) return []
+            const gallery = { ...s, variation: "interactiveBreakdown", primary: yuki }
+            if (hasEditorial) return [gallery]
+            // Preview the original layout only while the legacy embed is in use.
+            const note = { ...s, id: s.id + "-note", variation: "editorialText", primary: directorNote }
+            const rule = (side: string) => ({
+                ...s, id: s.id + side, variation: "divider", primary: { spacing: "None" }
+            })
+            return hasDivider ? [gallery, note] : [gallery, rule("-before"), note, rule("-after")]
+        }
         if (s.variation !== "detail") return [s]
         const data = s.primary as { big_title?: string; list_content?: {title?: string; description?: unknown[]}[] }
         const legacy = (title?: string) => /^VFX Breakdown & Art Development$/i.test(title?.trim() || "")
