@@ -1,0 +1,37 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720">
+<defs>
+<g id="person" stroke="#24231f" stroke-width="4" stroke-linejoin="round">
+<path fill="#262522" d="M-120-220Q30-277 91-137L51-49 94 129Q21 234-115 223Z"/>
+<path fill="#dbcbb3" d="M23-34L118-43 130 62 31 61Q-8 16 23-34"/>
+<path fill="#141412" d="M102-69Q147-113 212-68L246 6 229 76Q162 107 104 62Z"/>
+<path fill="#e4d7c3" d="M130-56Q225-89 249-19L245 39Q222 89 141 62Q96 38 130-56Z"/>
+<path fill="#161614" d="M168-64Q196-78 218-50L214-16Q196 1 173-12ZM173 15Q190 2 214 18L216 56Q193 76 165 65Z"/>
+<path d="M193-12V12M187-2L163-9 164 5M144-15Q149-3 142 13" fill="none"/>
+<path fill="#faf6eb" d="M18-44Q-26 11 32 74L-6 94Q-76 4 0-62Z"/>
+</g>
+<g id="disc"><circle cx="2" cy="4" r="21" fill="#24231f" opacity=".22"/><circle r="20" stroke="#211f1b" stroke-width="3" fill="#ede3cf"/><circle r="16" stroke="#cabb9e" stroke-width="1.5" fill="none"/></g>
+<g id="cup" stroke="#27251f" stroke-width="3"><circle r="44" fill="#eae0c9"/><circle r="36" fill="#dbad60"/><circle r="29" fill="none"/><path d="M-18-14l18-10 10 18-18 9zM2 6l15-7 7 16-16 7z" fill="#f1d395"/></g>
+</defs>
+<rect width="1080" height="720" fill="#e8e3d7"/>
+<path d="M-10 45L451 720M70 0L557 720M1000 0L449 720M1080 55L567 720" stroke="#d6d0c4" stroke-width="15"/>
+<use xlink:href="#person" transform="translate(29 338) rotate(10)"/>
+<use xlink:href="#person" transform="translate(1040 338) rotate(175)"/>
+<use xlink:href="#person" transform="translate(551 -84) rotate(94) scale(.93)"/>
+<use xlink:href="#person" transform="translate(553 789) rotate(-94) scale(1.02)"/>
+<use xlink:href="#cup" x="174" y="560"/><use xlink:href="#cup" x="884" y="123"/>
+<rect x="284" y="62" width="508" height="564" stroke="#fffdf6" stroke-width="5" fill="#fffdf6" fill-opacity=".24"/>
+<g fill="none" stroke="#ae392b" stroke-width="3">
+<rect x="305" y="88" width="464" height="513"/>
+<path d="M305 145H769 M305 202H769 M305 259H769 M305 316H769 M305 373H769 M305 430H769 M305 487H769 M305 544H769 M363 88V316M421 88V316M479 88V316M537 88V316M595 88V316M653 88V316M711 88V316 M363 373V601M421 373V601M479 373V601M537 373V601M595 373V601M653 373V601M711 373V601 M479 88L595 202M595 88L479 202M479 487L595 601M595 487L479 601"/>
+</g>
+<use xlink:href="#disc" x="653" y="88"/>
+<use xlink:href="#disc" x="537" y="145"/>
+<use xlink:href="#disc" x="537" y="202"/>
+<use xlink:href="#disc" x="537" y="259"/>
+<use xlink:href="#disc" x="479" y="373"/>
+<use xlink:href="#disc" x="479" y="487"/>
+<use xlink:href="#disc" x="595" y="487"/>
+<use xlink:href="#disc" x="479" y="544"/>
+<use xlink:href="#disc" x="595" y="544"/>
+<use xlink:href="#disc" x="769" y="544"/>
+</svg>

@@ -1,3 +1,4 @@
+import Breakdown, { type BreakdownData } from "@/modules/WorkDetail/Breakdown";
 import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
@@ -21,6 +22,11 @@ export type ProjectSliceProps = SliceComponentProps<Content.ProjectSliceSlice>;
  */
 const ProjectSlice: FC<ProjectSliceProps> = ({ slice }) => {
   const { variation } = slice || {};
+
+  // Support the new variation before and after Slice Machine regenerates types.
+  if (String(variation) === "interactiveBreakdown") {
+    return <Breakdown data={slice.primary as BreakdownData} />;
+  }
 
   switch (variation) {
     case "singleImage":

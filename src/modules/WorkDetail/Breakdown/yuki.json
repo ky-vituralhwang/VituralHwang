@@ -1,0 +1,54 @@
+{
+  "label": "VFX & Art Direction Breakdown",
+  "heading": "From Animatic to",
+  "accent": "Hero Visual.",
+  "steps": [
+    {
+      "title": "The Director’s Animatic",
+      "image": {
+        "url": "/yuki/animatic.webp",
+        "alt": "Director’s animatic looking up from beneath the table at the players and their cards"
+      },
+      "description": "The director’s animatic placed the camera under the table, looking up. What I wanted to keep was the way we could see a card land and watch everyone react in the same frame.",
+      "highlight": ""
+    },
+    {
+      "title": "What If We Changed the Game?",
+      "image": {
+        "url": "/yuki/test.webp",
+        "alt": "The solid board fills the centre of the camera test, hiding the game"
+      },
+      "description": "We’d see people playing cards at Tết, but rarely on a Vietnamese sidewalk in the middle of an ordinary afternoon. So we switched to cờ tướng.\nDuring the recce, we held the board over the camera. It blocked two-thirds of the frame.",
+      "highlight": ""
+    },
+    {
+      "title": "Turning a Constraint Into a Creative Opportunity",
+      "image": {
+        "url": "/yuki/previs.webp",
+        "alt": "3D previs of a transparent board with the players visible behind the grid"
+      },
+      "description": "The board was blocking two-thirds of the frame. But it also gave me an idea.\nI proposed a custom transparent cờ tướng board and developed a 3D previs to show the team how it would work.\nThe very thing that had blocked our view now shaped the shot, while preserving the director’s original perspective.",
+      "highlight": ""
+    },
+    {
+      "title": "We Had the Shot. Almost.",
+      "image": {
+        "url": "/yuki/underside.svg",
+        "alt": "Diagram from below. Ten blank discs on a transparent cờ tướng board hide the identity of each piece."
+      },
+      "description": "Then I pictured the moment someone calls check. We’d see everyone react. Would we know why?\nWith the markings facing up, every piece looked like a blank disc from below. We could see the board, but we couldn’t read the game.",
+      "highlight": ""
+    },
+    {
+      "title": "The Home Run",
+      "image": {
+        "url": "/yuki/final.webp",
+        "alt": "Final shot with the same board position and the markings turned toward the camera"
+      },
+      "description": "I suggested turning the pieces face down for this shot. Now you could read the threat on the board and catch the players’ reactions in the same frame.",
+      "highlight": "The team chose this frame as the hero visual and used it for the video’s thumbnail."
+    }
+  ],
+  "quote": "My father taught my brother & I how to play when we were kids and having the opportunity to bring it back for this project just felt like a full circle moment.\n… @vituralhwang just exceeded all of our expectations",
+  "credit": "@davidvooo · Director, via Instagram Stories"
+}
