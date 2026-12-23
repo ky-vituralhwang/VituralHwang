@@ -32,14 +32,18 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
     case "creativeDna": {
+      const title = slice.primary.section_title?.trim() || "Creative DNA";
+      const column1 = slice.primary.column_1_heading?.trim() || "Reference";
+      const column2 = slice.primary.column_2_heading?.trim() || "What I drew from it";
+      const column3 = slice.primary.column_3_heading?.trim() || "Creative function";
       const intro = asText(slice.primary.intro, " ").trim();
       const rows = (slice.primary.rows ?? []).filter(row => row.reference?.trim()).slice(0, 9);
       return <section className={style.summary} id="creative-dna">
-        <h2>Creative DNA</h2>
+        <h2>{title}</h2>
         <div>
           {intro && <p>{intro}</p>}
-          <table aria-label="Creative DNA">
-            <thead><tr><th>Reference</th><th>What I drew from it</th><th>Creative function</th></tr></thead>
+          <table aria-label={title}>
+            <thead><tr><th>{column1}</th><th>{column2}</th><th>{column3}</th></tr></thead>
             <tbody>{rows.map((row, i) => <tr key={i}>
               <td>{row.reference}</td><td>{row.extraction}</td><td>{row.function}</td>
             </tr>)}</tbody>
