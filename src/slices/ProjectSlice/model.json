@@ -638,6 +638,53 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "creativeDna",
+      "name": "Creative DNA",
+      "description": "Creative DNA table with an optional introduction and up to 9 reference rows.",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction (optional)",
+            "placeholder": "",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": false
+          }
+        },
+        "rows": {
+          "type": "Group",
+          "config": {
+            "label": "Creative DNA rows (maximum 9)",
+            "repeat": true,
+            "fields": {
+              "reference": {
+                "type": "Text",
+                "config": {
+                  "label": "Reference"
+                }
+              },
+              "extraction": {
+                "type": "Text",
+                "config": {
+                  "label": "What I drew from it"
+                }
+              },
+              "function": {
+                "type": "Text",
+                "config": {
+                  "label": "Creative function"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }

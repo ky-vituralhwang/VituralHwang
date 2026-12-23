@@ -15,6 +15,7 @@ export default function WorkdetailModule({data}: {data: Content.ProjectDocument}
     for (const s of slices) {
         if (s.slice_type !== 'project_slice') continue
         const v = s.variation
+        if (v === 'creativeDna') links.set('creative-dna', 'Creative DNA')
         if (v === 'detail') {
             const name = s.primary.big_title?.trim()
             if (name === 'Creative DNA') links.set('creative-dna', name)

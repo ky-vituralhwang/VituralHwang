@@ -2563,6 +2563,23 @@ export type ProjectSliceSliceAdditionalChapter = prismic.SharedSliceVariation<
   never
 >;
 
+export interface ProjectSliceSliceCreativeDnaPrimaryRowsItem {
+  reference: prismic.KeyTextField;
+  extraction: prismic.KeyTextField;
+  function: prismic.KeyTextField;
+}
+
+export interface ProjectSliceSliceCreativeDnaPrimary {
+  intro: prismic.RichTextField;
+  rows: prismic.GroupField<Simplify<ProjectSliceSliceCreativeDnaPrimaryRowsItem>>;
+}
+
+export type ProjectSliceSliceCreativeDna = prismic.SharedSliceVariation<
+  "creativeDna",
+  Simplify<ProjectSliceSliceCreativeDnaPrimary>,
+  never
+>;
+
 export interface ProjectSliceSliceVisualReferencesPrimaryReferencesItem {
   image: prismic.ImageField;
   title: prismic.KeyTextField;
@@ -2599,7 +2616,8 @@ type ProjectSliceSliceVariation =
   | ProjectSliceSliceEditorialText
   | ProjectSliceSliceDivider
   | ProjectSliceSliceAdditionalChapter
-  | ProjectSliceSliceVisualReferences;
+  | ProjectSliceSliceVisualReferences
+  | ProjectSliceSliceCreativeDna;
 
 /**
  * ProjectSlice Shared Slice
@@ -3260,6 +3278,9 @@ declare module "@prismicio/client" {
       ProjectSliceSliceEditorialText,
       ProjectSliceSliceDivider,
       ProjectSliceSliceAdditionalChapter,
+      ProjectSliceSliceCreativeDna,
+      ProjectSliceSliceCreativeDnaPrimary,
+      ProjectSliceSliceCreativeDnaPrimaryRowsItem,
       ProjectSliceSliceVisualReferences,
       ProjectSliceSliceVisualReferencesPrimary,
       ProjectSliceSliceVisualReferencesPrimaryReferencesItem,
