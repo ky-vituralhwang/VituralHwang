@@ -28,11 +28,11 @@ export default function NextProjectModule({projects, current}: Props) {
     <nav className={s.neighbors} aria-label="Project navigation">
       {cards.map(item => (
         <Link href={item.href} key={item.id}>
-          {item === next ? "Next ›" : "‹ Previous"}
           <figure>
             {item.image && <Image unoptimized fill src={item.image} alt="" />}
             <strong>{item.title}</strong>
           </figure>
+          <span className={s.direction}>{item === next ? "Next ›" : "‹ Previous"}</span>
         </Link>
       ))}
     </nav>

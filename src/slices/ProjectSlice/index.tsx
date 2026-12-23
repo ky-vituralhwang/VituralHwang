@@ -2,6 +2,7 @@ import { asText } from "@prismicio/client";
 import style from "@/modules/WorkDetail/style.module.scss";
 import { EditorialText, Divider } from "@/modules/WorkDetail/Editorial";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
+import VisualReferences from "@/modules/WorkDetail/VisualReferences";
 import Breakdown from "@/modules/WorkDetail/Breakdown";
 import { FC } from "react";
 import { Content } from "@prismicio/client";
@@ -30,6 +31,8 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
   const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
+    case "visualReferences":
+      return <VisualReferences data={slice.primary} />;
     case "editorialText":
       return <EditorialText data={slice.primary} />;
     case "divider":
@@ -78,7 +81,7 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
             {rows.map(({label,lines},i) => !label && <p key={i}>{lines.join(" ")}</p>)}
             <table aria-label={title}>
               {dna && <thead><tr><th>Reference</th><th>What I drew from it</th><th>Creative function</th></tr></thead>}
-              <tbody>{rows.map(({label,lines},i) => label && <tr key={i}>
+              <tbody>{(dna ? rows.filter(row => row.label).slice(0, 9) : rows.filter(row => row.label)).map(({label,lines},i) => <tr key={i}>
                 <td>{label}</td><td>{dna ? lines[0] : lines.join(", ")}</td>
                 {dna && <td>{lines.slice(1).join(" ")}</td>}
               </tr>)}</tbody>
