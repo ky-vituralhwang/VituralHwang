@@ -1,3 +1,4 @@
+import PortfolioFooter from "@/components/PortfolioFooter";
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
 import { createClient } from "@/prismicio";
@@ -47,6 +48,7 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
                 />
             </div>
 
+            <PortfolioFooter />
         </MainLayout>
     )
 }

@@ -1,52 +1,40 @@
+import Image from "next/image";
+import Link from "next/link";
+import { isFilled } from "@prismicio/client";
+import type { Content } from "@prismicio/client";
+import s from "./style.module.scss";
 
+type Props = {
+  projects: Content.ListingOrderProjectDocument["data"]["list_ortder_projects"];
+  current: string;
+};
 
-import style from './style.module.scss';
-import cn from 'clsx';
-import TypoHeading from '@/components/Typo/Heading';
-import ImagePlaceholder from '@/base/Image';
-import Link from 'next/link';
-import TypoDisplay from '@/components/Typo/Display';
-
-const NextProjectModule = ( { data }: any) => {
-    const { url } = data || {};
-    const { title, work_detail_image, thumbnail } = data.data || {};
-    const image = work_detail_image || thumbnail;
-
-    return (
-        <section
-            className={style.nextProject}
-        >
-            <div className="container">
-                <TypoHeading
-                    tag="div"
-                    className={style.nextProject__label}
-                >
-                    Next Project
-                </TypoHeading>
-            </div>
-            <Link
-                className={style.nextProject__link}
-                href={url}
-            >
-                <div className={cn(style.nextProject__title, 'container')}>
-                    <TypoDisplay
-                        tag="p"
-                        size={90}
-                        className={style.nextProject__title__text}
-                    >
-                        {title}
-                    </TypoDisplay>
-                </div>
-                <ImagePlaceholder
-                    src={image?.url}
-                    alt={image?.alt}
-                    dimensions={image?.dimensions}
-                    optimized={false}
-                    className={style.nextProject__img}
-                />
-            </Link>
-        </section>
-    )
+export default function NextProjectModule({projects, current}: Props) {
+  const items = projects.flatMap(({project}) => {
+    if (!isFilled.contentRelationship(project) || project.isBroken || !project.url) return [];
+    const data = project.data;
+    return [{
+      id:project.id, href:project.url, title:data?.title || project.uid,
+      image:data?.work_detail_image?.url || data?.thumbnail?.url,
+    }];
+  });
+  const index = items.findIndex(item => item.id === current);
+  const n = items.length;
+  if (!n || (n === 1 && index === 0)) return null;
+  const next = items[(index+1)%n];
+  const previous = items[index < 0 ? n-1 : (index+n-1)%n];
+  const cards = previous.id === next.id ? [next] : [previous,next];
+  return (
+    <nav className={s.neighbors} aria-label="Project navigation">
+      {cards.map(item => (
+        <Link href={item.href} key={item.id}>
+          {item === next ? "Next ›" : "‹ Previous"}
+          <figure>
+            {item.image && <Image unoptimized fill src={item.image} alt="" />}
+            <strong>{item.title}</strong>
+          </figure>
+        </Link>
+      ))}
+    </nav>
+  );
 }
-
-export default NextProjectModule;
