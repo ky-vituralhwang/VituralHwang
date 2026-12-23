@@ -10,14 +10,14 @@ const features = [
 
 type Data = Content.ProjectSliceSliceFilmFeatures["primary"];
 
-export default function FilmFeatures({data}: {data?: Data}) {
+export default function FilmFeatures({data,anchor}: {data?: Data; anchor?: string}) {
   const links = data ? data.links.flatMap(row => {
     const url = asLink(row.destination);
     return url && row.title ? [[row.title, row.caption, url]] : [];
   }) : features;
   if (!links.length) return null;
   return (
-    <section className={s.features}>
+    <section id={anchor} className={s.features}>
       <h2>{data?.heading || "Film & features"}</h2>
       <div>
         {links.map(([title,caption,url],i) => (

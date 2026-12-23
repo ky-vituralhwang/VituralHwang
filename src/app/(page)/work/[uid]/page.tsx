@@ -1,3 +1,4 @@
+import detailStyle from "@/modules/WorkDetail/style.module.scss";
 import directorNote from "@/modules/WorkDetail/Editorial/yuki.json";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
 import PortfolioFooter from "@/components/PortfolioFooter";
@@ -65,6 +66,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     return (
         <MainLayout>
             <div
+                className={uid === "aib-uap-pr38" ? detailStyle.aib : undefined}
                 style={wrapperStyle}
             >
                 <WorkdetailModule data={page}/>
@@ -77,6 +79,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                         </>
                     )}
                 </WorkDetailSliceWrapper>
+                <div className={detailStyle.return}><a href="#project-top">Back to top ↑</a></div>
                 <NextProjectModule projects={listProjects} current={page.id}/>
             </div>
             <PortfolioFooter />
