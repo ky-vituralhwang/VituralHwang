@@ -298,7 +298,7 @@
         "steps": {
           "type": "Group",
           "config": {
-            "label": "Steps",
+            "label": "Slides (up to 7 with an image or video)",
             "repeat": true,
             "fields": {
               "title": {
@@ -418,18 +418,24 @@
             "label": "Accent"
           }
         },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
+          }
+        },
+        "chapter": {
+          "type": "Text",
+          "config": {
+            "label": "First chapter name (add up to 4 Additional Chapter slices directly below)"
+          }
+        },
         "steps": {
           "type": "Group",
           "config": {
-            "label": "Steps",
+            "label": "Slides (up to 7 with an image or video)",
             "repeat": true,
             "fields": {
-              "chapter": {
-                "type": "Text",
-                "config": {
-                  "label": "Chapter (repeat the same name to group steps)"
-                }
-              },
               "title": {
                 "type": "Text",
                 "config": {
@@ -464,12 +470,6 @@
                 }
               }
             }
-          }
-        },
-        "intro": {
-          "type": "Text",
-          "config": {
-            "label": "Introduction"
           }
         }
       },
@@ -524,6 +524,65 @@
               "Large"
             ],
             "default_value": "None"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "additionalChapter",
+      "name": "Additional Chapter",
+      "description": "Place directly after Technical Breakdown or another chapter",
+      "version": "initial",
+      "docURL": "",
+      "imageUrl": "",
+      "primary": {
+        "chapter": {
+          "type": "Text",
+          "config": {
+            "label": "Chapter name (chapters 2–5)"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Slides (up to 7 with an image or video)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description"
+                }
+              },
+              "highlight": {
+                "type": "Text",
+                "config": {
+                  "label": "Highlight"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "thumbnails": []
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Optional video (use image for poster)",
+                  "select": "media",
+                  "allowText": false
+                }
+              }
+            }
           }
         }
       },

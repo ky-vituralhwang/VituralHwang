@@ -22,7 +22,7 @@ export type ProjectSliceProps = SliceComponentProps<Content.ProjectSliceSlice>;
 /**
  * Component for "ProjectSlice" Slices.
  */
-const ProjectSlice: FC<ProjectSliceProps> = ({ slice }) => {
+const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const { variation } = slice || {};
 
   switch (slice.variation) {
@@ -31,6 +31,26 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice }) => {
     case "divider":
       return <Divider spacing={slice.primary.spacing} />;
     case "technicalBreakdown":
+    case "additionalChapter": {
+      const zone = slices as readonly Content.ProjectSliceSlice[];
+      const previous = zone[index - 1];
+      if (slice.variation === "additionalChapter" &&
+          (previous?.variation === "technicalBreakdown" || previous?.variation === "additionalChapter")) return null;
+      const sections = [slice.primary];
+      for (let i = index + 1; i < slices.length; i++) {
+        const next = zone[i];
+        if (next.variation !== "additionalChapter") break;
+        sections.push(next.primary);
+      }
+      const steps = sections.flatMap((section, i) =>
+        (section.steps ?? []).map(step => ({
+          ...step,
+          chapter: section.chapter?.trim() || `Chapter ${i + 1}`,
+          chapterIndex: i,
+        }))
+      );
+      return <Breakdown data={{ ...slice.primary, steps }} />;
+    }
     case "interactiveBreakdown":
       return <Breakdown data={slice.primary} />;
     case "filmFeatures":

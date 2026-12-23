@@ -23,7 +23,7 @@
 .frame { touch-action:pan-y pinch-zoom; }
 .strip {
   display:flex; gap:clamp(5px,.75vw,14px); margin-top:12px; overflow:auto;
-  button { flex:1 0 48px; opacity:.58; }
+  button { flex:1 1 0; min-width:0; min-height:36px; opacity:.58; }
   button:hover,button[aria-pressed=true] { opacity:1; }
   button[aria-pressed=true]::after { content:""; position:absolute; inset:0; border:2px solid white; }
   button:focus-visible { outline-offset:-3px; }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import css from "./style.module.scss";
 
 type Step = {
+  chapterIndex?: number;
   chapter?: string | null;
   video?: { link_type: string; url?: string | null };
   image?: { url?: string | null; alt?: string | null };
@@ -32,8 +33,13 @@ export default function Breakdown({ data }: { data: BreakdownData }) {
   for (const step of data.steps ?? []) {
     if (!step.image?.url && !step.video?.url) continue;
     const name = step.chapter?.trim() || "Overview";
-    if (!chapters.has(name)) chapters.set(name, []);
-    chapters.get(name)!.push(step);
+    const key = String(step.chapterIndex ?? name);
+    if (!chapters.has(key)) {
+      if (chapters.size >= 5) continue;
+      chapters.set(key, []);
+    }
+    const slides = chapters.get(key)!;
+    if (slides.length < 7) slides.push(step);
   }
   const names = Array.from(chapters.keys());
   const grouped = names.length > 1;
@@ -68,7 +74,7 @@ export default function Breakdown({ data }: { data: BreakdownData }) {
     </header>
     {grouped && <div className={css.chapters} role="group" aria-label="Chapters">
       {names.map((name,i) => <button type="button" key={name} aria-pressed={active === i}
-        onClick={() => {setChapter(i);select(0)}}>{name}</button>)}
+        onClick={() => {setChapter(i);select(0)}}>{chapters.get(name)![0].chapter || name}</button>)}
     </div>}
     <div className={css.grid}>
       <div>

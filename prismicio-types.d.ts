@@ -1723,11 +1723,11 @@ export interface ProjectSliceSliceVideoGridLayoutPrimaryListVideoItem {
 }
 
 /**
- * Item in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+ * Item in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
  */
 export interface ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem {
   /**
-   * Title field in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+   * Title field in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1737,7 +1737,7 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem {
   title: prismic.KeyTextField;
 
   /**
-   * Description field in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+   * Description field in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1747,7 +1747,7 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem {
   description: prismic.KeyTextField;
 
   /**
-   * Highlight field in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+   * Highlight field in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1757,7 +1757,7 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem {
   highlight: prismic.KeyTextField;
 
   /**
-   * Image field in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+   * Image field in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -1767,7 +1767,7 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimaryStepsItem {
   image: prismic.ImageField<never>;
 
   /**
-   * Optional video (use image for poster) field in *ProjectSlice → Interactive Breakdown → Primary → Steps*
+   * Optional video (use image for poster) field in *ProjectSlice → Interactive Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Link to Media
    * - **Placeholder**: *None*
@@ -1819,21 +1819,11 @@ export interface ProjectSliceSliceFilmFeaturesPrimaryLinksItem {
 }
 
 /**
- * Item in *ProjectSlice → Technical Breakdown → Primary → Steps*
+ * Item in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
  */
 export interface ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem {
   /**
-   * Chapter (repeat the same name to group steps) field in *ProjectSlice → Technical Breakdown → Primary → Steps*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.technicalBreakdown.primary.steps[].chapter
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  chapter: prismic.KeyTextField;
-
-  /**
-   * Title field in *ProjectSlice → Technical Breakdown → Primary → Steps*
+   * Title field in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1843,7 +1833,7 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem {
   title: prismic.KeyTextField;
 
   /**
-   * Description field in *ProjectSlice → Technical Breakdown → Primary → Steps*
+   * Description field in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1853,7 +1843,7 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem {
   description: prismic.KeyTextField;
 
   /**
-   * Highlight field in *ProjectSlice → Technical Breakdown → Primary → Steps*
+   * Highlight field in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
@@ -1863,7 +1853,7 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem {
   highlight: prismic.KeyTextField;
 
   /**
-   * Image field in *ProjectSlice → Technical Breakdown → Primary → Steps*
+   * Image field in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -1873,11 +1863,66 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem {
   image: prismic.ImageField<never>;
 
   /**
-   * Optional video (use image for poster) field in *ProjectSlice → Technical Breakdown → Primary → Steps*
+   * Optional video (use image for poster) field in *ProjectSlice → Technical Breakdown → Primary → Slides (up to 7 with an image or video)*
    *
    * - **Field Type**: Link to Media
    * - **Placeholder**: *None*
    * - **API ID Path**: project_slice.technicalBreakdown.primary.steps[].video
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  video: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Item in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+ */
+export interface ProjectSliceSliceAdditionalChapterPrimaryStepsItem {
+  /**
+   * Title field in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[].description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Highlight field in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[].highlight
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  highlight: prismic.KeyTextField;
+
+  /**
+   * Image field in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Optional video (use image for poster) field in *ProjectSlice → Additional Chapter → Primary → Slides (up to 7 with an image or video)*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[].video
    * - **Documentation**: https://prismic.io/docs/fields/link-to-media
    */
   video: prismic.LinkToMediaField<prismic.FieldState, never>;
@@ -2245,7 +2290,7 @@ export interface ProjectSliceSliceInteractiveBreakdownPrimary {
   accent: prismic.KeyTextField;
 
   /**
-   * Steps field in *ProjectSlice → Interactive Breakdown → Primary*
+   * Slides (up to 7 with an image or video) field in *ProjectSlice → Interactive Breakdown → Primary*
    *
    * - **Field Type**: Group
    * - **Placeholder**: *None*
@@ -2356,7 +2401,27 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimary {
   accent: prismic.KeyTextField;
 
   /**
-   * Steps field in *ProjectSlice → Technical Breakdown → Primary*
+   * Introduction field in *ProjectSlice → Technical Breakdown → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.technicalBreakdown.primary.intro
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  intro: prismic.KeyTextField;
+
+  /**
+   * First chapter name (add up to 4 Additional Chapter slices directly below) field in *ProjectSlice → Technical Breakdown → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.technicalBreakdown.primary.chapter
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  chapter: prismic.KeyTextField;
+
+  /**
+   * Slides (up to 7 with an image or video) field in *ProjectSlice → Technical Breakdown → Primary*
    *
    * - **Field Type**: Group
    * - **Placeholder**: *None*
@@ -2366,16 +2431,6 @@ export interface ProjectSliceSliceTechnicalBreakdownPrimary {
   steps: prismic.GroupField<
     Simplify<ProjectSliceSliceTechnicalBreakdownPrimaryStepsItem>
   >;
-
-  /**
-   * Introduction field in *ProjectSlice → Technical Breakdown → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: project_slice.technicalBreakdown.primary.intro
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  intro: prismic.KeyTextField;
 }
 
 /**
@@ -2469,6 +2524,46 @@ export type ProjectSliceSliceDivider = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *ProjectSlice → Additional Chapter → Primary*
+ */
+export interface ProjectSliceSliceAdditionalChapterPrimary {
+  /**
+   * Chapter name (chapters 2–5) field in *ProjectSlice → Additional Chapter → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.chapter
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  chapter: prismic.KeyTextField;
+
+  /**
+   * Slides (up to 7 with an image or video) field in *ProjectSlice → Additional Chapter → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: project_slice.additionalChapter.primary.steps[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  steps: prismic.GroupField<
+    Simplify<ProjectSliceSliceAdditionalChapterPrimaryStepsItem>
+  >;
+}
+
+/**
+ * Additional Chapter variation for ProjectSlice Slice
+ *
+ * - **API ID**: `additionalChapter`
+ * - **Description**: Place directly after Technical Breakdown or another chapter
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProjectSliceSliceAdditionalChapter = prismic.SharedSliceVariation<
+  "additionalChapter",
+  Simplify<ProjectSliceSliceAdditionalChapterPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *ProjectSlice*
  */
 type ProjectSliceSliceVariation =
@@ -2485,7 +2580,8 @@ type ProjectSliceSliceVariation =
   | ProjectSliceSliceFilmFeatures
   | ProjectSliceSliceTechnicalBreakdown
   | ProjectSliceSliceEditorialText
-  | ProjectSliceSliceDivider;
+  | ProjectSliceSliceDivider
+  | ProjectSliceSliceAdditionalChapter;
 
 /**
  * ProjectSlice Shared Slice
@@ -3128,6 +3224,8 @@ declare module "@prismicio/client" {
       ProjectSliceSliceTechnicalBreakdownPrimary,
       ProjectSliceSliceEditorialTextPrimary,
       ProjectSliceSliceDividerPrimary,
+      ProjectSliceSliceAdditionalChapterPrimaryStepsItem,
+      ProjectSliceSliceAdditionalChapterPrimary,
       ProjectSliceSliceVariation,
       ProjectSliceSliceDefault,
       ProjectSliceSliceSingleImage,
@@ -3143,6 +3241,7 @@ declare module "@prismicio/client" {
       ProjectSliceSliceTechnicalBreakdown,
       ProjectSliceSliceEditorialText,
       ProjectSliceSliceDivider,
+      ProjectSliceSliceAdditionalChapter,
       SpacingSlice,
       SpacingSliceDefaultPrimary,
       SpacingSliceVariation,
