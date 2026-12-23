@@ -1,129 +1,38 @@
-
-.workDetail {
-    position: relative;
-    contain: paint;
-
-    padding-block: 20rem 4rem;
-
-    @include md {
-        padding-top: 14rem;
-    }
-
-    &__container {
-        @include sm {
-            display: flex;
-            flex-direction: column;
-        }
-    }
-
-    &__title {
-        margin-bottom: 1rem;
-
-        font-weight: 600;
-    }
-
-    &__subtitle {
-        opacity: .5;
-
-        font-weight: 400;
-    }
-
-    &__liveLink {
-        display: inline-block;
-        width: fit-content;
-        margin-top: 6rem;
-
-        @include md {
-            margin-top: 4rem;
-        }
-
-        @include sm {
-            margin-top: 3rem;
-        }
-    }
-
-    &__list {
-        margin-top: 6.5rem;
-
-        gap: var(--grid-gap);
-
-        @include md {
-            margin-top: 6rem;
-        };
-
-        @include sm {
-            order: 1;
-
-            margin-top: 4rem;
-        }
-
-        &__text {
-            font-weight: 400 !important;
-
-            margin-bottom: .5em;
-        }
-    }
-
-    &__image {
-        margin-top: 10rem;
-        width: 100%;
-
-        @include sm {
-            margin-top: 2rem;
-
-            display: none;
-        }
-
-        &.sm {
-            display: none;
-
-            @include sm {
-                display: block;
-    
-                width: 100vw;
-    
-                margin-inline: calc(var(--container-padding) * -1);
-            }
-        }
-    }
+.project,.summary,.return {
+  width:min(91%,1696px); margin-inline:auto; overflow-wrap:anywhere;
+  a:hover {text-decoration:underline;text-underline-offset:4px}
 }
-
-.contentWrapper {
-    display: flex;
-    flex-direction: column;
-
-    row-gap: 1.5rem;
-
-    @include md {
-        grid-column: span 6 !important;
-
-        row-gap: .8rem;
-    }
-
-    @include sm {
-        grid-column: 1/-1 !important;
-
-        row-gap: .1rem;
-    }
-
-    &__label {
-        font-weight: 600;
-
-        opacity: .5;
-    }
-
-    &__content {
-        width: 100%;
-    }
-
-
-    &.role {
-        grid-column: 1/4;
-    }
-    &.challenge {
-        grid-column: 4/9;
-    }
-    &.responsibilities {
-        grid-column: 9/-1;
-    }
+.project {
+  padding:clamp(94px,8vw,145px) 0 36px;
+  nav {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 30px;font-size:14px;padding-bottom:20px;border-bottom:1px solid #8885}
+  small,dt {display:block;font:12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  h1 {font-size:clamp(40px,6.6vw,120px);font-weight:400;letter-spacing:-.055em;line-height:1.08}
+  small {margin-bottom:14px}
+  dl {display:flex;gap:7vw;font-size:clamp(17px,1.35vw,24px);line-height:1.45}
+  dl>div {max-width:68%}
+  dt {margin-bottom:8px}
+  dd span {display:inline-block}
+  dd span+span:before {content:'/';margin:0 .7em;opacity:.45}
 }
+.intro {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:44px 0 32px;
+  a {flex:none;border:1px solid #8889;border-radius:40px;padding:14px 22px;font-size:14px}
+}
+.cover {width:100%;margin-top:36px}
+.return {display:flex;justify-content:flex-end;border-top:1px solid #8885;padding:26px 0 44px;font-size:15px}
+.summary {
+  display:grid;grid-template-columns:28% minmax(0,1fr);border-top:1px solid #8885;padding:clamp(28px,4vw,68px) 0;
+  h2 {font-size:clamp(34px,4vw,70px);letter-spacing:-.055em;line-height:1.06}
+  p {font-size:clamp(21px,2vw,34px);line-height:1.34;letter-spacing:-.025em;max-width:48ch;margin-bottom:36px}
+  table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+  th,td {border-bottom:1px solid #8885;padding:16px 12px 16px 0;text-align:left}
+  th {font:12px monospace;text-transform:uppercase;opacity:.7}
+  td:nth-child(2) {opacity:.8}
+  tr>*:last-child {text-align:right;padding-right:0}
+}
+@media(max-width:800px){
+  .project dl,.intro {flex-direction:column;align-items:flex-start;gap:18px}
+  .project dl>div {max-width:100%}
+  .summary {display:block;h2{margin-bottom:26px} th,td{font-size:12px;padding:12px 6px 12px 0}}
+}
+.aib section[aria-label] img {object-fit:contain}

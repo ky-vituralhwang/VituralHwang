@@ -28,7 +28,7 @@ function Copy({ step }: { step: Step }) {
   </div>;
 }
 
-export default function Breakdown({ data }: { data: BreakdownData }) {
+export default function Breakdown({ data, anchor }: { data: BreakdownData; anchor?: string }) {
   const chapters = new Map<string,Step[]>();
   for (const step of data.steps ?? []) {
     if (!step.image?.url && !step.video?.url) continue;
@@ -61,7 +61,7 @@ export default function Breakdown({ data }: { data: BreakdownData }) {
     select(delta > 0 ? 0 : chapters.get(names[target])!.length - 1);
   }
 
-  return <section className={css.root} aria-label={data.label || "Breakdown"}
+  return <section id={anchor} className={css.root} aria-label={data.label || "Breakdown"}
     onKeyDown={e => {
       if (e.target instanceof HTMLVideoElement) return;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {

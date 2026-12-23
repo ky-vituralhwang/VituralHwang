@@ -1,165 +1,48 @@
-'use client'
-
-import TypoHeading from '@/components/Typo/Heading';
+import { asText, type Content, type RichTextField } from '@prismicio/client'
+import ImagePlaceholder from '@/base/Image'
 import style from './style.module.scss'
-import cn from 'clsx';
-import { isEmpty } from 'lodash';
-import Link from 'next/link';
-import TypoBody from '@/components/Typo/Body';
-import RichText from '@/components/PrismicHelper/RichText';
-import ImagePlaceholder from '@/base/Image';
 
-const ContentWrapper = ({
-    children,
-    label,
-    className
-}: {
-    children: React.ReactNode,
-    label: string,
-    className?: string
-}) => {
-    return (
-        <div className={cn(style.contentWrapper, className)}>
-            <TypoBody
-                tag="div"
-                size={16}
-                className={style.contentWrapper__label}
-            >
-                {label}
-            </TypoBody>
-            <div className={style.contentWrapper__content}>
-                {children}
-            </div>
+function Meta({label, field}: {label: string; field: RichTextField}) {
+    const lines = asText(field, '\n').split('\n').map(line => line.trim()).filter(Boolean)
+    if (!lines.length) return null
+    return <div><dt>{label}</dt><dd>{lines.map((text,i) => <span key={i}>{text}</span>)}</dd></div>
+}
+
+export default function WorkdetailModule({data}: {data: Content.ProjectDocument}) {
+    const {title, subtitle, live_url, role, responsibilities, work_detail_image: image, slices} = data.data
+    const links = new Map<string,string>()
+    let film = ''
+    for (const s of slices) {
+        if (s.slice_type !== 'project_slice') continue
+        const v = s.variation
+        if (v === 'detail') {
+            const name = s.primary.big_title?.trim()
+            if (name === 'Creative DNA') links.set('creative-dna', name)
+            if (name === 'Credits') links.set('project-credits', name)
+        }
+        if (v === 'technicalBreakdown' || v === 'interactiveBreakdown') links.set('breakdown','Breakdown')
+        if (v === 'embedVideo') film ||= s.primary.embed?.embed_url || ''
+        if (v === 'filmFeatures') {
+            if (s.primary.links.length) links.set('film-features', s.primary.heading || 'Film & features')
+            for (const row of s.primary.links) {
+                if (/official dance video/i.test(row.caption || '') && 'url' in row.destination)
+                    film = row.destination.url || film
+            }
+        }
+    }
+    const live = 'url' in live_url ? live_url.url : ''
+    const url = live || film
+    const watch = !live || /youtu\.be|youtube\.com|vimeo\.com/.test(live)
+    return <section id="project-top" className={style.project}>
+        {links.size > 0 && <nav aria-label="Project sections">{Array.from(links, ([id,label]) =>
+            <a key={id} href={'#'+id}>{label}</a>)}</nav>}
+        <div className={style.intro}>
+            <div>{subtitle && <small>{subtitle}</small>}<h1>{title || data.uid.replaceAll('-', ' ')}</h1></div>
+            {url && <a target="_blank" rel="noopener noreferrer" href={url}>
+                {watch ? '▶  Watch film' : live_url.text || 'Visit project'} ↗</a>}
         </div>
-    )
+        <dl><Meta label="Role" field={role}/><Meta label="Scope of Work" field={responsibilities}/></dl>
+        {image?.url && <ImagePlaceholder src={image.url} alt={image.alt || title || ''}
+            dimensions={image.dimensions} optimized={false} className={style.cover}/>}
+    </section>
 }
-
-
-const WorkdetailModule = ({ data }: {data: any }) => {
-    const { title, subtitle, live_url, role, responsibilities, challenge, work_detail_image } = data.data || {};
-
-    return (
-        <>
-            <section className={style.workDetail}>
-                <div className={cn(style.workDetail__container, "container")}>
-                    <TypoHeading
-                        size={60}
-                        tag="h1"
-                        className={style.workDetail__title}
-                    >
-                        {title}
-                    </TypoHeading>
-                    <TypoHeading
-                        tag="div"
-                        size={32}
-                        className={style.workDetail__subtitle}
-                    >
-                        {subtitle}
-                    </TypoHeading>
-                    {!isEmpty(live_url.url) && (
-                        <Link
-                            href={live_url.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={cn(style.workDetail__liveLink, 'txt-underline')}
-                        >
-                            <TypoHeading
-                                size={4}
-                                tag="span"
-                            >
-                                {live_url?.text}
-                            </TypoHeading>
-                        </Link>
-                    )}
-                    {!isEmpty(work_detail_image?.url) && (
-                        <ImagePlaceholder
-                            src={work_detail_image?.url}
-                            alt={work_detail_image?.alt}
-                            dimensions={work_detail_image?.dimensions}
-                            className={cn(style.workDetail__image, style.sm)}
-                        />
-                    )}
-                    <div
-                        className={cn(style.workDetail__list, 'grid')}
-                    >
-                        {!isEmpty(role) && (
-                            <ContentWrapper
-                                label="ROLE"
-                                className={style.role}
-                            >
-                                <RichText
-                                    content={role}
-                                    overwrite={{
-                                        paragraph: ({ children }: { children: React.ReactNode }) => (
-                                            <TypoBody
-                                                size={16}
-                                                tag="p"
-                                                className={style.workDetail__list__text}
-                                            >
-                                                {children}<br />
-                                            </TypoBody>
-                                        ),
-                                    }}
-                                />
-                            </ContentWrapper>
-                        )}
-                        {!isEmpty(challenge) && (
-                            <ContentWrapper
-                                label="CHALLENGE"
-                                className={style.challenge}
-                            >
-                                <RichText
-                                    content={challenge}
-                                    overwrite={{
-                                        paragraph: ({ children }: { children: React.ReactNode }) => (
-                                            <TypoBody
-                                                size={16}
-                                                tag="p"
-                                                className={style.workDetail__list__text}
-                                            >
-                                                {children}<br />
-                                            </TypoBody>
-                                        ),
-                                    }}
-                                />
-                            </ContentWrapper>
-                        )}
-                        {!isEmpty(responsibilities) && (
-                            <ContentWrapper
-                                label="SCOPE OF WORK"
-                                className={style.responsibilities}
-                            >
-                                <RichText
-                                    content={responsibilities}
-                                    overwrite={{
-                                        paragraph: ({ children }: { children: React.ReactNode }) => (
-                                            <TypoBody
-                                                size={16}
-                                                tag="p"
-                                                className={style.workDetail__list__text}
-                                            >
-                                                {children}<br />
-                                            </TypoBody>
-                                        ),
-                                    }}
-                                />
-                            </ContentWrapper>
-                        )}
-                    </div>
-                </div>
-                {!isEmpty(work_detail_image?.url) && (
-                    <ImagePlaceholder
-                        src={work_detail_image?.url}
-                        alt={work_detail_image?.alt}
-                        dimensions={work_detail_image?.dimensions}
-                        optimized={false}
-                        className={style.workDetail__image}
-                    />
-                )}
-            </section>
-        </>
-    )
-}
-
-
-export default WorkdetailModule

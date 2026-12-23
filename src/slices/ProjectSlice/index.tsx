@@ -1,3 +1,5 @@
+import { asText } from "@prismicio/client";
+import style from "@/modules/WorkDetail/style.module.scss";
 import { EditorialText, Divider } from "@/modules/WorkDetail/Editorial";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
 import Breakdown from "@/modules/WorkDetail/Breakdown";
@@ -25,6 +27,8 @@ export type ProjectSliceProps = SliceComponentProps<Content.ProjectSliceSlice>;
 const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const { variation } = slice || {};
 
+  const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
+  const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
     case "editorialText":
       return <EditorialText data={slice.primary} />;
@@ -49,20 +53,41 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
           chapterIndex: i,
         }))
       );
-      return <Breakdown data={{ ...slice.primary, steps }} />;
+      return <Breakdown anchor={anchor} data={{ ...slice.primary, steps }} />;
     }
     case "interactiveBreakdown":
-      return <Breakdown data={slice.primary} />;
+      return <Breakdown anchor={anchor} data={slice.primary} />;
     case "filmFeatures":
-      return <FilmFeatures data={slice.primary} />;
+      return <FilmFeatures anchor={(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => s.variation === "filmFeatures") ? undefined : "film-features"} data={slice.primary} />;
     case "singleImage":
       return <WorkDetailSliceImageModule slice={slice} />;
     case "default":
       return <WorkDetailSliceVideoModule slice={slice} />;
     case "listImage":
       return <WorkDetailSliceSlideModule slice={slice} />;
-    case "detail":
+    case "detail": {
+      const title = slice.primary.big_title?.trim();
+      const dna = title === "Creative DNA";
+      if (dna || title === "Credits") {
+        const rows = slice.primary.list_content.map(row => ({
+          label: row.title?.trim(), lines: asText(row.description, "\n").trim().split("\n")
+        }));
+        return <section className={style.summary} id={dna ? "creative-dna" : "project-credits"}>
+          <h2>{title}</h2>
+          <div>
+            {rows.map(({label,lines},i) => !label && <p key={i}>{lines.join(" ")}</p>)}
+            <table aria-label={title}>
+              {dna && <thead><tr><th>Reference</th><th>What I drew from it</th><th>Creative function</th></tr></thead>}
+              <tbody>{rows.map(({label,lines},i) => label && <tr key={i}>
+                <td>{label}</td><td>{dna ? lines[0] : lines.join(", ")}</td>
+                {dna && <td>{lines.slice(1).join(" ")}</td>}
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </section>;
+      }
       return <WorkDetailSlideDetailModule slice={slice} />;
+    }
     case "embedVideo":
       return <WorkDetailSliceEmbedModule slice={slice} />;
     case "gridLayout":
