@@ -31,6 +31,22 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
   const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
+    case "creativeDna": {
+      const intro = asText(slice.primary.intro, " ").trim();
+      const rows = (slice.primary.rows ?? []).filter(row => row.reference?.trim()).slice(0, 9);
+      return <section className={style.summary} id="creative-dna">
+        <h2>Creative DNA</h2>
+        <div>
+          {intro && <p>{intro}</p>}
+          <table aria-label="Creative DNA">
+            <thead><tr><th>Reference</th><th>What I drew from it</th><th>Creative function</th></tr></thead>
+            <tbody>{rows.map((row, i) => <tr key={i}>
+              <td>{row.reference}</td><td>{row.extraction}</td><td>{row.function}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </section>;
+    }
     case "visualReferences":
       return <VisualReferences data={slice.primary} />;
     case "editorialText":
