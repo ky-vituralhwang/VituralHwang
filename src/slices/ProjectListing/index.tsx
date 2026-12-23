@@ -1,3 +1,4 @@
+import { projectCards } from "@/modules/PortfolioGrid";
 import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
@@ -18,6 +19,13 @@ const ProjectListing: FC<ProjectListingProps> = ({ slice }) => {
 
 
   switch (variation) {
+    case "projectGridFull":
+    case "projectGridDouble":
+    case "projectGridTriple":
+    {
+      const cards = projectCards(slice.primary);
+      return cards.length ? <ProjectListingModule grid slice={{...slice, primary:{feature_projects:cards}}} /> : null;
+    }
     case "default":
       return <ProjectListingModule slice={slice} />;
     default:

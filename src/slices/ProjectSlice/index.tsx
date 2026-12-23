@@ -1,3 +1,4 @@
+import { MediaGrid } from "@/modules/PortfolioGrid";
 import { asText } from "@prismicio/client";
 import style from "@/modules/WorkDetail/style.module.scss";
 import { EditorialText, Divider } from "@/modules/WorkDetail/Editorial";
@@ -31,6 +32,10 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
   const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
+    case "mediaGridFull":
+    case "mediaGridDouble":
+    case "mediaGridTriple":
+      return <MediaGrid data={slice.primary} />;
     case "creativeDna": {
       const title = slice.primary.section_title?.trim() || "Creative DNA";
       const column1 = slice.primary.column_1_heading?.trim() || "Reference";

@@ -713,6 +713,240 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "mediaGridFull",
+      "name": "Media Grid — Full",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Full row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "fit": {
+          "type": "Select",
+          "config": {
+            "label": "Media Fit",
+            "options": [
+              "Cover",
+              "Contain"
+            ],
+            "default_value": "Cover"
+          }
+        },
+        "full_bleed": {
+          "type": "Boolean",
+          "config": {
+            "label": "Full Bleed",
+            "default_value": true
+          }
+        },
+        "gap": {
+          "type": "Number",
+          "config": {
+            "label": "Gap (px)",
+            "placeholder": "0"
+          }
+        },
+        "media_1": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 1",
+            "select": "media",
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "mediaGridDouble",
+      "name": "Media Grid — Double",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Double row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "fit": {
+          "type": "Select",
+          "config": {
+            "label": "Media Fit",
+            "options": [
+              "Cover",
+              "Contain"
+            ],
+            "default_value": "Cover"
+          }
+        },
+        "full_bleed": {
+          "type": "Boolean",
+          "config": {
+            "label": "Full Bleed",
+            "default_value": true
+          }
+        },
+        "gap": {
+          "type": "Number",
+          "config": {
+            "label": "Gap (px)",
+            "placeholder": "0"
+          }
+        },
+        "media_1": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 1",
+            "select": "media",
+            "repeat": false
+          }
+        },
+        "media_2": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 2",
+            "select": "media",
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "mediaGridTriple",
+      "name": "Media Grid — Triple",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Triple row",
+      "imageUrl": "",
+      "primary": {
+        "ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "3:1",
+              "2.39:1",
+              "21:9",
+              "2:1",
+              "16:9",
+              "4:3",
+              "1:1",
+              "4:5",
+              "9:16",
+              "Custom"
+            ],
+            "default_value": "16:9"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom ratio (width divided by height)",
+            "placeholder": "1.85"
+          }
+        },
+        "fit": {
+          "type": "Select",
+          "config": {
+            "label": "Media Fit",
+            "options": [
+              "Cover",
+              "Contain"
+            ],
+            "default_value": "Cover"
+          }
+        },
+        "full_bleed": {
+          "type": "Boolean",
+          "config": {
+            "label": "Full Bleed",
+            "default_value": true
+          }
+        },
+        "gap": {
+          "type": "Number",
+          "config": {
+            "label": "Gap (px)",
+            "placeholder": "0"
+          }
+        },
+        "media_1": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 1",
+            "select": "media",
+            "repeat": false
+          }
+        },
+        "media_2": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 2",
+            "select": "media",
+            "repeat": false
+          }
+        },
+        "media_3": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video 3",
+            "select": "media",
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }
