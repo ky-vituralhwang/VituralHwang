@@ -106,7 +106,8 @@
           }
         }
       },
-      "items": {}
+      "items": {},
+      "docURL": "https://prismic.io/docs/slices"
     }
   ]
 }
