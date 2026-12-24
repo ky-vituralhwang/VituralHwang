@@ -1,5 +1,5 @@
 .vlProduction {
-  --bg: #0c0d0d;
+  --bg: var(--background, #0a0a0a);
   --ink: #f3f4f3;
   --muted: #a7acab;
   --line: #303535;
@@ -452,16 +452,6 @@
     .contact h2 {
       font-size: 20vw;
     }
-  }
-  .intro-link {
-    display: block;
-    color: var(--accent);
-    background: none;
-    border: 0;
-    border-bottom: 1px solid #6b8b7b;
-    padding: 9px 0 3px;
-    margin-top: 12px;
-    font-size: 14px;
   }
   .hero-media img {
     object-position: center 48%;

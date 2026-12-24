@@ -104,7 +104,6 @@ export default function VituralLightModule({
   data: Content.VirtuallightPageDocument["data"];
 }) {
   const [current, setCurrent] = useState(0),
-    [intro, setIntro] = useState(false),
     [image, setImage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   // Keep a study paired to its clip even if the editor moves a text block.
@@ -161,7 +160,7 @@ export default function VituralLightModule({
   const [title, file, description] = studies[current];
   const step = (delta: number) =>
     setCurrent((i) => (i + delta + studies.length) % studies.length);
-  const hero = intro ? "Intro.mp4" : "Arcan_Vsoul_1.mp4";
+  const hero = "Intro.mp4";
   const urls: string[] = [],
     images: string[] = [];
   const members: { name: string; description: string }[] = [];
@@ -229,9 +228,6 @@ export default function VituralLightModule({
                 "A lighting visualization solution designed for real-world creative production."}
             </p>
             <span>Developed by Hoang Anh Ky</span>
-            <button className="intro-link" onClick={() => setIntro(!intro)}>
-              {intro ? "Watch production footage" : "Watch the introduction"}
-            </button>
           </div>
         </div>
         <div className="hero-media">
