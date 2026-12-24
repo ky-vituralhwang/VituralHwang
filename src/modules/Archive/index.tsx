@@ -34,7 +34,7 @@ function ExternalViewer({ x }: { x: Entry }) {
         onError={() => setFailed(true)}
       />
       <a href={x.url} target="_blank" rel="noopener noreferrer">
-        Can't view this embed? Open on {x.provider} ↗
+        Can&apos;t view this embed? Open on {x.provider} ↗
       </a>
     </div>
   ) : (
