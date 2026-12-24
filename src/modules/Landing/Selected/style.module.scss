@@ -40,10 +40,34 @@
   button[aria-pressed=true] {color:#0b0c0c;background:#eee}
 }
 .labels,.plain {--grid-gap:4px}
-.plain .tile {
-  > div {position:absolute;bottom:0;left:0;right:0;padding:36px 14px 12px;background:linear-gradient(transparent,#000d);opacity:0}
-  &:hover > div,&:focus-visible > div {opacity:1}
+.referenceTile {
+  min-width:0; display:block; position:relative; overflow:hidden; color:#fff;
+  figure {aspect-ratio:16/9;overflow:hidden;margin:0}
+  .overlay {
+    position:absolute;inset:0;opacity:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.12) 40%,rgba(0,0,0,.08));
+    transition:opacity 140ms ease;
+  }
+  &:hover .overlay,&:focus-visible .overlay {opacity:1}
 }
+.projectTitle {
+  position:absolute;top:50%;left:16px;right:16px;transform:translateY(-50%);
+  text-align:center;text-wrap:balance;font-size:clamp(18px,1.65vw,28px);
+  line-height:1.15;letter-spacing:-.025em;font-weight:500;
+  text-shadow:0 1px 12px #0009;
+}
+.overlayBottom {
+  position:absolute;bottom:14px;left:16px;right:16px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;
+}
+.projectNote {
+  font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;
+}
+.projectLink {font-size:12px;line-height:1.4;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;grid-column:2}
+.labels .referenceTile .overlay {opacity:1}
+@media(hover:none){.referenceTile .overlay {opacity:1}}
+@media(prefers-reduced-motion:reduce){.referenceTile .overlay {transition:none}}
 .contact {
   margin-top:48px;padding:40px 0;display:flex;flex-wrap:wrap;gap:20px 40px;border-top:var(--line);font-size:14px;
   small {margin:0 0 5px}

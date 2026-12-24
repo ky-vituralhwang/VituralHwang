@@ -15,14 +15,13 @@ export function Clip({ src, title, hover = false }: { src: string; title: string
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return video.pause();
       if (!video.getAttribute("src")) video.src = src;
-      if (!hover || video.matches(":hover")) video.play().catch(() => {});
+      if (!hover || video.closest("a")?.matches(":hover, :focus-visible")) video.play().catch(() => {});
     }, {threshold: 0.05});
     observer.observe(video);
     return () => observer.disconnect();
   }, [src,hover]);
   return <video ref={ref} muted loop playsInline preload="metadata" aria-label={title}
-    onPointerEnter={hover ? e => e.currentTarget.play().catch(() => {}) : undefined}
-    onPointerLeave={hover ? e => e.currentTarget.pause() : undefined} />;
+    />;
 }
 
 export function tile(item: Card, index: number, reference = false, label = "View project") {
@@ -32,12 +31,24 @@ export function tile(item: Card, index: number, reference = false, label = "View
   if (!src) return null;
   const href = (project && "url" in project && project.url) || (link_url && "url" in link_url && link_url.url) || undefined;
   const title = item.project_title || linked?.title || "View project";
-  return <a className={s.tile} key={index} href={href} aria-label={title}>
+  const play = (el: HTMLAnchorElement) => el.querySelector("video")?.play().catch(() => {});
+  const pause = (el: HTMLAnchorElement) => el.querySelector("video")?.pause();
+  return <a className={reference ? s.referenceTile : s.tile} key={index} href={href} aria-label={title}
+    onPointerEnter={reference ? e => play(e.currentTarget) : undefined}
+    onPointerLeave={reference ? e => pause(e.currentTarget) : undefined}
+    onFocus={reference ? e => play(e.currentTarget) : undefined}
+    onBlur={reference ? e => pause(e.currentTarget) : undefined}>
     <figure>{asset && "kind" in asset && asset.kind === "file" ?
       <Clip key={src} src={src} title={title} hover={reference}/> :
       <img src={src} alt={title} loading="lazy"/>}</figure>
-    <div><span>{title}</span>{href && <small>{label}</small>}</div>
-    {item.project_note && <p>{item.project_note}</p>}
+    {reference ? <div className={s.overlay}>
+      <span className={s.projectTitle}>{title}</span>
+      <div className={s.overlayBottom}>
+        {item.project_note && <span className={s.projectNote} title={item.project_note}>{item.project_note}</span>}
+        {href && <span className={s.projectLink}>{label}</span>}
+      </div>
+    </div> : <><div><span>{title}</span>{href && <small>{label}</small>}</div>
+      {item.project_note && <p>{item.project_note}</p>}</>}
   </a>;
 }
 
