@@ -157,7 +157,45 @@ function Viewer({
     </dialog>
   );
 }
-function Thumbnail({ x, dense }: { x: Entry; dense: boolean }) {
+function HoverVideo({ url }: { url: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    // Mount only on hover; stop playback as soon as the preview unmounts.
+    video.muted = true;
+    video.src = url;
+    video.play().catch(() => setPlaying(false));
+    return () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, [url]);
+  return (
+    <video
+      ref={ref}
+      className={"hover-preview" + (playing ? " is-playing" : "")}
+      muted
+      playsInline
+      loop
+      preload="none"
+      aria-hidden="true"
+      onPlaying={() => setPlaying(true)}
+      onError={() => setPlaying(false)}
+    />
+  );
+}
+function Thumbnail({
+  x,
+  dense,
+  preview,
+}: {
+  x: Entry;
+  dense: boolean;
+  preview: boolean;
+}) {
   const [broken, setBroken] = useState(false);
   const sizes = dense
     ? "(max-width:740px) 34vw, (max-width:1050px) 25vw, 20vw"
@@ -189,6 +227,7 @@ function Thumbnail({ x, dense }: { x: Entry; dense: boolean }) {
               : "Open image"}
         </span>
       )}
+      {preview && x.video && !x.provider && <HoverVideo url={x.url} />}
       {(x.video || x.provider) && (
         <span className="play" aria-hidden="true">
           {x.provider ? "↗" : "▶"}
@@ -211,7 +250,13 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
     [featured, setFeatured] = useState(false),
     [dense, setDense] = useState(false),
     [limit, setLimit] = useState(batch),
-    [active, setActive] = useState<number | null>(null);
+    [active, setActive] = useState<number | null>(null),
+    [hovered, setHovered] = useState<string | null>(null);
+  useEffect(() => {
+    const stop = () => setHovered(null);
+    window.addEventListener("blur", stop);
+    return () => window.removeEventListener("blur", stop);
+  }, []);
   const options = (field: "category" | "collection" | "year") =>
     Array.from(new Set(items.map((x) => x[field]).filter(Boolean))).sort();
   const rows = (order ?? items).filter(
@@ -395,13 +440,35 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
                 ": " +
                 x.alt
               }
-              onClick={() =>
-                x.direct
-                  ? window.open(x.url, "_blank", "noopener,noreferrer")
-                  : setActive(i)
+              onPointerEnter={(e) => {
+                if (
+                  x.video &&
+                  !x.provider &&
+                  active === null &&
+                  e.pointerType === "mouse" &&
+                  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ) {
+                  setHovered(x.id);
+                }
+              }}
+              onPointerLeave={() =>
+                setHovered((id) => (id === x.id ? null : id))
               }
+              onPointerCancel={() =>
+                setHovered((id) => (id === x.id ? null : id))
+              }
+              onClick={() => {
+                setHovered(null);
+                if (x.direct)
+                  window.open(x.url, "_blank", "noopener,noreferrer");
+                else setActive(i);
+              }}
             >
-              <Thumbnail x={x} dense={dense} />
+              <Thumbnail
+                x={x}
+                dense={dense}
+                preview={hovered === x.id && active === null}
+              />
             </button>
             <div className="entry-meta">
               <h2 className="entry-title">{x.title}</h2>
