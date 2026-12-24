@@ -9,7 +9,6 @@
   strong { color:#eee; font-weight:700; }
   button { background:none; color:inherit; font:inherit; cursor:pointer; border:0; padding:0; }
   button:focus-visible { outline:2px solid white; outline-offset:2px; }
-  img { object-fit:cover; }
   nav {
     grid-column:1/-1; display:flex; justify-content:space-between; align-items:center;
     font-size:14px; color:#aaa;
@@ -21,6 +20,8 @@
 .grid { display:grid; grid-template-columns:62% 32%; justify-content:space-between; align-items:center; row-gap:32px; }
 .frame,.strip button { position:relative; aspect-ratio:3/2; }
 .frame { touch-action:pan-y pinch-zoom; }
+.root .grid .frame > img { object-fit:contain; }
+.root .grid .strip button > img { object-fit:cover; }
 .strip {
   display:flex; gap:clamp(5px,.75vw,14px); margin-top:12px; overflow:auto;
   button { flex:1 1 0; min-width:0; min-height:36px; opacity:.58; }
