@@ -1,319 +1,388 @@
-'use client';
+"use client";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { thumb, type Entry } from "./media";
+import style from "./style.module.scss";
 
-import { forwardRef, useRef, useState, useImperativeHandle, useMemo } from 'react';
-import style from './style.module.scss';
-import { useGSAP } from '@gsap/react';
-import ImagePlaceholder from '@/base/Image';
-import { useTempus } from 'tempus/react';
-import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
-import useVideoRenderer from '@/components/Video';
-
-// Helper function to convert readyState to readable text
-const getReadyStateText = (readyState: number): string => {
-    switch (readyState) {
-        case 0: return 'HAVE_NOTHING';
-        case 1: return 'HAVE_METADATA';
-        case 2: return 'HAVE_CURRENT_DATA';
-        case 3: return 'HAVE_FUTURE_DATA';
-        case 4: return 'HAVE_ENOUGH_DATA';
-        default: return 'UNKNOWN';
-    }
+const batch = 12;
+const icons = {
+  Gallery: "M1 1h7v7H1zM10 1h7v10h-7zM1 10h7v7H1zM10 13h7v4h-7z",
+  Index:
+    "M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z",
+  Featured:
+    "M9 1l2.2 5 5.4.6-4 3.7 1.1 5.5-4.7-2.8-4.7 2.8 1.1-5.5-4-3.7 5.4-.6z",
+  Shuffle:
+    "M1 4h3c4 0 5 10 10 10h3m-3-3 3 3-3 3M1 14h3c4 0 5-10 10-10h3m-3-3 3 3-3 3",
+  Select: "M4 7l5 5 5-5",
 };
-
-const ArchiveModule = ({ data, columns }: { data: any[]; columns: number }) => {
-    const container = useRef<HTMLDivElement>(null);
-    const innerRef = useRef<HTMLDivElement>(null);
-    const itemRefs = useRef<HTMLDivElement[]>([]);
-    const colRefs = useRef<HTMLDivElement[]>([]);
-
-    const [isReady, setIsReady] = useState<Boolean>(false);
-
-    useTempus(() => {
-        if (isReady) return;
-
-        // Check readyState of all videos in itemRefs
-        const videoStates = itemRefs.current
-            .filter(Boolean) // Remove null/undefined refs
-            .map((itemRef, index) => {
-                const videoElement = itemRef?.querySelector('video');
-                if (videoElement) {
-                    return {
-                        index,
-                        readyState: videoElement.readyState,
-                        readyStateText: getReadyStateText(videoElement.readyState),
-                        src: videoElement.src,
-                        paused: videoElement.paused,
-                        currentTime: videoElement.currentTime
-                    };
-                }
-                return null;
-            })
-            .filter(Boolean); // Remove non-video items
-
-
-        if (videoStates.length === 0) {
-            // If there are no videos, consider it ready
-            setIsReady(true);
-            return;
-        }
-        
-        // Check if all videos have readyState === 4 (HAVE_ENOUGH_DATA)
-        const allVideosReady = videoStates.length > 0 && videoStates.every((state: any) => state.readyState >= 4);
-        
-        if (allVideosReady && !isReady) {
-            console.log('All videos are ready! Setting isReady to true');
-            setIsReady(true);
-        }
-    }, {
-        priority: 2,
-    })
-    
-    useGSAP(() => {
-        if (!isReady) return;
-
-        console.log('Total items:', data.flat().length);
-        console.log('Refs array length:', itemRefs.current.length);
-        console.log('Actual refs count:', itemRefs.current.filter(Boolean).length);
-
-        const xTo: any[] = [];
-        const yTo: any[] = [];
-        const allColsWrap: any[] = [];
-        const allItemsWrap: any[] = [];
-
-        const containerReact = innerRef.current?.getBoundingClientRect();
-        if (!containerReact) return;
-
-        colRefs.current.forEach((col, idx) => {
-            const min = containerReact.left - col.getBoundingClientRect().left - col.getBoundingClientRect().width / 2;
-            const max = containerReact.width + min;
-    
-            const wrap = gsap.utils.wrap(min, max);
-            const quickToItem = gsap.quickTo(col, 'x',{
-                duration: 2,
-                ease: 'power4.out',
-                modifiers: {
-                    x: gsap.utils.unitize(wrap)
-                }
-            })
-    
-            allColsWrap.push(wrap)
-            xTo.push(quickToItem);
-        })
-
-        itemRefs.current.forEach((item, idx) => {
-            const parent = item.parentElement;
-            if (!parent) return;
-            
-            const listReact = parent.getBoundingClientRect();
-            const itemReact = item.getBoundingClientRect();
-
-            const min = -itemReact.top - itemReact.height;
-            const max = listReact.height + min;
-    
-            const wrap = gsap.utils.wrap(min, max);
-    
-            const quickToItem = gsap.quickTo(item, 'y',{
-                duration: 2,
-                ease: 'power4.out',
-                modifiers: {
-                    y: gsap.utils.unitize(wrap)
-                }
-            })
-            allItemsWrap.push(wrap)
-            yTo.push(quickToItem);
-        })
-
-        let increment = {
-            x: 0,
-            y: 0
-        }
-
-        const multiplier = 2.5
-
-        Observer.create({
-            target: innerRef.current,
-            type: "wheel, touch, pointer",
-            wheelSpeed: 4,
-            tolerance: 10,
-            // debounce: true,
-            onStopDelay: 0.25,
-            onPress: ({ target }) => {
-                (target as HTMLElement).style.cursor = "grabbing";
-            },
-            onRelease: ({ target }) => {
-                (target as HTMLElement).style.cursor = "grab";
-            },
-            onChangeX: ({ deltaX, velocityX, event }) => {
-                if (deltaX === 0) return;
-    
-                const isWheel = event.type === "wheel";
-                const isTouch = event.type === "touchmove";
-
-    
-                increment.x += (isWheel ? -deltaX : deltaX) * (isTouch ? multiplier : 1);
-    
-                colRefs.current.forEach((item:any, idx:number) => {
-                    xTo[idx](increment.x);
-                })
-            },
-            onChangeY: ({ deltaY, deltaX, velocityY, event }) => {
-                if (deltaY === 0) return;
-    
-                const isWheel = event.type === "wheel";
-                const isTouch = event.type === "touchmove";
-
-                if (isWheel) {
-                    increment.x += -Math.abs(deltaY);
-                    colRefs.current.forEach((item:any, idx:number) => {
-                        xTo[idx](increment.x);
-                    })
-                }
-
-                increment.y += (isWheel ? -deltaY : deltaY) * (isTouch ? multiplier : 1);
-                
-                itemRefs.current.forEach((item:any, idx:number) => {
-                    const parentCol = item.parentElement;
-                    const parentIndex = parentCol ? colRefs.current.indexOf(parentCol) : 0;
-                    
-                    yTo[idx](increment.y * (1 + .1 * parentIndex));
-                })
-                
-            },
-        })
-    }, {
-        scope: container,
-        revertOnUpdate: true,
-        dependencies: [isReady]
-    })
-
-
-    // const ItemRender = useMemo(() => {
-    //     return (
-    //         data.map((col: any, index: number) => (
-    //             <div
-    //                 key={index}
-    //                 className={style.archive__col}
-    //                 ref={el => { if (el) colRefs.current[index] = el; }}
-    //             >
-    //                 {col.map((item: any, idx: number) => {
-    //                     const { kind} = item?.media || {};
-    //                     const flatIndex = data.slice(0, index).reduce((sum: number, c: any) => sum + c.length, 0) + idx;
-
-    //                     switch (kind) {
-    //                         case 'file':
-    //                             return <VideoModule
-    //                                 key={idx}
-    //                                 data={item}
-    //                                 ref={el => { if (el?.item) itemRefs.current[flatIndex] = el.item; }}
-    //                             />;
-    //                         case 'image':
-    //                             return <ImageModule
-    //                                 key={idx}
-    //                                 data={item}
-    //                                 ref={el => { if (el?.item) itemRefs.current[flatIndex] = el.item; }}
-    //                             />;
-    //                         default:
-    //                             return null;
-    //                     }
-    //                 })}
-    //             </div>
-    //         ))
-    //     )
-    // }, [data]);
-
-    return (
-        <section className={style.archive} ref={container} style={{ '--columns': columns } as React.CSSProperties}>
-            <div className={style.archive__container} ref={innerRef}>
-                {/* {ItemRender} */}
-                {data.map((col: any, index: number) => (
-                    <div
-                        key={index}
-                        className={style.archive__col}
-                        ref={el => { if (el) colRefs.current[index] = el; }}
-                    >
-                        {col.map((item: any, idx: number) => {
-                            const { kind} = item?.media || {};
-                            const flatIndex = data.slice(0, index).reduce((sum: number, c: any) => sum + c.length, 0) + idx;
-
-                            switch (kind) {
-                                case 'file':
-                                    return <VideoModule
-                                        key={idx}
-                                        data={item}
-                                        ref={el => { if (el?.item) itemRefs.current[flatIndex] = el.item; }}
-                                    />;
-                                case 'image':
-                                    return <ImageModule
-                                        key={idx}
-                                        data={item}
-                                        ref={el => { if (el?.item) itemRefs.current[flatIndex] = el.item; }}
-                                    />;
-                                default:
-                                    return null;
-                            }
-                        })}
-                    </div>
-                ))}
-            </div>
-        </section>
-    )
+function Icon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg viewBox="0 0 18 18" aria-hidden="true">
+      <path d={icons[name]} />
+    </svg>
+  );
 }
-
-const VideoModule = forwardRef<{ item: HTMLDivElement | null; isVideo: boolean }, any>((props, ref) => {
-    const itemRef = useRef<HTMLDivElement>(null);
-
-    const { videoRef } = useVideoRenderer({
-        url: props?.data?.media?.url,
-        type: 'video/mp4',
-        autoPlay: true,
-        loop: true,
-        muted: true,
-        playsInline: true,
-    })
-
-    useImperativeHandle(ref, () => ({
-        item: itemRef.current,
-        isVideo: true
-    }));
-
-    return (
-        <div className={style.item} ref={itemRef}>
-            <video ref={videoRef} className={style.video}/>
-        </div>
-    )
-})
-
-VideoModule.displayName = 'VideoModule';
-
-
-const ImageModule = forwardRef<{ item: HTMLDivElement | null; isVideo: boolean }, any>((props, ref) => {
-    const { data } = props;
-
-    const itemRef = useRef<HTMLDivElement>(null);
-
-    useImperativeHandle(ref, () => ({
-        item: itemRef.current,
-        isVideo: false
-    }));
-
-    return (
-        <div className={style.item} ref={itemRef}>
-            <ImagePlaceholder
-                src={data?.media?.url}
-                alt={data?.media?.alt}
-                dimensions={{
-                    width: data?.media?.width,
-                    height: data?.media?.height,
-                }}
-                className={style.image}
+function Viewer({
+  rows,
+  start,
+  close,
+}: {
+  rows: Entry[];
+  start: number;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [n, setN] = useState(start),
+    x = rows[n];
+  const [failed, setFailed] = useState("");
+  useEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    const root = document.documentElement,
+      old = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      el.close();
+      root.style.overflow = old;
+    };
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      data-lenis-prevent=""
+      className="lightbox"
+      aria-label="Artwork viewer"
+      onCancel={close}
+      onKeyDown={(e) => {
+        if ((e.target as HTMLElement).tagName === "VIDEO") return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          setN(
+            Math.max(
+              0,
+              Math.min(rows.length - 1, n + (e.key === "ArrowLeft" ? -1 : 1)),
+            ),
+          );
+        }
+      }}
+    >
+      <div className="light-top">
+        <span aria-live="polite">
+          {n + 1} / {rows.length}
+        </span>
+        <span id="light-collection">{x.collection}</span>
+        <button className="close" aria-label="Close viewer" onClick={close}>
+          ×
+        </button>
+      </div>
+      <div className="light-main">
+        <button
+          aria-label="Previous artwork"
+          className="light-arrow"
+          disabled={!n}
+          onClick={() => setN(n - 1)}
+        >
+          ‹
+        </button>
+        <div id="light-media" key={x.id}>
+          {failed === x.id ? (
+            <span>Media unavailable. Try opening the original.</span>
+          ) : x.video ? (
+            <video
+              controls
+              playsInline
+              muted
+              preload="metadata"
+              poster={x.poster || undefined}
+              src={x.url}
+              onError={() => setFailed(x.id)}
+              aria-label={x.alt}
             />
+          ) : (
+            <img src={x.url} alt={x.alt} onError={() => setFailed(x.id)} />
+          )}
         </div>
-    )
-})
-
-
-ImageModule.displayName = 'ImageModule';
-
-
-export default ArchiveModule;
+        <button
+          aria-label="Next artwork"
+          className="light-arrow"
+          disabled={n === rows.length - 1}
+          onClick={() => setN(n + 1)}
+        >
+          ›
+        </button>
+      </div>
+      <div className="light-bottom">
+        <div>
+          {x.title && <h2>{x.title}</h2>}
+          {x.caption && <p>{x.caption}</p>}
+          <span id="light-meta">
+            {[x.category, x.year].filter(Boolean).join(" · ")}
+          </span>
+        </div>
+        <a href={x.url} target="_blank" rel="noopener noreferrer">
+          Open original
+        </a>
+      </div>
+    </dialog>
+  );
+}
+function Thumbnail({ x, dense }: { x: Entry; dense: boolean }) {
+  const [broken, setBroken] = useState(false);
+  const sizes = dense
+    ? "(max-width:740px) 34vw, (max-width:1050px) 25vw, 20vw"
+    : "(max-width:390px) 100vw, (max-width:740px) 50vw, 33vw";
+  return (
+    <>
+      {x.poster && !broken ? (
+        <img
+          src={thumb(x.poster, 720)}
+          srcSet={
+            x.poster.startsWith("https://images.prismic.io/")
+              ? [320, 480, 720, 960]
+                  .map((w) => thumb(x.poster, w) + " " + w + "w")
+                  .join(", ")
+              : undefined
+          }
+          sizes={sizes}
+          loading="lazy"
+          decoding="async"
+          alt={x.alt}
+          onError={() => setBroken(true)}
+        />
+      ) : (
+        <span className="no-poster">
+          {x.video ? "Open video" : "Open image"}
+        </span>
+      )}
+      {x.video && (
+        <span className="play" aria-hidden="true">
+          ▶
+        </span>
+      )}
+      {x.featured && (
+        <span className="item-mark" aria-label="Featured">
+          ★
+        </span>
+      )}
+    </>
+  );
+}
+export default function ArchiveModule({ items }: { items: Entry[] }) {
+  const [order, setOrder] = useState<Entry[] | null>(null),
+    [category, setCategory] = useState(""),
+    [collection, setCollection] = useState(""),
+    [year, setYear] = useState(""),
+    [featured, setFeatured] = useState(false),
+    [dense, setDense] = useState(false),
+    [limit, setLimit] = useState(batch),
+    [active, setActive] = useState<number | null>(null);
+  const options = (field: "category" | "collection" | "year") =>
+    Array.from(new Set(items.map((x) => x[field]).filter(Boolean))).sort();
+  const rows = (order ?? items).filter(
+    (x) =>
+      (!category || category === x.category) &&
+      (!collection || collection === x.collection) &&
+      (!year || year === x.year) &&
+      (!featured || x.featured),
+  );
+  const grid = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const node = grid.current!;
+    if (dense || typeof ResizeObserver === "undefined") return;
+    const cards = Array.from(node.children) as HTMLElement[];
+    const heights = cards.map((el) =>
+      Math.ceil(el.getBoundingClientRect().height),
+    );
+    node.style.gridAutoRows = "1px";
+    cards.forEach((el, i) => {
+      el.style.gridRowEnd = "span " + heights[i];
+    });
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        el.style.gridRowEnd =
+          "span " + Math.ceil(el.getBoundingClientRect().height);
+      }
+    });
+    for (const child of Array.from(node.children)) observer.observe(child);
+    return () => {
+      observer.disconnect();
+      node.style.gridAutoRows = "";
+      cards.forEach((el) => {
+        el.style.gridRowEnd = "";
+      });
+    };
+  }, [dense, limit, category, collection, year, featured, order, items]);
+  function clear() {
+    setCategory("");
+    setCollection("");
+    setYear("");
+    setFeatured(false);
+    setLimit(batch);
+  }
+  function shuffle() {
+    const arr = [...(order ?? items)];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    setOrder(arr);
+    setLimit(batch);
+  }
+  const reset = category || collection || year || featured;
+  return (
+    <section className={style.archive}>
+      <header className="masthead">
+        <div>
+          <h1>
+            Archive<span>.</span>
+          </h1>
+          <p>Studies, experiments &amp; things made along the way.</p>
+        </div>
+        <span className="count">{items.length} works &amp; fragments</span>
+      </header>
+      <section className="controls" aria-label="Archive controls">
+        <div className="filters">
+          {["", ...options("category")].map((c) => (
+            <button
+              className="category"
+              key={c}
+              aria-pressed={category === c}
+              onClick={() => {
+                setCategory(c);
+                setLimit(batch);
+              }}
+            >
+              {c || "All"}
+            </button>
+          ))}
+        </div>
+        <div className="toolbar">
+          <div className="secondary-filters">
+            {(["collection", "year"] as const).map((field) => {
+              const choices = options(field);
+              if (!choices.length) return null;
+              return (
+                <label key={field} className="select-shell">
+                  <select
+                    aria-label={field}
+                    value={field === "year" ? year : collection}
+                    onChange={(e) => {
+                      (field === "year" ? setYear : setCollection)(
+                        e.target.value,
+                      );
+                      setLimit(batch);
+                    }}
+                  >
+                    <option value="">All {field}s</option>
+                    {(field === "year" ? choices.reverse() : choices).map(
+                      (v) => (
+                        <option key={v}>{v}</option>
+                      ),
+                    )}
+                  </select>
+                  <Icon name="Select" />
+                </label>
+              );
+            })}
+            <button
+              className="filter-button"
+              aria-pressed={featured}
+              onClick={() => {
+                setFeatured(!featured);
+                setLimit(batch);
+              }}
+            >
+              <Icon name="Featured" />
+              Featured
+            </button>
+            <button className="filter-button" onClick={shuffle}>
+              <Icon name="Shuffle" />
+              Shuffle
+            </button>
+          </div>
+          <div className="view-switch" role="group" aria-label="Layout">
+            {(["Gallery", "Index"] as const).map((v) => (
+              <button
+                key={v}
+                aria-pressed={dense === (v === "Index")}
+                onClick={() => setDense(v === "Index")}
+              >
+                <Icon name={v} />
+                {v}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <div className="results-bar">
+        <span role="status">
+          {rows.length} {rows.length === 1 ? "work" : "works"}
+        </span>
+        {reset && (
+          <button className="quiet" onClick={clear}>
+            Clear filters
+          </button>
+        )}
+        {order && (
+          <button className="order-status" onClick={() => setOrder(null)}>
+            Reset order
+          </button>
+        )}
+      </div>
+      <div ref={grid} className={"gallery-grid" + (dense ? " index-grid" : "")}>
+        {rows.slice(0, limit).map((x, i) => (
+          <article key={x.id} className="entry">
+            <button
+              className="entry-thumb"
+              style={{ aspectRatio: dense ? "4/3" : String(x.ratio) }}
+              aria-label={
+                "View " + (x.video ? "video" : "image") + ": " + x.alt
+              }
+              onClick={() => setActive(i)}
+            >
+              <Thumbnail x={x} dense={dense} />
+            </button>
+            <div className="entry-meta">
+              <h2 className="entry-title">{x.title}</h2>
+              <span className="entry-type">{x.video ? "Motion" : "Still"}</span>
+            </div>
+            <div className="entry-sub">
+              <span className="entry-cat">{x.category}</span>
+              {x.year}
+              {x.collection && (
+                <button
+                  className="entry-collection"
+                  onClick={() => {
+                    clear();
+                    setCollection(x.collection);
+                  }}
+                >
+                  {x.collection}
+                </button>
+              )}
+            </div>
+            {x.caption && <p className="entry-caption">{x.caption}</p>}
+          </article>
+        ))}
+      </div>
+      {!rows.length ? (
+        <div className="empty">
+          <h2>No matching works.</h2>
+          {reset && <button onClick={clear}>Clear filters</button>}
+        </div>
+      ) : (
+        <div className="more-wrap">
+          {rows.length > limit && (
+            <button onClick={() => setLimit(limit + batch)}>Load more</button>
+          )}
+          <span>
+            {Math.min(rows.length, limit)} of {rows.length} works
+          </span>
+        </div>
+      )}
+      {active !== null && (
+        <Viewer rows={rows} start={active} close={() => setActive(null)} />
+      )}
+    </section>
+  );
+}
