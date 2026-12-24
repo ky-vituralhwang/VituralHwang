@@ -1,14 +1,12 @@
 import { NativeLanding } from "@/modules/Landing/Native";
 import ProjectSlice, { type ProjectSliceProps } from "@/slices/ProjectSlice";
 import { LandingIntroVideo } from "@/modules/Landing/Native";
-import PortfolioFooter from "@/components/PortfolioFooter";
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
 import { createClient } from "@/prismicio";
 import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
-import LandingHeroModule from "@/modules/Landing/Hero";
 import { isFilled } from "@prismicio/client";
 
 export const generateMetadata = async ({ params }: { params: Promise<{ uid: any }> }) => {
@@ -38,33 +36,20 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
         ...(isTextColorFilled && { color: text_color }),
     } as React.CSSProperties
 
-    if (uid === "interdisciplinary-creative") {
-        const {data} = await client.getSingle("global_setting")
-        return <MainLayout isLandingPage><div style={wrapperStyle}>
-            <NativeLanding email={data.email || "vituralhwang@gmail.com"}>
-                <SliceZone slices={page.data.slices} components={{...components, project_slice: LandingProjectSlice}} context={{landingNative:true}}/>
-            </NativeLanding>
-        </div></MainLayout>
-    }
-
+    const {data} = await client.getSingle("global_setting");
     return (
-        <MainLayout
-            isLandingPage
-        >
-            <div
-                style={wrapperStyle}
-            >
-                <LandingHeroModule data={page.data}/>
-                <SliceZone
-                    slices={page.data.slices}
-                    components={components}
-                    context={{ landing: true }}
-                />
+        <MainLayout isLandingPage>
+            <div style={wrapperStyle}>
+                <NativeLanding email={data.email || "vituralhwang@gmail.com"}>
+                    <SliceZone
+                        slices={page.data.slices}
+                        components={{...components, project_slice: LandingProjectSlice}}
+                        context={{landingNative:true}}
+                    />
+                </NativeLanding>
             </div>
-
-            <PortfolioFooter />
         </MainLayout>
-    )
+    );
 }
 
 
