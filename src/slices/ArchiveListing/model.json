@@ -18,6 +18,20 @@
             "label": "List Media(Image, Video)",
             "repeat": true,
             "fields": {
+              "content_type": {
+                "type": "Select",
+                "config": {
+                  "label": "Content Type",
+                  "options": ["Media", "External Project"],
+                  "default_value": "Media"
+                }
+              },
+              "external_url": {
+                "type": "Text",
+                "config": {
+                  "label": "External URL (Facebook, Instagram, Vimeo)"
+                }
+              },
               "media": {
                 "type": "Link",
                 "config": {
@@ -70,6 +84,28 @@
                 "config": {
                   "label": "Featured",
                   "default_value": false
+                }
+              },
+              "aspect_ratio": {
+                "type": "Select",
+                "config": {
+                  "label": "Aspect Ratio (External Project)",
+                  "options": ["Original", "16:9", "4:5", "1:1", "9:16"],
+                  "default_value": "Original"
+                }
+              },
+              "role": {
+                "type": "Text",
+                "config": {
+                  "label": "Role"
+                }
+              },
+              "display_mode": {
+                "type": "Select",
+                "config": {
+                  "label": "Display Mode",
+                  "options": ["Embed", "Open original"],
+                  "default_value": "Embed"
                 }
               }
             }
