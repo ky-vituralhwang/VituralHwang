@@ -17,7 +17,7 @@ type Featured = { slice: { primary: {
 } } };
 export function SectionHeader({slice}: Header) {
   const p=slice.primary;
-  return <div className={s.bar}><h2>{p.heading}</h2>{p.supporting_text && <p>{p.supporting_text}</p>}</div>;
+  return <div className={s.bar}><h1>{p.heading}</h1>{p.supporting_text && <p>{p.supporting_text}</p>}</div>;
 }
 function MediaCard({media,caption,href}: {media?: Media;caption?: string | null;href?: string}) {
   if (!media || !("url" in media) || !media.url) return null;
@@ -47,3 +47,7 @@ export function NativeLanding({children,email}: {children:ReactNode;email:string
   </div></div>;
 }
 export { References };
+
+export function LandingIntroVideo({src}: {src:string}) {
+  return <div className={s.hero}><Clip src={src} title="Interdisciplinary Creative"/></div>;
+}

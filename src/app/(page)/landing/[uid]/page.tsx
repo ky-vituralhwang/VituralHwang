@@ -1,5 +1,6 @@
 import { NativeLanding } from "@/modules/Landing/Native";
-import SelectedWorks from "@/modules/Landing/Selected";
+import ProjectSlice, { type ProjectSliceProps } from "@/slices/ProjectSlice";
+import { LandingIntroVideo } from "@/modules/Landing/Native";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import MainLayout from "@/base/Layouts/Layout"
 import generateSEO from "@/base/SEO";
@@ -37,18 +38,12 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
         ...(isTextColorFilled && { color: text_color }),
     } as React.CSSProperties
 
-    if (uid === "interdisciplinary-creative" && page.data.slices.some(s => String(s.slice_type) === "landing_featured_project")) {
+    if (uid === "interdisciplinary-creative") {
         const {data} = await client.getSingle("global_setting")
         return <MainLayout isLandingPage><div style={wrapperStyle}>
             <NativeLanding email={data.email || "vituralhwang@gmail.com"}>
-                <SliceZone slices={page.data.slices} components={components} context={{landingNative:true}}/>
+                <SliceZone slices={page.data.slices} components={{...components, project_slice: LandingProjectSlice}} context={{landingNative:true}}/>
             </NativeLanding>
-        </div></MainLayout>
-    }
-    if (uid === "interdisciplinary-creative" && page.data.slices.some(s => s.slice_type === "project_slice" && s.variation === "detail" && s.primary.big_title)) {
-        const {data} = await client.getSingle("global_setting")
-        return <MainLayout isLandingPage><div style={wrapperStyle}>
-            <SelectedWorks slices={page.data.slices} email={data.email || "vituralhwang@gmail.com"} />
         </div></MainLayout>
     }
 
@@ -74,3 +69,11 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
 
 
 export default LandingPage;
+
+function LandingProjectSlice(props: ProjectSliceProps) {
+    if (props.slice.variation === "default") {
+        const video = props.slice.primary.video;
+        if (video && "url" in video && video.url) return <LandingIntroVideo src={video.url}/>;
+    }
+    return <ProjectSlice {...props}/>;
+}

@@ -5,7 +5,6 @@ import type { Content } from "@prismicio/client";
 import LandingBody from "../Body";
 import s from "./style.module.scss";
 
-type Slices = Content.LandingPageDocument["data"]["slices"];
 type Card = Content.LandingPageBodySlice["primary"]["list"][number];
 
 export function Clip({ src, title, hover = false }: { src: string; title: string; hover?: boolean }) {
@@ -56,34 +55,3 @@ export function References({slice}: {slice: Content.LandingPageBodySlice}) {
   </div>;
 }
 
-export default function SelectedWorks({slices,email}: {slices: Slices; email: string}) {
-  return <div className={s.page} id="selected-top">
-    {slices.map((slice,i) => {
-      if (slice.slice_type === "landing_page_body") {
-        const prev = slices[i-1];
-        if (prev?.slice_type === "project_slice" && prev.variation === "detail" && prev.primary.big_title)
-          return <div className={s.feature} key={slice.id}>{slice.primary.list.map((item,n)=>tile(item,n,false,slice.primary.link_label || undefined))}</div>;
-        return <References key={slice.id} slice={slice}/>;
-      }
-      if (slice.slice_type !== "project_slice") return null;
-      if (slice.variation === "default") {
-        const video = slice.primary.video;
-        return video && "url" in video && video.url ? <div key={slice.id} className={s.hero}><Clip src={video.url} title="Interdisciplinary Creative"/></div> : null;
-      }
-      if (slice.variation !== "detail") return null;
-      const {big_title,list_content} = slice.primary;
-      const row = list_content[0];
-      const lines = row?.description?.map(line=>"text" in line ? line.text : "") || [];
-      if (!big_title) return <div className={s.bar} key={slice.id}><h1>{row?.title}</h1><p>{lines.join(" ")}</p></div>;
-      return <div className={s.copy} key={slice.id}>
-        <div><h2>{big_title}</h2><small>{row?.title}</small></div>
-        <div><p>{lines[0]}</p><small>{lines.slice(1).join(" ")}</small></div>
-      </div>;
-    })}
-    <div className={s.contact}>
-      <div><small>HOANG ANH KY</small>Interdisciplinary Creative</div>
-      <div><small>EMAIL</small><a href={"mailto:"+email}>{email}</a></div>
-      <a href="#selected-top">Back to top ↑</a>
-    </div>
-  </div>;
-}
