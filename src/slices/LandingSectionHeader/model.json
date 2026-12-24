@@ -1,0 +1,30 @@
+{
+  "id": "landing_section_header",
+  "type": "SharedSlice",
+  "name": "Landing Section Header",
+  "description": "Landing Section Header",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Landing Section Header",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "supporting_text": {
+          "type": "Text",
+          "config": {
+            "label": "Supporting text"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

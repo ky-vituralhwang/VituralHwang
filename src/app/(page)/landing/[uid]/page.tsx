@@ -1,3 +1,4 @@
+import { NativeLanding } from "@/modules/Landing/Native";
 import SelectedWorks from "@/modules/Landing/Selected";
 import PortfolioFooter from "@/components/PortfolioFooter";
 import MainLayout from "@/base/Layouts/Layout"
@@ -36,6 +37,14 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
         ...(isTextColorFilled && { color: text_color }),
     } as React.CSSProperties
 
+    if (uid === "interdisciplinary-creative" && page.data.slices.some(s => String(s.slice_type) === "landing_featured_project")) {
+        const {data} = await client.getSingle("global_setting")
+        return <MainLayout isLandingPage><div style={wrapperStyle}>
+            <NativeLanding email={data.email || "vituralhwang@gmail.com"}>
+                <SliceZone slices={page.data.slices} components={components} context={{landingNative:true}}/>
+            </NativeLanding>
+        </div></MainLayout>
+    }
     if (uid === "interdisciplinary-creative" && page.data.slices.some(s => s.slice_type === "project_slice" && s.variation === "detail" && s.primary.big_title)) {
         const {data} = await client.getSingle("global_setting")
         return <MainLayout isLandingPage><div style={wrapperStyle}>

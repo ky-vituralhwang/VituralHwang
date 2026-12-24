@@ -1,0 +1,112 @@
+{
+  "id": "landing_featured_project",
+  "type": "SharedSlice",
+  "name": "Landing Featured Project",
+  "description": "Landing Featured Project",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Landing Featured Project",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "project": {
+          "type": "Link",
+          "config": {
+            "label": "Project",
+            "select": "document",
+            "customtypes": [
+              {
+                "id": "project",
+                "fields": [
+                  "title",
+                  "work_detail_image",
+                  "thumbnail"
+                ]
+              }
+            ]
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Project title"
+          }
+        },
+        "role": {
+          "type": "Text",
+          "config": {
+            "label": "Role"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        },
+        "focus": {
+          "type": "Text",
+          "config": {
+            "label": "Focus"
+          }
+        },
+        "project_link": {
+          "type": "Link",
+          "config": {
+            "label": "Project link",
+            "select": null,
+            "allowText": false,
+            "allowTargetBlank": false
+          }
+        },
+        "main_media": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video",
+            "select": "media",
+            "allowText": false
+          }
+        },
+        "main_caption": {
+          "type": "Text",
+          "config": {
+            "label": "Main media caption"
+          }
+        },
+        "left_media": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video",
+            "select": "media",
+            "allowText": false
+          }
+        },
+        "left_caption": {
+          "type": "Text",
+          "config": {
+            "label": "Left media caption"
+          }
+        },
+        "right_media": {
+          "type": "Link",
+          "config": {
+            "label": "Image or video",
+            "select": "media",
+            "allowText": false
+          }
+        },
+        "right_caption": {
+          "type": "Text",
+          "config": {
+            "label": "Right media caption"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

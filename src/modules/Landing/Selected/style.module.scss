@@ -11,7 +11,7 @@
 .bar,.heading {display:flex;justify-content:space-between;align-items:center;gap:24px}
 .bar {
   padding:clamp(28px,3vw,54px) 0;border-bottom:var(--line);
-  h1 {font-size:clamp(26px,2vw,36px);letter-spacing:-.04em}
+  h1,h2 {font-size:clamp(26px,2vw,36px);letter-spacing:-.04em}
   p {color:#bdbebe;text-align:right}
 }
 .copy,.feature {display:grid;grid-template-columns:var(--pair);gap:8px}
@@ -58,3 +58,5 @@
   .contact > a {margin-left:0}
 }
 @media(max-width:420px){.feature {grid-template-columns:100%}}
+
+.description > p + p {margin-top:1em}

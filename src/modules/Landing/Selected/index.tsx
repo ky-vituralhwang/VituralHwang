@@ -8,7 +8,7 @@ import s from "./style.module.scss";
 type Slices = Content.LandingPageDocument["data"]["slices"];
 type Card = Content.LandingPageBodySlice["primary"]["list"][number];
 
-function Clip({ src, title, hover = false }: { src: string; title: string; hover?: boolean }) {
+export function Clip({ src, title, hover = false }: { src: string; title: string; hover?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current;
@@ -26,7 +26,7 @@ function Clip({ src, title, hover = false }: { src: string; title: string; hover
     onPointerLeave={hover ? e => e.currentTarget.pause() : undefined} />;
 }
 
-function tile(item: Card, index: number, reference = false, label = "View project") {
+export function tile(item: Card, index: number, reference = false, label = "View project") {
   const {asset, link_url, project} = item;
   const linked = project && "data" in project ? project.data : undefined;
   const src = asset && "url" in asset && asset.url || linked?.work_detail_image?.url || linked?.thumbnail?.url;
@@ -42,7 +42,7 @@ function tile(item: Card, index: number, reference = false, label = "View projec
   </a>;
 }
 
-function References({slice}: {slice: Content.LandingPageBodySlice}) {
+export function References({slice}: {slice: Content.LandingPageBodySlice}) {
   const [labels,setLabels] = useState(false);
   return <div className={labels ? s.labels : s.plain}>
     <div className={s.heading}>

@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 
 export const components = {
+  landing_section_header: dynamic(() => import("./LandingSectionHeader")),
+  landing_featured_project: dynamic(() => import("./LandingFeaturedProject")),
   about_richtext: dynamic(() => import("./AboutRichtext")),
   about_skill: dynamic(() => import("./AboutSkill")),
   archive_listing: dynamic(() => import("./ArchiveListing")),
