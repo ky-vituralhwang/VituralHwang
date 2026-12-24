@@ -66,7 +66,7 @@ function Clip({
     </button>
   );
 }
-const studies = [
+const defaults = [
   [
     "Arcan",
     "Arcan.mp4",
@@ -107,6 +107,57 @@ export default function VituralLightModule({
     [intro, setIntro] = useState(false),
     [image, setImage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+  // Keep a study paired to its clip even if the editor moves a text block.
+  const keys = [
+    "8eeece85-ec69-4ba0-b389-b73dbdeedf05",
+    "d4334c5d-7198-45fc-8845-ab539194eca8",
+    "b256b08d-b339-462d-859b-d3e141ef1169",
+    "1c414675-1a81-4cb7-a89c-7074e18809d0",
+    "cab47386-0353-407d-b0e6-5302cf5586e3",
+    "fec10d17-3059-46a1-802f-1417c34f9882",
+    "727b1d60-e273-4f75-b2e0-c96631150703",
+  ];
+  const copy = data.slices.flatMap((slice) => {
+    if (
+      slice.slice_type !== "vituralight_slice" ||
+      slice.variation !== "2Columns"
+    )
+      return [];
+    return [
+      {
+        id: slice.id,
+        title: slice.primary.title
+          .map((b) => ("text" in b ? b.text : ""))
+          .filter(Boolean),
+        description: slice.primary.description
+          .map((b) => ("text" in b ? b.text : ""))
+          .join(" ")
+          .trim(),
+      },
+    ];
+  });
+  // Some API versions do not preserve editor keys. The original layout has one legacy two-column block.
+  const keyed = copy.some((block) =>
+    keys.some((key) => block.id?.includes(key)),
+  );
+  const field = (index: number) =>
+    keyed
+      ? copy.find((block) => block.id?.includes(keys[index]))
+      : copy.length === keys.length + 1
+        ? copy[index === 0 ? 0 : index + 1]
+        : undefined;
+  const heroCopy = field(0);
+  const heading = heroCopy?.title.length
+    ? heroCopy.title
+    : ["Light as a", "creative tool."];
+  const studies = defaults.map(([name, f, desc], i) => {
+    const entry = field(i + 1);
+    return [
+      entry?.title.join(" ").trim() || name,
+      f,
+      entry?.description || desc,
+    ];
+  });
   const [title, file, description] = studies[current];
   const step = (delta: number) =>
     setCurrent((i) => (i + delta + studies.length) % studies.length);
@@ -157,14 +208,25 @@ export default function VituralLightModule({
           <div>
             <p className="eyebrow">CREATIVE TECHNOLOGY / LIGHTING</p>
             <h1>
-              Light as a<br />
-              creative tool<span className="accent">.</span>
+              {heading.map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {i === heading.length - 1 && line.endsWith(".") ? (
+                    <>
+                      {line.slice(0, -1)}
+                      <span className="accent">.</span>
+                    </>
+                  ) : (
+                    line
+                  )}
+                </span>
+              ))}
             </h1>
           </div>
           <div className="hero-intro">
             <p>
-              A lighting visualization solution designed for real-world creative
-              production.
+              {heroCopy?.description ||
+                "A lighting visualization solution designed for real-world creative production."}
             </p>
             <span>Developed by Hoang Anh Ky</span>
             <button className="intro-link" onClick={() => setIntro(!intro)}>
@@ -266,7 +328,7 @@ export default function VituralLightModule({
             <div className="study-tabs">
               {studies.map(([name], i) => (
                 <button
-                  key={name}
+                  key={studies[i][1]}
                   aria-pressed={i === current}
                   onClick={() => setCurrent(i)}
                 >
