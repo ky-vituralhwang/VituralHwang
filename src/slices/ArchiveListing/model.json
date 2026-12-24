@@ -26,6 +26,51 @@
                   "select": "media",
                   "allowText": true
                 }
+              },
+              "poster": {
+                "type": "Image",
+                "config": {
+                  "label": "Poster Frame (recommended for video)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption"
+                }
+              },
+              "category": {
+                "type": "Text",
+                "config": {
+                  "label": "Category"
+                }
+              },
+              "year": {
+                "type": "Number",
+                "config": {
+                  "label": "Year"
+                }
+              },
+              "collection": {
+                "type": "Text",
+                "config": {
+                  "label": "Collection"
+                }
+              },
+              "featured": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Featured",
+                  "default_value": false
+                }
               }
             }
           }
