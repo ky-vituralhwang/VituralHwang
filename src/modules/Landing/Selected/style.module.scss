@@ -1,0 +1,60 @@
+.page {
+  width:min(92%,1920px); margin:auto; font:16px/1.45 Arial,Helvetica,sans-serif;
+  --line:1px solid #2c2e2e;
+  --pair:repeat(2,minmax(0,1fr));
+  small {display:block;font-size:14px;color:#aaa;margin-top:14px}
+  h2 {font-size:clamp(30px,4vw,64px);line-height:1.05;letter-spacing:-.052em}
+  a:focus-visible,button:focus-visible {outline:2px solid white;outline-offset:-2px}
+  video,img {width:100%;height:100%;display:block;object-fit:cover}
+}
+.hero {aspect-ratio:2.7;overflow:hidden}
+.bar,.heading {display:flex;justify-content:space-between;align-items:center;gap:24px}
+.bar {
+  padding:clamp(28px,3vw,54px) 0;border-bottom:var(--line);
+  h1 {font-size:clamp(26px,2vw,36px);letter-spacing:-.04em}
+  p {color:#bdbebe;text-align:right}
+}
+.copy,.feature {display:grid;grid-template-columns:var(--pair);gap:8px}
+.copy {
+  padding:clamp(42px,5vw,88px) 0 35px;
+  p {font-size:clamp(17px,1.5vw,23px);line-height:1.5}
+  h2 {padding-right:16px}
+}
+.feature {
+  margin-bottom:64px;
+  & + .copy {border-top:var(--line)}
+  .tile:first-child {grid-column:1/-1;figure {aspect-ratio:2.65}}
+}
+.tile {
+  min-width:0;position:relative;display:block;
+  figure {aspect-ratio:16/9;overflow:hidden;margin:0}
+  > div {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0 16px;font-size:clamp(15px,1.3vw,21px);letter-spacing:-.025em}
+  small {margin:0;font-size:12px;white-space:nowrap;letter-spacing:0}
+  &:hover small {text-decoration:underline}
+}
+.heading {
+  border-top:var(--line);padding:45px 0 22px;align-items:flex-end;
+  p {margin-top:12px;color:#aaa}
+  > div:last-child {display:flex;gap:4px;padding:4px;border:var(--line);white-space:nowrap}
+  button {padding:9px 12px;font-size:14px;color:#aaa;cursor:pointer}
+  button[aria-pressed=true] {color:#0b0c0c;background:#eee}
+}
+.labels,.plain {--grid-gap:4px}
+.plain .tile {
+  > div {position:absolute;bottom:0;left:0;right:0;padding:36px 14px 12px;background:linear-gradient(transparent,#000d);opacity:0}
+  &:hover > div,&:focus-visible > div {opacity:1}
+}
+.contact {
+  margin-top:48px;padding:40px 0;display:flex;flex-wrap:wrap;gap:20px 40px;border-top:var(--line);font-size:14px;
+  small {margin:0 0 5px}
+  > a {margin-left:auto}
+}
+@media(max-width:760px){
+  .bar,.heading {flex-direction:column;align-items:flex-start;gap:14px}
+  .bar p {text-align:left}
+  .copy {grid-template-columns:100%;gap:18px}
+  .hero,.feature .tile:first-child figure {aspect-ratio:16/9}
+  .tile > div {flex-wrap:wrap;gap:5px 12px}
+  .contact > a {margin-left:0}
+}
+@media(max-width:420px){.feature {grid-template-columns:100%}}

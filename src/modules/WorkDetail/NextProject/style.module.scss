@@ -1,6 +1,6 @@
 .neighbors {
   display:flex;
-  background:#090a0b;
+  background:var(--background, #0b0c0c);
   color:#aaa;
   font-size:15px;
   line-height:1.4;

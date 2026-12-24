@@ -6,7 +6,7 @@
   min-height:clamp(540px,94svh,1150px);
   padding:clamp(32px,3vw,60px) 3vw 3vw;
   gap:54px;
-  background:#090a0b;
+  background:var(--background, #0b0c0c);
   color:#eee;
   font-size:14px;
   a:hover { text-decoration:underline; }

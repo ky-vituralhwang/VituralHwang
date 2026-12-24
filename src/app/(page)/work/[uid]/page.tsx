@@ -58,7 +58,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     }
     const wrapperStyle = {
         ...(isBackgroundColorFilled && { backgroundColor: background_color }),
-        ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "#090a0b" }),
+        ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "var(--background, #0b0c0c)" }),
         ...(isTextColorFilled && { color: text_color }),
         ...(isSecondaryTextColorFilled && { "--secondary-text-color": secondary_text_color }),
     } as React.CSSProperties;

@@ -1,5 +1,5 @@
 .archive {
-  --bg: #0b0c0d;
+  --bg: var(--background, #0b0c0c);
   --dim: #a4a4a3;
   --line: #303131;
   color: #efefed;

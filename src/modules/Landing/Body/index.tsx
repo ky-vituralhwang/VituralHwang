@@ -42,9 +42,10 @@ const ImageModule = ({ data }: any) => {
 
 interface LandingBodyModuleProps {
     slice: any;
+    renderItem?: (item: any, index: number) => React.ReactNode;
 }
 
-const LandingBodyModule = ({ slice }: LandingBodyModuleProps) => {
+const LandingBodyModule = ({ slice, renderItem }: LandingBodyModuleProps) => {
     const { number_of_columns, list } = slice?.primary || {};
 
     const realColumns = number_of_columns || 2;
@@ -59,6 +60,7 @@ const LandingBodyModule = ({ slice }: LandingBodyModuleProps) => {
             } as any}
         >
             {list?.map((item: any, idx: number) => {
+                if (renderItem) return renderItem(item, idx);
                 const { asset, link_url } = item || {};
                 const type = asset?.kind;
                 
