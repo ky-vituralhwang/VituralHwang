@@ -21,6 +21,34 @@ function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   );
 }
+function ExternalViewer({ x }: { x: Entry }) {
+  const [failed, setFailed] = useState(false);
+  return x.embed && !x.direct && !failed ? (
+    <div className="external-viewer">
+      <iframe
+        src={x.embed}
+        title={x.alt}
+        allow="fullscreen; picture-in-picture; encrypted-media"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+        onError={() => setFailed(true)}
+      />
+      <a href={x.url} target="_blank" rel="noopener noreferrer">
+        Can't view this embed? Open on {x.provider} ↗
+      </a>
+    </div>
+  ) : (
+    <a
+      className="external-fallback"
+      href={x.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {x.poster && <img src={x.poster} alt={x.alt} />}
+      <span>Open on {x.provider} ↗</span>
+    </a>
+  );
+}
 function Viewer({
   rows,
   start,
@@ -86,6 +114,8 @@ function Viewer({
         <div id="light-media" key={x.id}>
           {failed === x.id ? (
             <span>Media unavailable. Try opening the original.</span>
+          ) : x.provider ? (
+            <ExternalViewer x={x} />
           ) : x.video ? (
             <video
               controls
@@ -115,7 +145,9 @@ function Viewer({
           {x.title && <h2>{x.title}</h2>}
           {x.caption && <p>{x.caption}</p>}
           <span id="light-meta">
-            {[x.category, x.year].filter(Boolean).join(" · ")}
+            {[x.provider, x.role, x.category, x.year]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
         </div>
         <a href={x.url} target="_blank" rel="noopener noreferrer">
@@ -150,12 +182,16 @@ function Thumbnail({ x, dense }: { x: Entry; dense: boolean }) {
         />
       ) : (
         <span className="no-poster">
-          {x.video ? "Open video" : "Open image"}
+          {x.provider
+            ? "Open on " + x.provider
+            : x.video
+              ? "Open video"
+              : "Open image"}
         </span>
       )}
-      {x.video && (
+      {(x.video || x.provider) && (
         <span className="play" aria-hidden="true">
-          ▶
+          {x.provider ? "↗" : "▶"}
         </span>
       )}
       {x.featured && (
@@ -169,6 +205,7 @@ function Thumbnail({ x, dense }: { x: Entry; dense: boolean }) {
 export default function ArchiveModule({ items }: { items: Entry[] }) {
   const [order, setOrder] = useState<Entry[] | null>(null),
     [category, setCategory] = useState(""),
+    [kind, setKind] = useState(""),
     [collection, setCollection] = useState(""),
     [year, setYear] = useState(""),
     [featured, setFeatured] = useState(false),
@@ -179,6 +216,7 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
     Array.from(new Set(items.map((x) => x[field]).filter(Boolean))).sort();
   const rows = (order ?? items).filter(
     (x) =>
+      (!kind || (kind === "Projects" ? !!x.provider : !x.provider)) &&
       (!category || category === x.category) &&
       (!collection || collection === x.collection) &&
       (!year || year === x.year) &&
@@ -211,9 +249,10 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
         el.style.gridRowEnd = "";
       });
     };
-  }, [dense, limit, category, collection, year, featured, order, items]);
+  }, [dense, limit, category, kind, collection, year, featured, order, items]);
   function clear() {
     setCategory("");
+    setKind("");
     setCollection("");
     setYear("");
     setFeatured(false);
@@ -228,7 +267,7 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
     setOrder(arr);
     setLimit(batch);
   }
-  const reset = category || collection || year || featured;
+  const reset = kind || category || collection || year || featured;
   return (
     <section className={style.archive}>
       <header className="masthead">
@@ -258,6 +297,21 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
         </div>
         <div className="toolbar">
           <div className="secondary-filters">
+            <label className="select-shell">
+              <select
+                aria-label="Content type"
+                value={kind}
+                onChange={(e) => {
+                  setKind(e.target.value);
+                  setLimit(batch);
+                }}
+              >
+                <option value="">All types</option>
+                <option value="Projects">Projects</option>
+                <option value="Experiments">Experiments</option>
+              </select>
+              <Icon name="Select" />
+            </label>
             {(["collection", "year"] as const).map((field) => {
               const choices = options(field);
               if (!choices.length) return null;
@@ -336,19 +390,31 @@ export default function ArchiveModule({ items }: { items: Entry[] }) {
               className="entry-thumb"
               style={{ aspectRatio: dense ? "4/3" : String(x.ratio) }}
               aria-label={
-                "View " + (x.video ? "video" : "image") + ": " + x.alt
+                "View " +
+                (x.provider ? "project" : x.video ? "video" : "image") +
+                ": " +
+                x.alt
               }
-              onClick={() => setActive(i)}
+              onClick={() =>
+                x.direct
+                  ? window.open(x.url, "_blank", "noopener,noreferrer")
+                  : setActive(i)
+              }
             >
               <Thumbnail x={x} dense={dense} />
             </button>
             <div className="entry-meta">
               <h2 className="entry-title">{x.title}</h2>
-              <span className="entry-type">{x.video ? "Motion" : "Still"}</span>
+              <span
+                className={"entry-type" + (x.provider ? " external-type" : "")}
+              >
+                {x.provider || (x.video ? "Motion" : "Still")}
+              </span>
             </div>
             <div className="entry-sub">
               <span className="entry-cat">{x.category}</span>
               {x.year}
+              {x.role && <span>{x.role}</span>}
               {x.collection && (
                 <button
                   className="entry-collection"

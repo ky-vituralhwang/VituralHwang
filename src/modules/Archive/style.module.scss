@@ -629,4 +629,37 @@
       transition: none !important;
     }
   }
+  :global(.external-viewer),
+  :global(.external-fallback) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    color: inherit;
+  }
+  :global(.external-viewer) iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 0;
+    background: #111;
+  }
+  :global(.external-viewer) a,
+  :global(.external-fallback) span {
+    font-size: 13px;
+    color: var(--dim);
+    text-align: center;
+  }
+  :global(.external-fallback) img {
+    max-width: 100%;
+    max-height: 85%;
+    object-fit: contain;
+  }
+  :global(.index-grid) :global(.external-type) {
+    display: inline;
+  }
 }
