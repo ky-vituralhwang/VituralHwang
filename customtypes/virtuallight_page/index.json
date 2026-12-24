@@ -37,6 +37,27 @@
             },
             "vituralight_recognized_potential": {
               "type": "SharedSlice"
+            },
+            "vituralight_hero": {
+              "type": "SharedSlice"
+            },
+            "vituralight_overview": {
+              "type": "SharedSlice"
+            },
+            "vituralight_workflow": {
+              "type": "SharedSlice"
+            },
+            "vituralight_field_studies": {
+              "type": "SharedSlice"
+            },
+            "vituralight_development": {
+              "type": "SharedSlice"
+            },
+            "vituralight_recognition": {
+              "type": "SharedSlice"
+            },
+            "vituralight_contact": {
+              "type": "SharedSlice"
             }
           }
         }

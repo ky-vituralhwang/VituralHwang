@@ -1,0 +1,149 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Built through",
+              "spans": []
+            },
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "experimentation.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Behind VituraLight is an ongoing exploration of accessible light-mapping, hardware design and creative control.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "images": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-1",
+            "value": [
+              [
+                "image",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "0e95b4a2-49ed-439e-8787-0dec93354ce3",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "aOSuTJ5xUNkB1qkV",
+                    "url": "https://images.prismic.io/vituralhwang/aOSuTJ5xUNkB1qkV_circuit1.webp?auto=format,compress",
+                    "height": "816",
+                    "width": "1920",
+                    "size": "41218",
+                    "name": "circuit1.webp",
+                    "date": "1759817293008"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-2",
+            "value": [
+              [
+                "image",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "0366a9b4-faa2-4d00-8e3a-8263902772f7",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "aOSuTZ5xUNkB1qkW",
+                    "url": "https://images.prismic.io/vituralhwang/aOSuTZ5xUNkB1qkW_circuit2.webp?auto=format,compress",
+                    "height": "817",
+                    "width": "1920",
+                    "size": "24556",
+                    "name": "circuit2.webp",
+                    "date": "1759817293995"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-3",
+            "value": [
+              [
+                "image",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "f95d1b56-3da3-4184-8a66-13a7a699e581",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "aOSuTp5xUNkB1qkX",
+                    "url": "https://images.prismic.io/vituralhwang/aOSuTp5xUNkB1qkX_circuit3.webp?auto=format,compress",
+                    "height": "815",
+                    "width": "1919",
+                    "size": "41862",
+                    "name": "circuit3.webp",
+                    "date": "1759817294995"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-4",
+            "value": [
+              [
+                "image",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "9015bdb3-0222-446f-b1c1-1f5fe31682fd",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "aOSuT55xUNkB1qkZ",
+                    "url": "https://images.prismic.io/vituralhwang/aOSuT55xUNkB1qkZ_circuit4.webp?auto=format,compress",
+                    "height": "1042",
+                    "width": "2560",
+                    "size": "28894",
+                    "name": "circuit4.webp",
+                    "date": "1759817296045"
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "caption": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "VituraLight · Circuit design studies"
+      }
+    },
+    "items": []
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "COLLABORATION"
+      },
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Let's work",
+              "spans": []
+            },
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "with light.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "For creative projects, lighting exploration and production collaboration.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "email": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "vituralhwang@gmail.com"
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Get in touch"
+      }
+    },
+    "items": []
+  }
+]

@@ -1,0 +1,321 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "In practice.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "A selection of footage from the MVP and early production explorations.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "FIELD STUDIES"
+      },
+      "entries": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-1",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Arcan"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Production footage from the original VituraLight case study.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "41911716-824f-4488-87cd-302235d657ed",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOecM55xUNkB1yIW",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOecM55xUNkB1yIW_Arcan.mp4",
+                    "name": "Arcan.mp4",
+                    "size": "5404297",
+                    "date": "1760009267791"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-2",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "MVP study 01"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Early footage from the minimum viable prototype.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "47989fdd-1670-415f-b4ef-88736243fdc7",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOStyp5xUNkB1qjg",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOStyp5xUNkB1qjg_MVPCase_1.mp4",
+                    "name": "MVPCase_1.mp4",
+                    "size": "1197736",
+                    "date": "1759817162354"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-3",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "MVP study 02"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "A further exploration from the prototype case study.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "88e1abce-911d-4840-baed-90e7e8033408",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOSt0p5xUNkB1qjp",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOSt0p5xUNkB1qjp_MVPCase_2.mp4",
+                    "name": "MVPCase_2.mp4",
+                    "size": "4818021",
+                    "date": "1759817171094"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-4",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "MVP study 03"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Visual experimentation with the developing tool.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "a0e81ea2-5485-4a0f-921d-db2feca47b5b",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOSt2Z5xUNkB1qjx",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOSt2Z5xUNkB1qjx_MVPCase_3.mp4",
+                    "name": "MVPCase_3.mp4",
+                    "size": "3245527",
+                    "date": "1759817177671"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-5",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "MVP study 04"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "An additional test from the MVP archive.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "7cf22ad2-ecbf-4060-b9fb-18972dbdb276",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOp9MZ5xUNkB12PJ",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOp9MZ5xUNkB12PJ_MVP_7_noslow.mp4",
+                    "name": "MVP_7_noslow.mp4",
+                    "size": "2544057",
+                    "date": "1760197937575"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-6",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Arcan / Vsoul"
+                }
+              ],
+              [
+                "description",
+                {
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Footage from the Arcan / Vsoul case study.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ],
+                  "__TYPE__": "StructuredTextContent"
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "0a8da818-7c41-47c1-92db-1ae1525d3d9b",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOecKJ5xUNkB1yIV",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOecKJ5xUNkB1yIV_Arcan_Vsoul_1.mp4",
+                    "name": "Arcan_Vsoul_1.mp4",
+                    "size": "6320700",
+                    "date": "1760009257069"
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

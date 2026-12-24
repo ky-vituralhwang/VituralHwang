@@ -1,0 +1,78 @@
+{
+  "id": "vituralight_workflow",
+  "type": "SharedSlice",
+  "name": "VituralightWorkflow",
+  "description": "VituraLight Workflow",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "VituraLight Workflow",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "entries": {
+          "type": "Group",
+          "config": {
+            "label": "Workflow cards",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "",
+                  "multi": "paragraph,strong,em",
+                  "allowTargetBlank": false
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Video",
+                  "select": "media",
+                  "allowText": false
+                }
+              },
+              "poster": {
+                "type": "Image",
+                "config": {
+                  "label": "Poster frame (optional)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -17,4 +17,11 @@ export const components = {
     () => import("./VituralightRecognizedPotential"),
   ),
   vituralight_slice: dynamic(() => import("./VituralightSlice")),
+  vituralight_hero: dynamic(() => import("./VituralightHero")),
+  vituralight_overview: dynamic(() => import("./VituralightOverview")),
+  vituralight_workflow: dynamic(() => import("./VituralightWorkflow")),
+  vituralight_field_studies: dynamic(() => import("./VituralightFieldStudies")),
+  vituralight_development: dynamic(() => import("./VituralightDevelopment")),
+  vituralight_recognition: dynamic(() => import("./VituralightRecognition")),
+  vituralight_contact: dynamic(() => import("./VituralightContact")),
 };

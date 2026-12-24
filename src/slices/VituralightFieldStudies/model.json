@@ -1,0 +1,85 @@
+{
+  "id": "vituralight_field_studies",
+  "type": "SharedSlice",
+  "name": "VituralightFieldStudies",
+  "description": "VituraLight Field Studies",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "VituraLight Field Studies",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "entries": {
+          "type": "Group",
+          "config": {
+            "label": "Studies (video, title, description, poster)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "",
+                  "multi": "paragraph,strong,em",
+                  "allowTargetBlank": false
+                }
+              },
+              "video": {
+                "type": "Link",
+                "config": {
+                  "label": "Video",
+                  "select": "media",
+                  "allowText": false
+                }
+              },
+              "poster": {
+                "type": "Image",
+                "config": {
+                  "label": "Poster frame (optional)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

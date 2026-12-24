@@ -1,0 +1,186 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "From idea",
+              "spans": []
+            },
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "to the set.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Three stages where a more accessible lighting workflow can make room for experimentation.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "entries": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-1",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Pre-production"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Explore lighting ideas during recce and visual development.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "47989fdd-1670-415f-b4ef-88736243fdc7",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOStyp5xUNkB1qjg",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOStyp5xUNkB1qjg_MVPCase_1.mp4",
+                    "name": "MVPCase_1.mp4",
+                    "size": "1197736",
+                    "date": "1759817162354"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-2",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "On-set production"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Adapt visual decisions to the pace and conditions of a shoot.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "41911716-824f-4488-87cd-302235d657ed",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOecM55xUNkB1yIW",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOecM55xUNkB1yIW_Arcan.mp4",
+                    "name": "Arcan.mp4",
+                    "size": "5404297",
+                    "date": "1760009267791"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "vl-item-3",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Visual experimentation"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Explore light, color and motion as creative material.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ],
+              [
+                "video",
+                {
+                  "__TYPE__": "LinkContent",
+                  "key": "a0e81ea2-5485-4a0f-921d-db2feca47b5b",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "kind": "file",
+                    "id": "aOSt2Z5xUNkB1qjx",
+                    "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOSt2Z5xUNkB1qjx_MVPCase_3.mp4",
+                    "name": "MVPCase_3.mp4",
+                    "size": "3245527",
+                    "date": "1759817177671"
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  }
+]

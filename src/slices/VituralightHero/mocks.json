@@ -1,0 +1,66 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "CREATIVE TECHNOLOGY / LIGHTING"
+      },
+      "title": {
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Light as a",
+              "spans": []
+            },
+            "direction": "ltr"
+          },
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "creative tool.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ],
+        "__TYPE__": "StructuredTextContent"
+      },
+      "description": {
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "A lighting visualization solution designed for real-world creative production.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ],
+        "__TYPE__": "StructuredTextContent"
+      },
+      "attribution": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Developed by Hoang Anh Ky"
+      },
+      "video": {
+        "__TYPE__": "LinkContent",
+        "key": "cff6d0b3-30d0-4189-8843-fb35d29dc2f1",
+        "value": {
+          "__TYPE__": "FileLink",
+          "kind": "file",
+          "id": "aOol5p5xUNkB12Gr",
+          "url": "https://vituralhwang.cdn.prismic.io/vituralhwang/aOol5p5xUNkB12Gr_Intro.mp4",
+          "name": "Intro.mp4",
+          "size": "8245944",
+          "date": "1760175591381"
+        }
+      }
+    },
+    "items": []
+  }
+]

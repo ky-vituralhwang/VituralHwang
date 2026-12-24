@@ -1,0 +1,67 @@
+{
+  "id": "vituralight_hero",
+  "type": "SharedSlice",
+  "name": "VituralightHero",
+  "description": "VituraLight Hero",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "VituraLight Hero",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Headline (one paragraph per line)",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "attribution": {
+          "type": "Text",
+          "config": {
+            "label": "Attribution",
+            "placeholder": ""
+          }
+        },
+        "video": {
+          "type": "Link",
+          "config": {
+            "label": "Hero video",
+            "select": "media",
+            "allowText": false
+          }
+        },
+        "poster": {
+          "type": "Image",
+          "config": {
+            "label": "Poster frame (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

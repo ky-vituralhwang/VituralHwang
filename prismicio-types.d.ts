@@ -967,7 +967,14 @@ type VirtuallightPageDocumentDataSlicesSlice =
   | MarqueeSlice
   | SpacingSlice
   | VituralightSliceSlice
-  | VituralightRecognizedPotentialSlice;
+  | VituralightRecognizedPotentialSlice
+  | VituralightContactSlice
+  | VituralightDevelopmentSlice
+  | VituralightFieldStudiesSlice
+  | VituralightHeroSlice
+  | VituralightOverviewSlice
+  | VituralightRecognitionSlice
+  | VituralightWorkflowSlice;
 
 /**
  * Content for VirtualLight Page documents
@@ -3163,6 +3170,660 @@ export type VituralightSliceSlice = prismic.SharedSlice<
   VituralightSliceSliceVariation
 >;
 
+/**
+ * Primary content in *VituralightContact → Default → Primary*
+ */
+export interface VituralightContactSliceDefaultPrimary {
+  /**
+   * Eyebrow field in *VituralightContact → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_contact.default.primary.eyebrow
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  eyebrow: prismic.KeyTextField;
+
+  /**
+   * Heading field in *VituralightContact → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_contact.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Description field in *VituralightContact → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_contact.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Email field in *VituralightContact → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_contact.default.primary.email
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  email: prismic.KeyTextField;
+
+  /**
+   * Button label field in *VituralightContact → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_contact.default.primary.button_label
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  button_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for VituralightContact Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Contact
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightContactSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightContactSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightContact*
+ */
+type VituralightContactSliceVariation = VituralightContactSliceDefault;
+
+/**
+ * VituralightContact Shared Slice
+ *
+ * - **API ID**: `vituralight_contact`
+ * - **Description**: VituraLight Contact
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightContactSlice = prismic.SharedSlice<
+  "vituralight_contact",
+  VituralightContactSliceVariation
+>;
+
+/**
+ * Item in *VituralightDevelopment → Default → Primary → Circuit images*
+ */
+export interface VituralightDevelopmentSliceDefaultPrimaryImagesItem {
+  /**
+   * Image field in *VituralightDevelopment → Default → Primary → Circuit images*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_development.default.primary.images[].image
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  image: prismic.LinkToMediaField<prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *VituralightDevelopment → Default → Primary*
+ */
+export interface VituralightDevelopmentSliceDefaultPrimary {
+  /**
+   * Heading field in *VituralightDevelopment → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_development.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Introduction field in *VituralightDevelopment → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_development.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Circuit images field in *VituralightDevelopment → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_development.default.primary.images[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  images: prismic.GroupField<
+    Simplify<VituralightDevelopmentSliceDefaultPrimaryImagesItem>
+  >;
+
+  /**
+   * Caption field in *VituralightDevelopment → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_development.default.primary.caption
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  caption: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for VituralightDevelopment Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Development
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightDevelopmentSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightDevelopmentSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightDevelopment*
+ */
+type VituralightDevelopmentSliceVariation = VituralightDevelopmentSliceDefault;
+
+/**
+ * VituralightDevelopment Shared Slice
+ *
+ * - **API ID**: `vituralight_development`
+ * - **Description**: VituraLight Development
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightDevelopmentSlice = prismic.SharedSlice<
+  "vituralight_development",
+  VituralightDevelopmentSliceVariation
+>;
+
+/**
+ * Item in *VituralightFieldStudies → Default → Primary → Studies (video, title, description, poster)*
+ */
+export interface VituralightFieldStudiesSliceDefaultPrimaryEntriesItem {
+  /**
+   * Title field in *VituralightFieldStudies → Default → Primary → Studies (video, title, description, poster)*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.entries[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *VituralightFieldStudies → Default → Primary → Studies (video, title, description, poster)*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.entries[].description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Video field in *VituralightFieldStudies → Default → Primary → Studies (video, title, description, poster)*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.entries[].video
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+  /**
+   * Poster frame (optional) field in *VituralightFieldStudies → Default → Primary → Studies (video, title, description, poster)*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.entries[].poster
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *VituralightFieldStudies → Default → Primary*
+ */
+export interface VituralightFieldStudiesSliceDefaultPrimary {
+  /**
+   * Heading field in *VituralightFieldStudies → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Introduction field in *VituralightFieldStudies → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Eyebrow field in *VituralightFieldStudies → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.eyebrow
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  eyebrow: prismic.KeyTextField;
+
+  /**
+   * Studies (video, title, description, poster) field in *VituralightFieldStudies → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_field_studies.default.primary.entries[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  entries: prismic.GroupField<
+    Simplify<VituralightFieldStudiesSliceDefaultPrimaryEntriesItem>
+  >;
+}
+
+/**
+ * Default variation for VituralightFieldStudies Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Field Studies
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightFieldStudiesSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightFieldStudiesSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightFieldStudies*
+ */
+type VituralightFieldStudiesSliceVariation =
+  VituralightFieldStudiesSliceDefault;
+
+/**
+ * VituralightFieldStudies Shared Slice
+ *
+ * - **API ID**: `vituralight_field_studies`
+ * - **Description**: VituraLight Field Studies
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightFieldStudiesSlice = prismic.SharedSlice<
+  "vituralight_field_studies",
+  VituralightFieldStudiesSliceVariation
+>;
+
+/**
+ * Primary content in *VituralightHero → Default → Primary*
+ */
+export interface VituralightHeroSliceDefaultPrimary {
+  /**
+   * Eyebrow field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.eyebrow
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  eyebrow: prismic.KeyTextField;
+
+  /**
+   * Headline (one paragraph per line) field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Description field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Attribution field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.attribution
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  attribution: prismic.KeyTextField;
+
+  /**
+   * Hero video field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.video
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+  /**
+   * Poster frame (optional) field in *VituralightHero → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_hero.default.primary.poster
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for VituralightHero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Hero
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightHeroSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightHeroSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightHero*
+ */
+type VituralightHeroSliceVariation = VituralightHeroSliceDefault;
+
+/**
+ * VituralightHero Shared Slice
+ *
+ * - **API ID**: `vituralight_hero`
+ * - **Description**: VituraLight Hero
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightHeroSlice = prismic.SharedSlice<
+  "vituralight_hero",
+  VituralightHeroSliceVariation
+>;
+
+/**
+ * Primary content in *VituralightOverview → Default → Primary*
+ */
+export interface VituralightOverviewSliceDefaultPrimary {
+  /**
+   * Heading field in *VituralightOverview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_overview.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Body field in *VituralightOverview → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_overview.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+}
+
+/**
+ * Default variation for VituralightOverview Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Overview
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightOverviewSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightOverviewSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightOverview*
+ */
+type VituralightOverviewSliceVariation = VituralightOverviewSliceDefault;
+
+/**
+ * VituralightOverview Shared Slice
+ *
+ * - **API ID**: `vituralight_overview`
+ * - **Description**: VituraLight Overview
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightOverviewSlice = prismic.SharedSlice<
+  "vituralight_overview",
+  VituralightOverviewSliceVariation
+>;
+
+/**
+ * Item in *VituralightRecognition → Default → Primary → Creative peers*
+ */
+export interface VituralightRecognitionSliceDefaultPrimaryMembersItem {
+  /**
+   * Name field in *VituralightRecognition → Default → Primary → Creative peers*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_recognition.default.primary.members[].name
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  name: prismic.KeyTextField;
+
+  /**
+   * Description field in *VituralightRecognition → Default → Primary → Creative peers*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_recognition.default.primary.members[].description
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *VituralightRecognition → Default → Primary*
+ */
+export interface VituralightRecognitionSliceDefaultPrimary {
+  /**
+   * Heading field in *VituralightRecognition → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_recognition.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Introduction field in *VituralightRecognition → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_recognition.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Creative peers field in *VituralightRecognition → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_recognition.default.primary.members[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  members: prismic.GroupField<
+    Simplify<VituralightRecognitionSliceDefaultPrimaryMembersItem>
+  >;
+}
+
+/**
+ * Default variation for VituralightRecognition Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Recognition
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightRecognitionSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightRecognitionSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightRecognition*
+ */
+type VituralightRecognitionSliceVariation = VituralightRecognitionSliceDefault;
+
+/**
+ * VituralightRecognition Shared Slice
+ *
+ * - **API ID**: `vituralight_recognition`
+ * - **Description**: VituraLight Recognition
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightRecognitionSlice = prismic.SharedSlice<
+  "vituralight_recognition",
+  VituralightRecognitionSliceVariation
+>;
+
+/**
+ * Item in *VituralightWorkflow → Default → Primary → Workflow cards*
+ */
+export interface VituralightWorkflowSliceDefaultPrimaryEntriesItem {
+  /**
+   * Title field in *VituralightWorkflow → Default → Primary → Workflow cards*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.entries[].title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *VituralightWorkflow → Default → Primary → Workflow cards*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.entries[].description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Video field in *VituralightWorkflow → Default → Primary → Workflow cards*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.entries[].video
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+  /**
+   * Poster frame (optional) field in *VituralightWorkflow → Default → Primary → Workflow cards*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.entries[].poster
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  poster: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *VituralightWorkflow → Default → Primary*
+ */
+export interface VituralightWorkflowSliceDefaultPrimary {
+  /**
+   * Heading field in *VituralightWorkflow → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.title
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  title: prismic.RichTextField;
+
+  /**
+   * Introduction field in *VituralightWorkflow → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Workflow cards field in *VituralightWorkflow → Default → Primary*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: vituralight_workflow.default.primary.entries[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  entries: prismic.GroupField<
+    Simplify<VituralightWorkflowSliceDefaultPrimaryEntriesItem>
+  >;
+}
+
+/**
+ * Default variation for VituralightWorkflow Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: VituraLight Workflow
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightWorkflowSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VituralightWorkflowSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *VituralightWorkflow*
+ */
+type VituralightWorkflowSliceVariation = VituralightWorkflowSliceDefault;
+
+/**
+ * VituralightWorkflow Shared Slice
+ *
+ * - **API ID**: `vituralight_workflow`
+ * - **Description**: VituraLight Workflow
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type VituralightWorkflowSlice = prismic.SharedSlice<
+  "vituralight_workflow",
+  VituralightWorkflowSliceVariation
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -3309,6 +3970,38 @@ declare module "@prismicio/client" {
       TextBlockSliceDefault,
       TextBlockSliceResume,
       TextBlockSliceRichtext,
+      VituralightContactSlice,
+      VituralightContactSliceDefaultPrimary,
+      VituralightContactSliceVariation,
+      VituralightContactSliceDefault,
+      VituralightDevelopmentSlice,
+      VituralightDevelopmentSliceDefaultPrimaryImagesItem,
+      VituralightDevelopmentSliceDefaultPrimary,
+      VituralightDevelopmentSliceVariation,
+      VituralightDevelopmentSliceDefault,
+      VituralightFieldStudiesSlice,
+      VituralightFieldStudiesSliceDefaultPrimaryEntriesItem,
+      VituralightFieldStudiesSliceDefaultPrimary,
+      VituralightFieldStudiesSliceVariation,
+      VituralightFieldStudiesSliceDefault,
+      VituralightHeroSlice,
+      VituralightHeroSliceDefaultPrimary,
+      VituralightHeroSliceVariation,
+      VituralightHeroSliceDefault,
+      VituralightOverviewSlice,
+      VituralightOverviewSliceDefaultPrimary,
+      VituralightOverviewSliceVariation,
+      VituralightOverviewSliceDefault,
+      VituralightRecognitionSlice,
+      VituralightRecognitionSliceDefaultPrimaryMembersItem,
+      VituralightRecognitionSliceDefaultPrimary,
+      VituralightRecognitionSliceVariation,
+      VituralightRecognitionSliceDefault,
+      VituralightWorkflowSlice,
+      VituralightWorkflowSliceDefaultPrimaryEntriesItem,
+      VituralightWorkflowSliceDefaultPrimary,
+      VituralightWorkflowSliceVariation,
+      VituralightWorkflowSliceDefault,
       VituralightRecognizedPotentialSlice,
       VituralightRecognizedPotentialSliceDefaultPrimaryListMemberItem,
       VituralightRecognizedPotentialSliceDefaultPrimary,

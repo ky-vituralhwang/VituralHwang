@@ -1,0 +1,60 @@
+{
+  "id": "vituralight_recognition",
+  "type": "SharedSlice",
+  "name": "VituralightRecognition",
+  "description": "VituraLight Recognition",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "VituraLight Recognition",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction",
+            "placeholder": "",
+            "multi": "paragraph,strong,em",
+            "allowTargetBlank": false
+          }
+        },
+        "members": {
+          "type": "Group",
+          "config": {
+            "label": "Creative peers",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "Description",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

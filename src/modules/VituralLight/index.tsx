@@ -10,7 +10,7 @@ function Clip({
   fit = "cover",
 }: {
   url?: string;
-  poster: string;
+  poster?: string;
   label: string;
   fit?: "cover" | "contain";
 }) {
@@ -59,7 +59,7 @@ function Clip({
         loop
         playsInline
         preload="none"
-        poster={"/vituralight/" + poster + ".webp"}
+        poster={poster}
         style={{ objectFit: fit }}
       />
       {paused && <span className="mini-play">▶</span>}
@@ -100,11 +100,12 @@ const defaults = [
 ];
 export default function VituralLightModule({
   data,
+  preview = false,
 }: {
-  data: Content.VirtuallightPageDocument["data"];
+  data: Pick<Content.VirtuallightPageDocument["data"], "slices">;
+  preview?: boolean;
 }) {
-  const [current, setCurrent] = useState(0),
-    [image, setImage] = useState("");
+  const [image, setImage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   // Keep a study paired to its clip even if the editor moves a text block.
   const keys = [
@@ -157,9 +158,6 @@ export default function VituralLightModule({
       entry?.description || desc,
     ];
   });
-  const [title, file, description] = studies[current];
-  const step = (delta: number) =>
-    setCurrent((i) => (i + delta + studies.length) % studies.length);
   const hero = "Intro.mp4";
   const urls: string[] = [],
     images: string[] = [];
@@ -186,249 +184,449 @@ export default function VituralLightModule({
   }
   const source = (filename: string) =>
     urls.find((url) => url.split("?")[0].endsWith(filename));
+  const legacyMedia = (filename: string) => ({
+    url: source(filename),
+    poster: "/vituralight/" + filename + ".webp",
+  });
+  const lines = (value: import("@prismicio/client").RichTextField) =>
+    (value || []).flatMap((block) =>
+      "text" in block && block.text ? [block.text] : [],
+    );
+  const mediaURL = (field: import("@prismicio/client").LinkToMediaField) =>
+    field && "url" in field ? field.url : undefined;
+  const posterURL = (
+    field: import("@prismicio/client").ImageField,
+    video?: string,
+  ) => {
+    if (field?.url) return field.url;
+    const known = ["Intro.mp4", ...defaults.map(([, f]) => f)];
+    const file = known.find((f) => video?.split("?")[0].endsWith(f));
+    return file ? "/vituralight/" + file + ".webp" : undefined;
+  };
+  type Entry = {
+    title: string;
+    description: string;
+    url?: string;
+    poster?: string;
+  };
+  type Section = {
+    kind:
+      | "hero"
+      | "overview"
+      | "workflow"
+      | "practice"
+      | "development"
+      | "recognition"
+      | "contact";
+    key: string;
+    title: string[];
+    description: string[];
+    eyebrow?: string;
+    attribution?: string;
+    url?: string;
+    poster?: string;
+    entries?: Entry[];
+    images?: string[];
+    caption?: string;
+    members?: { name: string; description: string }[];
+    email?: string;
+    buttonLabel?: string;
+  };
+  const legacy: Section[] = [
+    {
+      kind: "hero",
+      key: "hero",
+      title: heading,
+      description: [
+        heroCopy?.description ||
+          "A lighting visualization solution designed for real-world creative production.",
+      ],
+      eyebrow: "CREATIVE TECHNOLOGY / LIGHTING",
+      attribution: "Developed by Hoang Anh Ky",
+      ...legacyMedia(hero),
+    },
+    {
+      kind: "overview",
+      key: "overview",
+      title: ["Designed by a visual artist,", "for visual artists."],
+      description: [
+        "Lighting is part of the creative process, not just a technical step.",
+        "VituraLight grew out of the need for a flexible, accessible way to visualize lighting during development, location recce and fast-paced shoots — without relying on a complex setup for every decision.",
+      ],
+    },
+    {
+      kind: "workflow",
+      key: "workflow",
+      title: ["From idea", "to the set."],
+      description: [
+        "Three stages where a more accessible lighting workflow can make room for experimentation.",
+      ],
+      entries: [
+        {
+          title: "Pre-production",
+          description:
+            "Explore lighting ideas during recce and visual development.",
+          ...legacyMedia("MVPCase_1.mp4"),
+        },
+        {
+          title: "On-set production",
+          description:
+            "Adapt visual decisions to the pace and conditions of a shoot.",
+          ...legacyMedia("Arcan.mp4"),
+        },
+        {
+          title: "Visual experimentation",
+          description: "Explore light, color and motion as creative material.",
+          ...legacyMedia("MVPCase_3.mp4"),
+        },
+      ],
+    },
+    {
+      kind: "practice",
+      key: "practice",
+      title: ["In practice."],
+      description: [
+        "A selection of footage from the MVP and early production explorations.",
+      ],
+      eyebrow: "FIELD STUDIES",
+      entries: studies.map(([title, file, description]) => ({
+        title,
+        description,
+        ...legacyMedia(file),
+      })),
+    },
+    {
+      kind: "development",
+      key: "development",
+      title: ["Built through", "experimentation."],
+      description: [
+        "Behind VituraLight is an ongoing exploration of accessible light-mapping, hardware design and creative control.",
+      ],
+      images,
+      caption: "VituraLight · Circuit design studies",
+    },
+    {
+      kind: "recognition",
+      key: "recognition",
+      title: ["Recognized by", "creative peers."],
+      description: [
+        "Early industry interest in VituraLight's practical potential.",
+      ],
+      members,
+    },
+    {
+      kind: "contact",
+      key: "contact",
+      title: ["Let's work", "with light."],
+      description: [
+        "For creative projects, lighting exploration and production collaboration.",
+      ],
+      eyebrow: "COLLABORATION",
+      email: "vituralhwang@gmail.com",
+      buttonLabel: "Get in touch",
+    },
+  ];
+  const entry = (e: {
+    title: string | null;
+    description: import("@prismicio/client").RichTextField;
+    video: import("@prismicio/client").LinkToMediaField;
+    poster: import("@prismicio/client").ImageField;
+  }): Entry => {
+    const url = mediaURL(e.video);
+    return {
+      title: e.title || "",
+      description: lines(e.description).join(" "),
+      url,
+      poster: posterURL(e.poster, url),
+    };
+  };
+  const sections: Section[] = data.slices.flatMap((slice): Section[] => {
+    switch (slice.slice_type) {
+      case "vituralight_hero": {
+        const p = slice.primary,
+          url = mediaURL(p.video);
+        return [
+          {
+            kind: "hero",
+            key: slice.id,
+            title: lines(p.title),
+            description: lines(p.description),
+            eyebrow: p.eyebrow || "",
+            attribution: p.attribution || "",
+            url,
+            poster: posterURL(p.poster, url),
+          },
+        ];
+      }
+      case "vituralight_overview":
+        return [
+          {
+            kind: "overview",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+          },
+        ];
+      case "vituralight_workflow":
+        return [
+          {
+            kind: "workflow",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+            entries: (slice.primary.entries || []).map(entry),
+          },
+        ];
+      case "vituralight_field_studies":
+        return [
+          {
+            kind: "practice",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+            eyebrow: slice.primary.eyebrow || "",
+            entries: (slice.primary.entries || []).map(entry),
+          },
+        ];
+      case "vituralight_development":
+        return [
+          {
+            kind: "development",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+            images: (slice.primary.images || []).flatMap(
+              ({ image }) => mediaURL(image) || [],
+            ),
+            caption: slice.primary.caption || "",
+          },
+        ];
+      case "vituralight_recognition":
+        return [
+          {
+            kind: "recognition",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+            members: (slice.primary.members || []).map((m) => ({
+              name: m.name || "",
+              description: m.description || "",
+            })),
+          },
+        ];
+      case "vituralight_contact":
+        return [
+          {
+            kind: "contact",
+            key: slice.id,
+            title: lines(slice.primary.title),
+            description: lines(slice.primary.description),
+            eyebrow: slice.primary.eyebrow || "",
+            email: slice.primary.email || "",
+            buttonLabel: slice.primary.button_label || "",
+          },
+        ];
+      default:
+        return [];
+    }
+  });
+  const design = sections.length || preview ? sections : legacy;
+  const titleLines = (value: string[], accent = false) =>
+    value.map((line, i) => (
+      <span key={i}>
+        {i > 0 && <br />}
+        {accent && i === value.length - 1 && line.endsWith(".") ? (
+          <>
+            {line.slice(0, -1)}
+            <span className="accent">.</span>
+          </>
+        ) : (
+          line
+        )}
+      </span>
+    ));
+  const descriptionText = (section: Section) => section.description.join(" ");
+  const sectionID = (kind: Section["kind"]) =>
+    kind === "hero" ? "overview" : kind === "overview" ? "problem" : kind;
+  const has = (kind: Section["kind"]) => design.some((s) => s.kind === kind);
+  const sectionHead = (section: Section) => (
+    <div className="section-head">
+      <h2>{titleLines(section.title)}</h2>
+      <p>{descriptionText(section)}</p>
+    </div>
+  );
   return (
     <div className="vlProduction" id="top">
-      <header className="page-nav">
-        <a className="brand" href="#top">
-          VituraLight<span className="mark"></span>
-        </a>
-        <nav aria-label="Sections">
-          <a href="#overview">Overview</a>
-          <a href="#workflow">Workflow</a>
-          <a href="#practice">In practice</a>
-          <a href="#development">Development</a>
-        </nav>
-        <a className="nav-contact" href="#contact">
-          Contact
-        </a>
-      </header>
-      <section className="hero" id="overview">
-        <div className="hero-copy">
-          <div>
-            <p className="eyebrow">CREATIVE TECHNOLOGY / LIGHTING</p>
-            <h1>
-              {heading.map((line, i) => (
-                <span key={i}>
-                  {i > 0 && <br />}
-                  {i === heading.length - 1 && line.endsWith(".") ? (
-                    <>
-                      {line.slice(0, -1)}
-                      <span className="accent">.</span>
-                    </>
-                  ) : (
-                    line
-                  )}
-                </span>
-              ))}
-            </h1>
-          </div>
-          <div className="hero-intro">
-            <p>
-              {heroCopy?.description ||
-                "A lighting visualization solution designed for real-world creative production."}
-            </p>
-            <span>Developed by Hoang Anh Ky</span>
-          </div>
-        </div>
-        <div className="hero-media">
-          <Clip
-            key={hero}
-            url={source(hero)}
-            poster={hero}
-            label="VituraLight film"
-          />
-        </div>
-      </section>
-      <section className="section split" id="problem">
-        <h2>
-          Designed by a visual artist,
-          <br />
-          for visual artists.
-        </h2>
-        <div className="body-copy">
-          <p>
-            Lighting is part of the creative process, not just a technical step.
-          </p>
-          <p>
-            VituraLight grew out of the need for a flexible, accessible way to
-            visualize lighting during development, location recce and fast-paced
-            shoots — without relying on a complex setup for every decision.
-          </p>
-        </div>
-      </section>
-      <section className="section" id="workflow">
-        <div className="section-head">
-          <h2>
-            From idea
-            <br />
-            to the set.
-          </h2>
-          <p>
-            Three stages where a more accessible lighting workflow can make room
-            for experimentation.
-          </p>
-        </div>
-        <div className="workflow-grid">
-          <article>
-            <Clip
-              url={source("MVPCase_1.mp4")}
-              poster="MVPCase_1.mp4"
-              label="lighting exploration"
-            />
-            <h3>Pre-production</h3>
-            <p>Explore lighting ideas during recce and visual development.</p>
-          </article>
-          <article>
-            <Clip
-              url={source("Arcan.mp4")}
-              poster="Arcan.mp4"
-              label="production footage"
-            />
-            <h3>On-set production</h3>
-            <p>Adapt visual decisions to the pace and conditions of a shoot.</p>
-          </article>
-          <article>
-            <Clip
-              url={source("MVPCase_3.mp4")}
-              poster="MVPCase_3.mp4"
-              label="visual exploration"
-            />
-            <h3>Visual experimentation</h3>
-            <p>Explore light, color and motion as creative material.</p>
-          </article>
-        </div>
-      </section>
-      <section className="section" id="practice">
-        <div className="section-head">
-          <h2>In practice.</h2>
-          <p>
-            A selection of footage from the MVP and early production
-            explorations.
-          </p>
-        </div>
-
-        <div className="showcase">
-          <div className="showcase-main">
-            <Clip
-              key={file}
-              url={source(file)}
-              poster={file}
-              label={title}
-              fit="contain"
-            />
-          </div>
-          <div className="showcase-info">
-            <p className="eyebrow">FIELD STUDIES</p>
-            <h3 aria-live="polite">{title}</h3>
-            <p>{description}</p>
-            <div className="study-tabs">
-              {studies.map(([name], i) => (
-                <button
-                  key={studies[i][1]}
-                  aria-pressed={i === current}
-                  onClick={() => setCurrent(i)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="thumbs">
-          {studies.map(([name, f], i) => (
-            <button
-              key={f}
-              aria-label={"Select " + name}
-              aria-pressed={i === current}
-              onClick={() => setCurrent(i)}
-            >
-              <img loading="lazy" src={"/vituralight/" + f + ".webp"} alt="" />
-            </button>
-          ))}
-        </div>
-        <div className="pager">
-          <button onClick={() => step(-1)}>Back</button>
-          <span aria-live="polite">
-            {current + 1} / {studies.length}
-          </span>
-          <button onClick={() => step(1)}>Next</button>
-        </div>
-      </section>
-      <section className="section development" id="development">
-        <div className="section-head">
-          <h2>
-            Built through
-            <br />
-            experimentation.
-          </h2>
-          <p>
-            Behind VituraLight is an ongoing exploration of accessible
-            light-mapping, hardware design and creative control.
-          </p>
-        </div>
-        <div className="circuit-grid">
-          {images.map((src, i) => (
-            <button
-              className="media"
-              key={src}
-              aria-label={"Enlarge circuit design " + (i + 1)}
-              onClick={() => {
-                setImage(src);
-                dialog.current?.showModal();
-              }}
-            >
-              <img
-                src={src}
-                loading="lazy"
-                alt={"Circuit design study " + (i + 1)}
-              />
-            </button>
-          ))}
-        </div>
-        <p className="caption">VituraLight · Circuit design studies</p>
-      </section>
-      <section className="section recognition split">
-        <h2>
-          Recognized by
-          <br />
-          creative peers.
-        </h2>
-        <div>
-          <p className="muted">
-            Early industry interest in VituraLight&apos;s practical potential.
-          </p>
-          {members.map((member) => (
-            <div key={member.name} className="person">
-              <strong>{member.name}</strong>
-              <span>{member.description}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="section contact" id="contact">
-        <p className="eyebrow">COLLABORATION</p>
-        <h2>
-          Let&apos;s work
-          <br />
-          with light<span className="accent">.</span>
-        </h2>
-        <div className="contact-row">
-          <p>
-            For creative projects, lighting exploration and production
-            collaboration.
-          </p>
-          <a className="cta" href="mailto:vituralhwang@gmail.com">
-            Get in touch
+      {!preview && (
+        <header className="page-nav">
+          <a className="brand" href="#top">
+            VituraLight<span className="mark"></span>
           </a>
+          <nav aria-label="Sections">
+            {has("hero") && <a href="#overview">Overview</a>}
+            {has("workflow") && <a href="#workflow">Workflow</a>}
+            {has("practice") && <a href="#practice">In practice</a>}
+            {has("development") && <a href="#development">Development</a>}
+          </nav>
+          {has("contact") && (
+            <a className="nav-contact" href="#contact">
+              Contact
+            </a>
+          )}
+        </header>
+      )}
+      {design.map((section, index) => {
+        const id =
+          design.findIndex((s) => s.kind === section.kind) === index
+            ? sectionID(section.kind)
+            : sectionID(section.kind) + "-" + index;
+        switch (section.kind) {
+          case "hero":
+            return (
+              <section key={section.key} className="hero" id={id}>
+                <div className="hero-copy">
+                  <div>
+                    {section.eyebrow && (
+                      <p className="eyebrow">{section.eyebrow}</p>
+                    )}
+                    <h1>{titleLines(section.title, true)}</h1>
+                  </div>
+                  <div className="hero-intro">
+                    <p>{descriptionText(section)}</p>
+                    {section.attribution && <span>{section.attribution}</span>}
+                  </div>
+                </div>
+                <div className="hero-media">
+                  <Clip
+                    key={section.url}
+                    url={section.url}
+                    poster={section.poster}
+                    label="VituraLight film"
+                  />
+                </div>
+              </section>
+            );
+          case "overview":
+            return (
+              <section key={section.key} className="section split" id={id}>
+                <h2>{titleLines(section.title)}</h2>
+                <div className="body-copy">
+                  {section.description.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </section>
+            );
+          case "workflow":
+            return (
+              <section key={section.key} className="section" id={id}>
+                {sectionHead(section)}
+                <div className="workflow-grid">
+                  {section.entries?.map((e, i) => (
+                    <article key={i}>
+                      <Clip
+                        key={e.url}
+                        url={e.url}
+                        poster={e.poster}
+                        label={e.title}
+                      />
+                      <h3>{e.title}</h3>
+                      <p>{e.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            );
+          case "practice":
+            return (
+              <FieldStudies
+                key={section.key}
+                id={id}
+                heading={sectionHead(section)}
+                eyebrow={section.eyebrow}
+                entries={section.entries || []}
+              />
+            );
+          case "development":
+            return (
+              <section
+                key={section.key}
+                className="section development"
+                id={id}
+              >
+                {sectionHead(section)}
+                <div className="circuit-grid">
+                  {section.images?.map((src, i) => (
+                    <button
+                      className="media"
+                      key={i}
+                      aria-label={"Enlarge circuit design " + (i + 1)}
+                      onClick={() => {
+                        setImage(src);
+                        dialog.current?.showModal();
+                      }}
+                    >
+                      <img
+                        src={src}
+                        loading="lazy"
+                        alt={"Circuit design study " + (i + 1)}
+                      />
+                    </button>
+                  ))}
+                </div>
+                {section.caption && (
+                  <p className="caption">{section.caption}</p>
+                )}
+              </section>
+            );
+          case "recognition":
+            return (
+              <section
+                key={section.key}
+                className="section recognition split"
+                id={id}
+              >
+                <h2>{titleLines(section.title)}</h2>
+                <div>
+                  <p className="muted">{descriptionText(section)}</p>
+                  {section.members?.map((m, i) => (
+                    <div key={i} className="person">
+                      <strong>{m.name}</strong>
+                      <span>{m.description}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          case "contact":
+            return (
+              <section key={section.key} className="section contact" id={id}>
+                {section.eyebrow && (
+                  <p className="eyebrow">{section.eyebrow}</p>
+                )}
+                <h2>{titleLines(section.title, true)}</h2>
+                <div className="contact-row">
+                  <p>{descriptionText(section)}</p>
+                  {section.email && section.buttonLabel && (
+                    <a className="cta" href={"mailto:" + section.email}>
+                      {section.buttonLabel}
+                    </a>
+                  )}
+                </div>
+                {section.email && (
+                  <a className="email" href={"mailto:" + section.email}>
+                    {section.email}
+                  </a>
+                )}
+              </section>
+            );
+        }
+      })}
+      {!preview && (
+        <div className="end">
+          <a href="#top">Back to top ↑</a>
         </div>
-        <a className="email" href="mailto:vituralhwang@gmail.com">
-          vituralhwang@gmail.com
-        </a>
-      </section>
-      <div className="end">
-        <a href="#top">Back to top ↑</a>
-      </div>
-
+      )}
       <dialog
         ref={dialog}
         aria-label="Circuit design"
@@ -440,5 +638,91 @@ export default function VituralLightModule({
         {image && <img src={image} alt="Circuit design" />}
       </dialog>
     </div>
+  );
+}
+
+function FieldStudies({
+  id,
+  heading,
+  eyebrow,
+  entries,
+}: {
+  id: string;
+  heading: React.ReactNode;
+  eyebrow?: string;
+  entries: {
+    title: string;
+    description: string;
+    url?: string;
+    poster?: string;
+  }[];
+}) {
+  const [current, setCurrent] = useState(0);
+  const active = Math.min(current, Math.max(0, entries.length - 1));
+  const e = entries[active];
+  const step = (delta: number) =>
+    setCurrent((active + delta + entries.length) % entries.length);
+  return (
+    <section className="section" id={id}>
+      {heading}
+      {e && (
+        <>
+          <div className="showcase">
+            <div className="showcase-main">
+              <Clip
+                key={e.url || active}
+                url={e.url}
+                poster={e.poster}
+                label={e.title}
+                fit="contain"
+              />
+            </div>
+            <div className="showcase-info">
+              {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+              <h3 aria-live="polite">{e.title}</h3>
+              <p>{e.description}</p>
+              <div className="study-tabs">
+                {entries.map((item, i) => (
+                  <button
+                    key={i}
+                    aria-pressed={i === active}
+                    onClick={() => setCurrent(i)}
+                  >
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="thumbs">
+            {entries.map((item, i) => (
+              <button
+                key={i}
+                aria-label={"Select " + item.title}
+                aria-pressed={i === active}
+                onClick={() => setCurrent(i)}
+              >
+                {item.poster ? (
+                  <img loading="lazy" src={item.poster} alt="" />
+                ) : (
+                  <span aria-hidden="true">▶</span>
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="pager">
+            <button onClick={() => step(-1)} disabled={entries.length < 2}>
+              Back
+            </button>
+            <span aria-live="polite">
+              {active + 1} / {entries.length}
+            </span>
+            <button onClick={() => step(1)} disabled={entries.length < 2}>
+              Next
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
