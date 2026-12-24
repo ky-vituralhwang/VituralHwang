@@ -5,8 +5,6 @@ import { createClient } from "@/prismicio";
 
 import { notFound } from "next/navigation";
 import VituralLightModule from "@/modules/VituralLight";
-import { SliceZone } from "@prismicio/react";
-import { components } from "@/slices";
 
 
 export const generateMetadata = async () => {
@@ -23,7 +21,6 @@ const VituralLightPage = async () => {
     return (
         <MainLayout>
             <VituralLightModule data={page.data} />
-            <SliceZone slices={page.data.slices} components={components} />
         </MainLayout>
     )
 }
