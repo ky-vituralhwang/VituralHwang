@@ -1,24 +1,44 @@
-
-import MainLayout from "@/base/Layouts/Layout"
+import MainLayout from "@/base/Layouts/Layout";
 import generateSEO from "@/base/SEO";
 import { createClient } from "@/prismicio";
 
 import { notFound } from "next/navigation";
+import styles from "@/modules/About/Profile/style.module.scss";
 import AboutModule from "@/modules/About";
 import { SliceZone } from "@prismicio/react";
 import { components } from "@/slices";
 
-
 export const generateMetadata = async () => {
   const client = createClient();
-  const page =  await client.getSingle('about_page').catch(() => notFound());
+  const page = await client.getSingle("about_page").catch(() => notFound());
 
   return generateSEO(page);
-}
+};
 
 const AboutPage = async () => {
   const client = createClient();
-  const page = await client.getSingle('about_page').catch(() => notFound());
+  const page = await client.getSingle("about_page").catch(() => notFound());
+
+  const profile = page.data.slices.some(
+    ({ slice_type }: { slice_type: string }) =>
+      [
+        "about_hero",
+        "about_identity",
+        "about_direction",
+        "about_capabilities",
+        "about_qualifications",
+        "about_media",
+        "about_contact",
+      ].includes(slice_type),
+  );
+  if (profile)
+    return (
+      <MainLayout>
+        <div className={styles.page} id="about-top">
+          <SliceZone slices={page.data.slices} components={components} />
+        </div>
+      </MainLayout>
+    );
 
   return (
     <MainLayout>
@@ -26,7 +46,7 @@ const AboutPage = async () => {
         <SliceZone slices={page.data.slices} components={components} />
       </AboutModule>
     </MainLayout>
-  )
-}
+  );
+};
 
-export default AboutPage
+export default AboutPage;

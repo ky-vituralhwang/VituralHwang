@@ -1,0 +1,58 @@
+{
+  "id": "about_hero",
+  "type": "SharedSlice",
+  "name": "About Hero",
+  "description": "About Hero",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "About Hero",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "byline": {
+          "type": "Text",
+          "config": {
+            "label": "Name / alias"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title — first line"
+          }
+        },
+        "title_second": {
+          "type": "Text",
+          "config": {
+            "label": "Title — second line"
+          }
+        },
+        "focus_label": {
+          "type": "Text",
+          "config": {
+            "label": "Professional focus label"
+          }
+        },
+        "focus": {
+          "type": "Group",
+          "config": {
+            "label": "Focus areas",
+            "repeat": true,
+            "fields": {
+              "area": {
+                "type": "Text",
+                "config": {
+                  "label": "Focus area"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

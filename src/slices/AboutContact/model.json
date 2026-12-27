@@ -1,0 +1,49 @@
+{
+  "id": "about_contact",
+  "type": "SharedSlice",
+  "name": "About Contact",
+  "description": "About Contact",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "About Contact",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "name": {
+          "type": "Text",
+          "config": {
+            "label": "Name"
+          }
+        },
+        "location": {
+          "type": "Text",
+          "config": {
+            "label": "Location"
+          }
+        },
+        "email_label": {
+          "type": "Text",
+          "config": {
+            "label": "Email label"
+          }
+        },
+        "email": {
+          "type": "Text",
+          "config": {
+            "label": "Email"
+          }
+        },
+        "back_label": {
+          "type": "Text",
+          "config": {
+            "label": "Back to top label"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

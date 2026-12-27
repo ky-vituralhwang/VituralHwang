@@ -1,0 +1,40 @@
+{
+  "id": "about_media",
+  "type": "SharedSlice",
+  "name": "About Media",
+  "description": "About Media",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "About Media",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "media": {
+          "type": "Group",
+          "config": {
+            "label": "Media and tools",
+            "repeat": true,
+            "fields": {
+              "medium": {
+                "type": "Text",
+                "config": {
+                  "label": "Medium or tool"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

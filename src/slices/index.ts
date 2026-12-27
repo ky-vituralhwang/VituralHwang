@@ -5,6 +5,13 @@ import dynamic from "next/dynamic";
 export const components = {
   landing_section_header: dynamic(() => import("./LandingSectionHeader")),
   landing_featured_project: dynamic(() => import("./LandingFeaturedProject")),
+  about_hero: dynamic(() => import("./AboutHero")),
+  about_identity: dynamic(() => import("./AboutIdentity")),
+  about_direction: dynamic(() => import("./AboutDirection")),
+  about_capabilities: dynamic(() => import("./AboutCapabilities")),
+  about_qualifications: dynamic(() => import("./AboutQualifications")),
+  about_media: dynamic(() => import("./AboutMedia")),
+  about_contact: dynamic(() => import("./AboutContact")),
   about_richtext: dynamic(() => import("./AboutRichtext")),
   about_skill: dynamic(() => import("./AboutSkill")),
   archive_listing: dynamic(() => import("./ArchiveListing")),

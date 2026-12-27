@@ -1,0 +1,41 @@
+{
+  "id": "about_direction",
+  "type": "SharedSlice",
+  "name": "About Direction",
+  "description": "About Direction",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "About Direction",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "lead": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Statement",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -60,6 +60,27 @@
             },
             "about_richtext": {
               "type": "SharedSlice"
+            },
+            "about_hero": {
+              "type": "SharedSlice"
+            },
+            "about_identity": {
+              "type": "SharedSlice"
+            },
+            "about_direction": {
+              "type": "SharedSlice"
+            },
+            "about_capabilities": {
+              "type": "SharedSlice"
+            },
+            "about_qualifications": {
+              "type": "SharedSlice"
+            },
+            "about_media": {
+              "type": "SharedSlice"
+            },
+            "about_contact": {
+              "type": "SharedSlice"
             }
           }
         }

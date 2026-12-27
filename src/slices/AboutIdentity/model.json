@@ -1,0 +1,83 @@
+{
+  "id": "about_identity",
+  "type": "SharedSlice",
+  "name": "About Identity",
+  "description": "About Identity",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "About Identity",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "lead": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        },
+        "left": {
+          "type": "Text",
+          "config": {
+            "label": "Left circle"
+          }
+        },
+        "right": {
+          "type": "Text",
+          "config": {
+            "label": "Right circle"
+          }
+        },
+        "bottom": {
+          "type": "Text",
+          "config": {
+            "label": "Bottom circle"
+          }
+        },
+        "upper_overlap": {
+          "type": "Text",
+          "config": {
+            "label": "Top intersection"
+          }
+        },
+        "left_overlap": {
+          "type": "Text",
+          "config": {
+            "label": "Lower left intersection"
+          }
+        },
+        "right_overlap": {
+          "type": "Text",
+          "config": {
+            "label": "Lower right intersection"
+          }
+        },
+        "center": {
+          "type": "Text",
+          "config": {
+            "label": "Center"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
