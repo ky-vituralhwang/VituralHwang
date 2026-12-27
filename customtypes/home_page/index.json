@@ -22,6 +22,9 @@
             },
             "image_block": {
               "type": "SharedSlice"
+            },
+            "home_introduction": {
+              "type": "SharedSlice"
             }
           }
         }

@@ -481,6 +481,7 @@ export type HeaderDocument<Lang extends string = string> =
   >;
 
 type HomePageDocumentDataSlicesSlice =
+  | HomeIntroductionSlice
   | MarqueeSlice
   | ProjectListingSlice
   | TextBlockSlice
@@ -3824,6 +3825,26 @@ export type VituralightWorkflowSlice = prismic.SharedSlice<
   VituralightWorkflowSliceVariation
 >;
 
+export interface HomeIntroductionPrimary {
+  byline: prismic.KeyTextField;
+  title: prismic.KeyTextField;
+  title_second: prismic.KeyTextField;
+  description: prismic.KeyTextField;
+  focus: prismic.KeyTextField;
+  cta_label: prismic.KeyTextField;
+}
+
+export type HomeIntroductionSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<HomeIntroductionPrimary>,
+  never
+>;
+
+export type HomeIntroductionSlice = prismic.SharedSlice<
+  "home_introduction",
+  HomeIntroductionSliceDefault
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -3858,6 +3879,9 @@ declare module "@prismicio/client" {
       HeaderDocument,
       HeaderDocumentData,
       HeaderDocumentDataNavigationItem,
+      HomeIntroductionSlice,
+      HomeIntroductionPrimary,
+      HomeIntroductionSliceDefault,
       HomePageDocument,
       HomePageDocumentData,
       HomePageDocumentDataSlicesSlice,
@@ -4021,3 +4045,4 @@ declare module "@prismicio/client" {
     };
   }
 }
+

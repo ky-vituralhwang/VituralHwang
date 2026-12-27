@@ -17,6 +17,7 @@ export const components = {
   archive_listing: dynamic(() => import("./ArchiveListing")),
   image_block: dynamic(() => import("./ImageBlock")),
   landing_page_body: dynamic(() => import("./LandingPageBody")),
+  home_introduction: dynamic(() => import("./HomeIntroduction")),
   marquee: dynamic(() => import("./Marquee")),
   project_listing: dynamic(() => import("./ProjectListing")),
   project_slice: dynamic(() => import("./ProjectSlice")),
@@ -34,3 +35,4 @@ export const components = {
   vituralight_recognition: dynamic(() => import("./VituralightRecognition")),
   vituralight_contact: dynamic(() => import("./VituralightContact")),
 };
+

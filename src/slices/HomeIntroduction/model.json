@@ -1,0 +1,55 @@
+{
+  "id": "home_introduction",
+  "type": "SharedSlice",
+  "name": "Home Introduction",
+  "description": "Editorial introduction for the Home page",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Two-column introduction",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "byline": {
+          "type": "Text",
+          "config": {
+            "label": "Name / alias"
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title — first line"
+          }
+        },
+        "title_second": {
+          "type": "Text",
+          "config": {
+            "label": "Title — second line"
+          }
+        },
+        "description": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction"
+          }
+        },
+        "focus": {
+          "type": "Text",
+          "config": {
+            "label": "Professional focus"
+          }
+        },
+        "cta_label": {
+          "type": "Text",
+          "config": {
+            "label": "About link label"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
