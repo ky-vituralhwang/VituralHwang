@@ -1,3 +1,5 @@
+"use client";
+import { useState, useId } from "react";
 import { PrismicRichText } from "@prismicio/react";
 import type { RichTextField } from "@prismicio/client";
 import s from "./style.module.scss";
@@ -52,19 +54,6 @@ export function Hero({
   );
 }
 
-function Body({ data }: { data: Copy }) {
-  return (
-    <>
-      <div className={s.lead}>
-        <PrismicRichText field={data.lead} />
-      </div>
-      <div className={s.body}>
-        <PrismicRichText field={data.description} />
-      </div>
-    </>
-  );
-}
-
 function Venn({ data }: { data: Diagram }) {
   const labels = [
     data.left,
@@ -98,40 +87,70 @@ function Venn({ data }: { data: Diagram }) {
   );
 }
 
-export function Identity({ slice: { primary: p } }: Props<Copy & Diagram>) {
+function Toggle({
+  label,
+  heading,
+  open,
+  toggle,
+  controls,
+}: {
+  label: string;
+  heading?: Text;
+  open: boolean;
+  toggle: () => void;
+  controls: string;
+}) {
   return (
-    <section className={s.identity}>
-      <div>
-        <h2>{p.heading}</h2>
-        <Body data={p} />
+    <button
+      type="button"
+      className={s.toggle}
+      aria-controls={controls}
+      aria-expanded={open}
+      onClick={toggle}
+    >
+      {heading && <span>{heading}</span>}
+      <span>{open ? (heading ? "Collapse all" : "Collapse") : label}</span>
+      <span aria-hidden="true">{open ? "−" : "+"}</span>
+    </button>
+  );
+}
+function Chapter({ data, diagram }: { data: Copy; diagram?: Diagram }) {
+  const [open, set] = useState(false),
+    id = useId();
+  return (
+    <section className={s.chapter}>
+      <h2>{data.heading}</h2>
+      <div className={diagram ? s.identity : undefined}>
+        <div className={s.lead}>
+          <PrismicRichText field={data.lead} />
+        </div>
+        {diagram && <Venn data={diagram} />}
       </div>
-      <Venn data={p} />
+      {!!data.description?.length && (
+        <>
+          <Toggle
+            label={diagram ? "Reveal my approach" : "Reveal my journey"}
+            open={open}
+            toggle={() => set(!open)}
+            controls={id}
+          />
+          <div id={id} className={s.expand} inert={!open}>
+            <div>
+              <div className={s.body}>
+                <PrismicRichText field={data.description} />
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </section>
   );
+}
+export function Identity({ slice: { primary: p } }: Props<Copy & Diagram>) {
+  return <Chapter data={p} diagram={p} />;
 }
 export function Direction({ slice: { primary: p } }: Props<Copy>) {
-  return (
-    <section className={s.direction}>
-      <h2>{p.heading}</h2>
-      <div>
-        <Body data={p} />
-      </div>
-    </section>
-  );
-}
-function List({ rows }: Pick<Rows, "rows">) {
-  return (
-    <div className={s.rows}>
-      {rows?.map((row, i) => (
-        <div key={i}>
-          <h3>{row.title}</h3>
-          <div>
-            <PrismicRichText field={row.description} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  return <Chapter data={p} />;
 }
 export function Capabilities({
   slice: { primary: p },
@@ -145,60 +164,118 @@ export function Capabilities({
   return (
     <section className={s.capabilities}>
       <h2>{p.heading}</h2>
-      {p.subheading && <p>{p.subheading}</p>}
-      <div className={s.grid}>
+      <div>
+        {p.subheading && <small>{p.subheading}</small>}
         {(p.featured_title || p.featured_description?.length > 0) && (
           <div className={s.featured}>
             <h3>{p.featured_title}</h3>
             <PrismicRichText field={p.featured_description} />
           </div>
         )}
-        <List rows={p.rows} />
+        <div className={s.grid}>
+          {p.rows?.map((r, i) => (
+            <div key={i}>
+              <h3>{r.title}</h3>
+              <PrismicRichText field={r.description} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 export function Qualifications({ slice: { primary: p } }: Props<Rows>) {
+  const [open, set] = useState(false),
+    id = useId();
+  if (!p.rows?.length) return null;
   return (
     <section className={s.qualifications}>
-      <h2>{p.heading}</h2>
-      <List rows={p.rows} />
+      <div>
+        <h2>
+          <Toggle
+            label={"Reveal all " + p.rows.length}
+            heading={p.heading || "Key Qualifications"}
+            open={open}
+            toggle={() => set(!open)}
+            controls={id}
+          />
+        </h2>
+        <div id={id}>
+          {p.rows.map((r, i) => (
+            <div className={s.row} key={i}>
+              <h3>{r.title}</h3>
+              <div className={s.expand} inert={!open}>
+                <div>
+                  <PrismicRichText field={r.description} />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 export function Media({
   slice: { primary: p },
 }: Props<{ heading: Text; media: { medium: Text }[] }>) {
+  const list = p.media?.map((m) => m.medium).filter(Boolean) ?? [];
   return (
     <section className={s.media}>
       <h2>{p.heading}</h2>
-      <p>
-        {p.media
-          ?.map((item) => item.medium)
-          .filter(Boolean)
-          .join(" · ")}
-      </p>
+      <div>
+        {list.map((_, i) =>
+          i % 3 === 0 ? (
+            <div key={i}>
+              {list.slice(i, i + 3).map((v, j) => (
+                <span key={j}>{v}</span>
+              ))}
+            </div>
+          ) : null,
+        )}
+      </div>
     </section>
   );
 }
+type Social = { label: Text; url?: { url?: string } };
 export function Contact({
   slice: { primary: p },
 }: Props<
-  Record<"name" | "location" | "email_label" | "email" | "back_label", Text>
+  Record<"email" | "back_label", Text> & {
+    heading?: Text;
+    cta?: Text;
+    links?: Social[];
+  }
 >) {
+  const links = p.links ?? [
+    {
+      label: "Instagram",
+      url: { url: "https://www.instagram.com/vituralhwang/" },
+    },
+  ];
   return (
     <footer className={s.contact}>
+      <h2>{p.heading ?? "Contact"}</h2>
       <div>
-        <small>{p.name}</small>
-        {p.location}
-      </div>
-      {p.email && (
-        <div>
-          <small>{p.email_label}</small>
-          <a href={"mailto:" + p.email}>{p.email}</a>
+        <p>{p.cta ?? "Have something in mind?"}</p>
+        {p.email && <a href={"mailto:" + p.email}>{p.email}</a>}
+        <div className={s.links}>
+          {links.map(({ label, url }, i) =>
+            label && url?.url && /^https?:\/\//i.test(url.url) ? (
+              <a
+                key={i}
+                href={url.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label}
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            ) : null,
+          )}
         </div>
-      )}
-      <a href="#about-top">{p.back_label}</a>
+      </div>
+      <a href="#about-top">{p.back_label || "Back to top ↑"}</a>
     </footer>
   );
 }

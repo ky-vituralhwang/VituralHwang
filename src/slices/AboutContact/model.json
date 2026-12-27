@@ -15,19 +15,19 @@
         "name": {
           "type": "Text",
           "config": {
-            "label": "Name"
+            "label": "Name (legacy, hidden)"
           }
         },
         "location": {
           "type": "Text",
           "config": {
-            "label": "Location"
+            "label": "Location (legacy, hidden)"
           }
         },
         "email_label": {
           "type": "Text",
           "config": {
-            "label": "Email label"
+            "label": "Email label (legacy, hidden)"
           }
         },
         "email": {
@@ -40,6 +40,40 @@
           "type": "Text",
           "config": {
             "label": "Back to top label"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Section heading"
+          }
+        },
+        "cta": {
+          "type": "Text",
+          "config": {
+            "label": "Contact invitation"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Social links",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Link label"
+                }
+              },
+              "url": {
+                "type": "Link",
+                "config": {
+                  "label": "URL",
+                  "select": "web"
+                }
+              }
+            }
           }
         }
       },
