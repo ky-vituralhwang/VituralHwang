@@ -80,7 +80,7 @@ function Venn({ data }: { data: Diagram }) {
     (l, i) =>
       l &&
       (l.length > (i === 6 ? 29 : 25) ||
-        l.split(/\s+/).some((w) => w.length > (i === 6 ? 16 : 13))),
+        l.split(/\s+/).some((w) => w.length > (i === 6 ? 18 : 13))),
   );
   return (
     <div className={s.venn}>
