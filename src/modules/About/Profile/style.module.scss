@@ -8,13 +8,14 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
   --rule: 1px solid #343736;
+  --section-rule: 2px solid #555958;
   --muted: #b8bbba;
   > section,
   > footer {
     display: grid;
     grid-template-columns: minmax(0, 26%) minmax(0, 1fr);
     column-gap: clamp(26px, 3vw, 70px);
-    border-top: var(--rule);
+    border-top: var(--section-rule);
     padding: 34px 0;
   }
   h1,
