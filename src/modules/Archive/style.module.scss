@@ -34,8 +34,8 @@
   --space: clamp(18px, 3vw, 54px);
   & {
     padding-top: 110px;
-    padding: clamp(100px, 8vw, 150px) var(--space) 60px;
-    max-width: 2000px;
+    padding: clamp(100px, 8vw, 150px) 0 60px;
+    width: var(--content-width);
     margin: auto;
   }
   :global(.masthead) {
@@ -678,3 +678,4 @@
     display: inline;
   }
 }
+

@@ -4,7 +4,7 @@
   --muted: #a7acab;
   --line: #303535;
   --accent: #c7f5da;
-  --gutter: clamp(20px, 4.3vw, 82px);
+  --gutter: 0px;
   padding-top: 80px;
   background: var(--bg);
   color: var(--ink);
@@ -12,7 +12,7 @@
     16px/1.5 Arial,
     Helvetica,
     sans-serif;
-  max-width: 1920px;
+  width: var(--content-width);
   margin: auto;
   section {
     scroll-margin-top: 90px;
@@ -527,3 +527,4 @@
     }
   }
 }
+

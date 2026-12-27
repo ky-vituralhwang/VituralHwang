@@ -103,7 +103,7 @@ const Header = ({ data, isLandingPage }: HeaderProps) => {
 
     return (
         <header className={style.header} ref={container}>
-            <div className={cn("container", "grid", style.header__container)}>
+            <div className={cn("container", "grid", style.header__container, !isLandingPage && style.header__aligned)}>
                 <Link href="/" className={style.header__logo}>
                     <ImagePlaceholder
                         src={data.logo.url}

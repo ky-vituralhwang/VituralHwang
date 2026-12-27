@@ -1,5 +1,5 @@
 .project,.summary,.return {
-  width:min(91%,1696px); margin-inline:auto; overflow-wrap:anywhere;
+  width:var(--content-width); margin-inline:auto; overflow-wrap:anywhere;
   a:hover {text-decoration:underline;text-underline-offset:4px}
 }
 .project {

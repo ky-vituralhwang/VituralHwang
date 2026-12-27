@@ -1,5 +1,5 @@
 .page {
-  width: min(calc(100% - 56px), max(77vw, 1190px), 2200px);
+  width: var(--content-width);
   margin: auto;
   padding: clamp(108px, 8vw, 160px) 0 42px;
   color: #efefed;
@@ -373,7 +373,6 @@
 }
 @media (max-width: 760px) {
   .page {
-    width: calc(100% - 36px);
     padding-top: 90px;
     > section,
     > footer,

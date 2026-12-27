@@ -1,5 +1,5 @@
 .features {
-  width:min(91%,1696px);
+  width:var(--content-width);
   margin:clamp(20px,3vw,52px) auto;
   display:grid;
   grid-template-columns:26% minmax(0,1fr);

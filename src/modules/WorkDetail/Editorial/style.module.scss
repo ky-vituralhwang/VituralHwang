@@ -1,5 +1,5 @@
 .editorial, .divider {
-  width: min(91%, 1696px);
+  width: var(--content-width);
   margin-inline: auto;
 }
 

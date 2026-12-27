@@ -3,6 +3,7 @@
 
 @layer grid {
     html {
+        --content-width: min(91%, 1696px);
         --container-padding: 6rem; 
         --grid-column: 12;
         --grid-gap: 2rem;
