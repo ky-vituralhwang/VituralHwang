@@ -11,19 +11,20 @@
   overflow-wrap: anywhere;
 }
 .byline {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
+  line-height: 1.45;
+  margin-top: clamp(2px, .18vw, 3px);
   font-size: clamp(11px, .9vw, 15px);
   text-transform: uppercase;
   color: #b2b5b4;
   letter-spacing: .025em;
 }
 .identity h2 {
-  font-size: clamp(38px, 4.2vw, 78px);
+  font-size: clamp(28px, 2.5vw, 45px);
   font-weight: 300;
-  letter-spacing: -.055em;
-  line-height: 1.04;
+  letter-spacing: -.035em;
+  line-height: 1.15;
 }
-.identity h2 span { display: block; }
 .description {
   font-size: clamp(19px, 1.65vw, 30px);
   line-height: 1.45;
@@ -55,8 +56,8 @@
     gap: 24px;
     padding-block: 42px;
   }
-  .identity h2 { font-size: clamp(34px, 10vw, 58px); }
-  .byline { margin-bottom: 12px; }
+  .identity h2 { font-size: clamp(28px, 6vw, 36px); }
+  .byline { margin-top: 0; margin-bottom: 10px; }
   .description { font-size: 19px; }
   .focus { font-size: 13px; }
 }
