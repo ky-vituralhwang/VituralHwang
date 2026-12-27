@@ -60,6 +60,12 @@
     color: inherit;
     text-underline-offset: 4px;
   }
+  > .chapter {
+    padding-block: clamp(60px, 5vw, 96px);
+  }
+  > .capabilities {
+    padding-top: clamp(60px, 5vw, 96px);
+  }
   > .hero {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.75fr);
     align-items: end;
@@ -379,6 +385,12 @@
     > .hero {
       grid-template-columns: 100%;
       padding-block: 26px;
+    }
+    > .chapter {
+      padding-block: clamp(40px, 7vw, 52px);
+    }
+    > .capabilities {
+      padding-top: clamp(40px, 7vw, 52px);
     }
     > .hero {
       padding-top: 0;
