@@ -225,7 +225,7 @@ export function Capabilities({
         className={s.samples}
         aria-expanded={active}
         aria-controls={id}
-        aria-label={"Sample projects for " + row.title}
+        aria-label={"Sample project for " + row.title}
         onClick={(e) => {
           if (active) return close();
           trigger.current = e.currentTarget;
@@ -245,7 +245,7 @@ export function Capabilities({
           });
         }}
       >
-        Sample projects <span aria-hidden="true">{active ? "−" : "↓"}</span>
+        Sample project <span aria-hidden="true">{active ? "−" : "+"}</span>
       </button>
     );
   }
