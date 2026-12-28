@@ -696,10 +696,10 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     &[data-attention="true"] .backArrow {
-      animation: backTopNudge 680ms ease-in-out 2;
+      animation: backTopNudge 680ms ease-in-out 3;
     }
     &[data-attention="true"] .backText::after {
-      animation: backTopUnderline 1360ms ease-in-out both;
+      animation: backTopUnderline 680ms ease-in-out 3 both;
     }
   }
 }
