@@ -312,6 +312,10 @@
     font-weight: 400;
   }
 }
+// Keep the featured capability distinct even without a sample-project action.
+.page:not(.landing) .featured:not(:has(> .samples)) {
+  border-bottom: var(--rule);
+}
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
