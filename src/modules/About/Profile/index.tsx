@@ -407,6 +407,36 @@ export function Contact({
     links?: Social[];
   }
 >) {
+  const backRef = useRef<HTMLAnchorElement>(null);
+  const [atEnd, setAtEnd] = useState(false);
+  const backLabel = p.back_label || "Back to top ↑";
+  const arrow = backLabel.match(/\s*↑\s*$/);
+  const backText = arrow ? backLabel.slice(0, arrow.index) : backLabel;
+
+  useEffect(() => {
+    const link = backRef.current;
+    if (!link || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const stop = () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+    const check = () => {
+      const { top, bottom } = link.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const remaining = document.documentElement.scrollHeight - window.scrollY - viewport;
+      if (remaining <= Math.min(160, viewport * 0.18) && top >= 0 && bottom <= viewport) {
+        setAtEnd(true);
+        stop();
+      }
+    };
+
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    check();
+    return stop;
+  }, []);
+
   const links = p.links ?? [
     {
       label: "Instagram",
@@ -435,7 +465,15 @@ export function Contact({
           )}
         </div>
       </div>
-      <a href="#about-top">{p.back_label || "Back to top ↑"}</a>
+      <a
+        ref={backRef}
+        href="#about-top"
+        className={s.backToTop}
+        data-attention={atEnd ? "true" : undefined}
+      >
+        <span className={s.backText}>{backText}</span>
+        {arrow && <span className={s.backArrow} aria-hidden="true">↑</span>}
+      </a>
     </footer>
   );
 }

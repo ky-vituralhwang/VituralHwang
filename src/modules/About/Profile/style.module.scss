@@ -674,3 +674,40 @@
     transform: none;
   }
 }
+
+/* One quiet cue at the end of About; the link's position and hit area stay fixed. */
+.contact > .backToTop {
+  gap: 4px;
+  .backText {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -3px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+    }
+  }
+  .backArrow {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-attention="true"] .backArrow {
+      animation: backTopNudge 680ms ease-in-out 2;
+    }
+    &[data-attention="true"] .backText::after {
+      animation: backTopUnderline 1360ms ease-in-out both;
+    }
+  }
+}
+@keyframes backTopNudge {
+  0%, 100% { transform: translateY(0); }
+  42% { transform: translateY(-5px); }
+}
+@keyframes backTopUnderline {
+  0%, 100% { transform: scaleX(0); }
+  30%, 70% { transform: scaleX(1); }
+}
