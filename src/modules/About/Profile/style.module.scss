@@ -686,8 +686,7 @@
       inset: auto 0 -3px;
       height: 1px;
       background: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
+      clip-path: inset(0 100% 0 0);
       pointer-events: none;
     }
   }
@@ -695,19 +694,14 @@
     display: inline-block;
   }
   @media (prefers-reduced-motion: no-preference) {
-    &[data-attention="true"] .backArrow {
-      animation: backTopNudge 680ms ease-in-out 3;
-    }
     &[data-attention="true"] .backText::after {
-      animation: backTopUnderline 680ms ease-in-out 3 both;
+      animation: backTopUnderline 1333ms linear 3 both;
     }
   }
 }
-@keyframes backTopNudge {
-  0%, 100% { transform: translateY(0); }
-  42% { transform: translateY(-5px); }
-}
+// Reference: 0.5s draw, 0.5s wipe in the same direction, 0.33s pause.
 @keyframes backTopUnderline {
-  0%, 100% { transform: scaleX(0); }
-  30%, 70% { transform: scaleX(1); }
+  0% { clip-path: inset(0 100% 0 0); }
+  37.5% { clip-path: inset(0 0 0 0); }
+  75%, 100% { clip-path: inset(0 0 0 100%); }
 }
