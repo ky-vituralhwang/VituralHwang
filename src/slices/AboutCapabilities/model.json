@@ -57,8 +57,28 @@
                   "multi": "paragraph,strong,em,hyperlink",
                   "allowTargetBlank": true
                 }
+              },
+              "projects": {
+                "type": "Link",
+                "config": {
+                  "label": "Sample projects (link to page, use link text for contribution)",
+                  "select": null,
+                  "allowText": true,
+                  "repeat": true,
+                  "allowTargetBlank": false
+                }
               }
             }
+          }
+        },
+        "featured_projects": {
+          "type": "Link",
+          "config": {
+            "label": "Sample projects (link to page, use link text for contribution)",
+            "select": null,
+            "allowText": true,
+            "repeat": true,
+            "allowTargetBlank": false
           }
         }
       },

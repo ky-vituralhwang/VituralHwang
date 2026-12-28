@@ -92,6 +92,9 @@
             },
             "landing_featured_project": {
               "type": "SharedSlice"
+            },
+            "capability_showcase": {
+              "type": "SharedSlice"
             }
           }
         }

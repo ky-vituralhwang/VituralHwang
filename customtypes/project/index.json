@@ -135,6 +135,13 @@
             }
           }
         }
+      },
+      "home_contribution": {
+        "type": "Text",
+        "config": {
+          "label": "Home contribution",
+          "placeholder": "Creative Direction · World-building"
+        }
       }
     },
     "SEO & Metadata": {

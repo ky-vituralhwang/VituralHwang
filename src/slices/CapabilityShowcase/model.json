@@ -1,0 +1,88 @@
+{
+  "id": "capability_showcase",
+  "type": "SharedSlice",
+  "name": "Capability Showcase",
+  "description": "Capabilities with linked project examples",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Capabilities with linked project examples",
+      "version": "initial",
+      "docURL": "https://prismic.io/docs/slices",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "subheading": {
+          "type": "Text",
+          "config": {
+            "label": "Section label"
+          }
+        },
+        "featured_title": {
+          "type": "Text",
+          "config": {
+            "label": "Primary capability"
+          }
+        },
+        "featured_description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Primary contribution",
+            "multi": "paragraph,strong,em,hyperlink",
+            "allowTargetBlank": true
+          }
+        },
+        "rows": {
+          "type": "Group",
+          "config": {
+            "label": "Rows",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title"
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "multi": "paragraph,strong,em,hyperlink",
+                  "allowTargetBlank": true
+                }
+              },
+              "projects": {
+                "type": "Link",
+                "config": {
+                  "label": "Sample projects (link to page, use link text for contribution)",
+                  "select": null,
+                  "allowText": true,
+                  "repeat": true,
+                  "allowTargetBlank": false
+                }
+              }
+            }
+          }
+        },
+        "featured_projects": {
+          "type": "Link",
+          "config": {
+            "label": "Sample projects (link to page, use link text for contribution)",
+            "select": null,
+            "allowText": true,
+            "repeat": true,
+            "allowTargetBlank": false
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

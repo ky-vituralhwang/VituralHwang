@@ -13,7 +13,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ uid: any 
     const { uid } = await params;
 
     const client = createClient();
-    const page =  await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
+    const page =  await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail', 'virtuallight_page.label_big_text', 'virtuallight_page.image_under_title', 'virtuallight_page.meta_image'] }).catch(() => notFound());
 
     return generateSEO(page);
 }
@@ -23,7 +23,7 @@ const LandingPage = async ({ params }: { params: Promise<{ uid: any }> }) => {
     const { uid } = await params;
 
     const client = createClient();
-    const page = await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail'] }).catch(() => notFound());
+    const page = await client.getByUID('landing_page', uid, { fetchLinks: ['project.title', 'project.work_detail_image', 'project.thumbnail', 'virtuallight_page.label_big_text', 'virtuallight_page.image_under_title', 'virtuallight_page.meta_image'] }).catch(() => notFound());
 
     const { background_color, text_color } = page.data;
 

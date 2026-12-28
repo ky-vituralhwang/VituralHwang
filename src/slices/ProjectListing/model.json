@@ -37,7 +37,9 @@
                       "fields": [
                         "title",
                         "thumbnail",
-                        "feature_media"
+                        "feature_media",
+                        "home_contribution",
+                        "role"
                       ]
                     }
                   ]
@@ -95,7 +97,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]
@@ -150,7 +154,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]
@@ -168,7 +174,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]
@@ -223,7 +231,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]
@@ -241,7 +251,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]
@@ -259,7 +271,9 @@
                 "fields": [
                   "title",
                   "thumbnail",
-                  "feature_media"
+                  "feature_media",
+                  "home_contribution",
+                  "role"
                 ]
               }
             ]

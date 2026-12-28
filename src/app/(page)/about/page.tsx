@@ -10,14 +10,14 @@ import { components } from "@/slices";
 
 export const generateMetadata = async () => {
   const client = createClient();
-  const page = await client.getSingle("about_page").catch(() => notFound());
+  const page = await client.getSingle("about_page", { fetchLinks: ["project.title", "project.thumbnail", "project.work_detail_image", "virtuallight_page.label_big_text", "virtuallight_page.image_under_title", "virtuallight_page.meta_image"] }).catch(() => notFound());
 
   return generateSEO(page);
 };
 
 const AboutPage = async () => {
   const client = createClient();
-  const page = await client.getSingle("about_page").catch(() => notFound());
+  const page = await client.getSingle("about_page", { fetchLinks: ["project.title", "project.thumbnail", "project.work_detail_image", "virtuallight_page.label_big_text", "virtuallight_page.image_under_title", "virtuallight_page.meta_image"] }).catch(() => notFound());
 
   const profile = page.data.slices.some(
     ({ slice_type }: { slice_type: string }) =>
@@ -26,6 +26,7 @@ const AboutPage = async () => {
         "about_identity",
         "about_direction",
         "about_capabilities",
+        "capability_showcase",
         "about_qualifications",
         "about_media",
         "about_contact",

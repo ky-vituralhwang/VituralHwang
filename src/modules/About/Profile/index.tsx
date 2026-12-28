@@ -1,5 +1,5 @@
 "use client";
-import { useState, useId } from "react";
+import { useState, useId, useRef } from "react";
 import { PrismicRichText } from "@prismicio/react";
 import type { RichTextField } from "@prismicio/client";
 import s from "./style.module.scss";
@@ -152,36 +152,169 @@ export function Identity({ slice: { primary: p } }: Props<Copy & Diagram>) {
 export function Direction({ slice: { primary: p } }: Props<Copy>) {
   return <Chapter data={p} />;
 }
+type Picture = { url?: string | null };
+type Sample = {
+  url?: string | null;
+  text?: Text;
+  isBroken?: boolean;
+  data?: {
+    title?: Text;
+    label_big_text?: Text;
+    thumbnail?: Picture;
+    work_detail_image?: Picture;
+    image_under_title?: Picture;
+    meta_image?: Picture;
+  };
+};
+type Capability = {
+  title: Text;
+  description: RichTextField;
+  projects?: Sample[];
+};
+type Showcase = {
+  heading: Text;
+  subheading: Text;
+  featured_title: Text;
+  featured_description: RichTextField;
+  featured_projects?: Sample[];
+  rows?: Capability[];
+};
+
+function examples(links?: Sample[]) {
+  return (links ?? []).flatMap(({ data, url, isBroken, text }) => {
+    const title = data?.title || data?.label_big_text;
+    if (!title || !url || isBroken || !/^(?:https?:\/\/|\/[^/])/i.test(url))
+      return [];
+    const image =
+      data?.thumbnail?.url ||
+      data?.work_detail_image?.url ||
+      data?.meta_image?.url ||
+      data?.image_under_title?.url;
+    return [{ title, url, image, text }];
+  });
+}
+
 export function Capabilities({
   slice: { primary: p },
-}: Props<
-  Rows & {
-    subheading: Text;
-    featured_title: Text;
-    featured_description: RichTextField;
+  context,
+}: Props<Showcase> & { context?: unknown }) {
+  const id = useId();
+  const [selected, setSelected] = useState<number | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const featured = {
+    title: p.featured_title,
+    description: p.featured_description,
+    projects: p.featured_projects,
+  };
+  const rows = p.rows ?? [];
+  const current =
+    selected === null ? undefined : selected === -1 ? featured : rows[selected];
+  const samples = examples(current?.projects);
+  const landing = !!(context as { landingNative?: boolean })?.landingNative;
+  function close() {
+    setSelected(null);
+    trigger.current?.focus();
   }
->) {
-  return (
+  function toggle(row: Capability, index: number) {
+    if (!examples(row.projects).length) return null;
+    const active = selected === index;
+    return (
+      <button
+        type="button"
+        className={s.samples}
+        aria-expanded={active}
+        aria-controls={id}
+        aria-label={"Sample projects for " + row.title}
+        onClick={(e) => {
+          if (active) return close();
+          trigger.current = e.currentTarget;
+          setSelected(index);
+          requestAnimationFrame(() => {
+            const el = panel.current;
+            if (!el) return;
+            el.focus({ preventScroll: true });
+            if (el.getBoundingClientRect().top > window.innerHeight - 170)
+              el.scrollIntoView({
+                block: "start",
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "instant"
+                  : "smooth",
+              });
+          });
+        }}
+      >
+        Sample projects <span aria-hidden="true">{active ? "−" : "↓"}</span>
+      </button>
+    );
+  }
+  const section = (
     <section className={s.capabilities}>
       <h2>{p.heading}</h2>
       <div>
         {p.subheading && <small>{p.subheading}</small>}
-        {(p.featured_title || p.featured_description?.length > 0) && (
+        {(featured.title || featured.description?.length > 0) && (
           <div className={s.featured}>
-            <h3>{p.featured_title}</h3>
-            <PrismicRichText field={p.featured_description} />
+            <h3>{featured.title}</h3>
+            <PrismicRichText field={featured.description} />
+            {toggle(featured, -1)}
           </div>
         )}
-        <div className={s.grid}>
-          {p.rows?.map((r, i) => (
-            <div key={i}>
-              <h3>{r.title}</h3>
-              <PrismicRichText field={r.description} />
-            </div>
-          ))}
+        {!!rows.length && (
+          <div className={s.grid}>
+            {rows.map((r, i) => (
+              <div key={i}>
+                <h3>{r.title}</h3>
+                <PrismicRichText field={r.description} />
+                {toggle(r, i)}
+              </div>
+            ))}
+          </div>
+        )}
+        <div
+          ref={panel}
+          role="region"
+          tabIndex={-1}
+          id={id}
+          hidden={!samples.length}
+          className={s.panel}
+          aria-label={"Sample projects for " + (current?.title || "")}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") close();
+          }}
+        >
+          {samples.length > 0 && (
+            <>
+              <div className={s.panelHead}>
+                <small>Sample projects · {current?.title}</small>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label="Close sample projects"
+                >
+                  Close ×
+                </button>
+              </div>
+              <div className={s.examples} key={selected}>
+                {samples.map(({ title, url, image, text }, i) => (
+                  <a href={url} key={i}>
+                    {image && <img loading="lazy" alt="" src={image} />}
+                    <span>{title} ↗</span>
+                    {text && <p>{text}</p>}
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>
+  );
+  return landing ? (
+    <div className={s.page + " " + s.landing}>{section}</div>
+  ) : (
+    section
   );
 }
 export function Qualifications({ slice: { primary: p } }: Props<Rows>) {

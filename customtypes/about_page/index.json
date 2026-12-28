@@ -81,6 +81,9 @@
             },
             "about_contact": {
               "type": "SharedSlice"
+            },
+            "capability_showcase": {
+              "type": "SharedSlice"
             }
           }
         }
