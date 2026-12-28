@@ -1,5 +1,5 @@
 "use client";
-import { useState, useId, useRef } from "react";
+import { useState, useId, useRef, useEffect } from "react";
 import { PrismicRichText } from "@prismicio/react";
 import type { RichTextField } from "@prismicio/client";
 import s from "./style.module.scss";
@@ -320,16 +320,43 @@ export function Capabilities({
 export function Qualifications({ slice: { primary: p } }: Props<Rows>) {
   const [open, set] = useState(false),
     id = useId();
-  if (!p.rows?.length) return null;
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const handled = useRef(false);
+  const rowCount = p.rows?.length ?? 0;
+
+  useEffect(() => {
+    if (!rowCount || handled.current) return;
+
+    const revealOnApproach = () => {
+      if (handled.current || !headingRef.current) return;
+      if (headingRef.current.getBoundingClientRect().top <= window.innerHeight * 0.75) {
+        handled.current = true;
+        set(true);
+      }
+    };
+
+    window.addEventListener("scroll", revealOnApproach, { passive: true });
+    window.addEventListener("resize", revealOnApproach);
+    revealOnApproach();
+    return () => {
+      window.removeEventListener("scroll", revealOnApproach);
+      window.removeEventListener("resize", revealOnApproach);
+    };
+  }, [rowCount, open]);
+
+  if (!rowCount) return null;
   return (
     <section className={s.qualifications}>
       <div>
-        <h2>
+        <h2 ref={headingRef}>
           <Toggle
             label={"Reveal all " + p.rows.length}
             heading={p.heading || "Key Qualifications"}
             open={open}
-            toggle={() => set(!open)}
+            toggle={() => {
+              handled.current = true;
+              set((value) => !value);
+            }}
             controls={id}
           />
         </h2>
