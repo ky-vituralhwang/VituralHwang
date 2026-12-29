@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { asText, type Content } from "@prismicio/client";
 import StoryClip from "./Clip";
 import approved from "./story.json";
@@ -80,7 +81,7 @@ export default function VituralightStory({slices}: {slices: Slices}) {
           <p className={styles.eyebrow}>First production</p>
           <h3>{first.title}</h3>
           <Body section={first}/>
-          <a className={styles.textLink} href="/work/vay-da-du-xin-chua">View music video project ↗</a>
+          <Link className={styles.textLink} href="/work/vay-da-du-xin-chua">View music video project ↗</Link>
         </div>
       </div>
     </section>
@@ -96,7 +97,7 @@ export default function VituralightStory({slices}: {slices: Slices}) {
     <section className={styles.product} aria-labelledby="vituralight-product">
       <div className={`${styles.inner} ${styles.productInner}`}>
         <div><p className={styles.eyebrow}>04 &nbsp; / &nbsp; A commercial product</p><h2 id="vituralight-product">{product.title}</h2></div>
-        <div><Body section={product}/><a className={styles.cta} href="/vituralight">Explore VituraLight ↗</a></div>
+        <div><Body section={product}/><Link className={styles.cta} href="/vituralight">Explore VituraLight ↗</Link></div>
       </div>
     </section>
   </article>;
