@@ -730,5 +730,568 @@
 			}
 		},
 		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "editorialOverview",
+		"primary": {
+			"layout": {
+				"__TYPE__": "FieldContent",
+				"type": "Select",
+				"value": "Full width"
+			},
+			"eyebrow": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Project overview"
+			},
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "From an idea to a solution."
+			},
+			"lead": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Introduce the project and its purpose.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Give the reader the context they need before the details.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			}
+		},
+		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "editorialChapter",
+		"primary": {
+			"layout": {
+				"__TYPE__": "FieldContent",
+				"type": "Select",
+				"value": "Split heading"
+			},
+			"eyebrow": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "01 / Development"
+			},
+			"heading": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "A practical creative decision.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Explain the challenge and how you addressed it.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"anchor": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "development"
+			},
+			"nav_label": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Development"
+			},
+			"divider": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			}
+		},
+		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "editorialMedia",
+		"primary": {
+			"layout": {
+				"__TYPE__": "FieldContent",
+				"type": "Select",
+				"value": "Equal pair"
+			},
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Development and result"
+			},
+			"media": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "53623fb1-e1f9-4a72-9c46-1c58015e19c2",
+						"value": [
+							[
+								"media",
+								{
+									"__TYPE__": "LinkContent",
+									"value": {
+										"__TYPE__": "ImageLink",
+										"kind": "image",
+										"id": "mock_image",
+										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+										"name": "Sample",
+										"width": "6000",
+										"height": "4000",
+										"size": "1"
+									},
+									"key": "8009ac66-14f9-42c7-a728-ecf030a6d5ff"
+								}
+							],
+							[
+								"alt",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Sample image"
+								}
+							],
+							[
+								"caption",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Development"
+								}
+							],
+							[
+								"aspect_ratio",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Select",
+									"value": "16:9"
+								}
+							],
+							[
+								"fit",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Select",
+									"value": "Cover"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "2179f07b-1f43-4e0a-b827-b2457d4e96d6",
+						"value": [
+							[
+								"media",
+								{
+									"__TYPE__": "LinkContent",
+									"value": {
+										"__TYPE__": "ImageLink",
+										"kind": "image",
+										"id": "mock_image",
+										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+										"name": "Sample",
+										"width": "6000",
+										"height": "4000",
+										"size": "1"
+									},
+									"key": "ab8e8655-908e-45a3-919e-91a5565e0057"
+								}
+							],
+							[
+								"alt",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Sample image"
+								}
+							],
+							[
+								"caption",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Result"
+								}
+							],
+							[
+								"aspect_ratio",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Select",
+									"value": "16:9"
+								}
+							],
+							[
+								"fit",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Select",
+									"value": "Contain"
+								}
+							]
+						]
+					}
+				]
+			}
+		},
+		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "editorialInsight",
+		"primary": {
+			"layout": {
+				"__TYPE__": "FieldContent",
+				"type": "Select",
+				"value": "Cards"
+			},
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "The decisions behind the work"
+			},
+			"intro": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Distill the important insights into a readable structure.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"rows": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "09a1e48e-cf11-4ff1-8897-4e689ba6ab2f",
+						"value": [
+							[
+								"title",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Context"
+								}
+							],
+							[
+								"description",
+								{
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "What shaped the decision.",
+												"spans": []
+											},
+											"direction": "ltr"
+										}
+									]
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "744c85bc-894f-4432-a513-159843699f46",
+						"value": [
+							[
+								"title",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Approach"
+								}
+							],
+							[
+								"description",
+								{
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "How the team responded.",
+												"spans": []
+											},
+											"direction": "ltr"
+										}
+									]
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "476db8c7-ed71-4944-9cae-b031f2d16477",
+						"value": [
+							[
+								"title",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Outcome"
+								}
+							],
+							[
+								"description",
+								{
+									"__TYPE__": "StructuredTextContent",
+									"value": [
+										{
+											"type": "paragraph",
+											"content": {
+												"text": "What changed as a result.",
+												"spans": []
+											},
+											"direction": "ltr"
+										}
+									]
+								}
+							]
+						]
+					}
+				]
+			}
+		},
+		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "editorialCta",
+		"primary": {
+			"eyebrow": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Explore further"
+			},
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "See the next step."
+			},
+			"body": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Link to a related project or product.",
+							"spans": []
+						},
+						"direction": "ltr"
+					}
+				]
+			},
+			"link_label": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Explore the project ↗"
+			},
+			"destination": {
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"kind": "web",
+					"url": "https://example.com"
+				},
+				"key": "11d2c0ad-e037-42b7-8170-9a274edebde5"
+			},
+			"contrast": {
+				"__TYPE__": "BooleanContent",
+				"value": true
+			}
+		},
+		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "slidePresentation",
+		"primary": {
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "View original presentation"
+			},
+			"title": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Example case study"
+			},
+			"presentation_key": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "example"
+			},
+			"slides": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "56c71b32-884c-41b7-a38c-a2bafccba873",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "main",
+										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+										"width": 6000,
+										"height": 4000
+									},
+									"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+									"width": 6000,
+									"height": 4000,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"alt": "folks",
+									"credits": null,
+									"__TYPE__": "ImageContent",
+									"thumbnails": {}
+								}
+							],
+							[
+								"key",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "01"
+								}
+							],
+							[
+								"title",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Concept"
+								}
+							],
+							[
+								"chapter",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Development"
+								}
+							],
+							[
+								"selected",
+								{
+									"__TYPE__": "BooleanContent",
+									"value": true
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "c780e334-9a9e-4357-a56a-65bd9e0f5fb0",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "main",
+										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+										"width": 6000,
+										"height": 4000
+									},
+									"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+									"width": 6000,
+									"height": 4000,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"alt": "folks",
+									"credits": null,
+									"__TYPE__": "ImageContent",
+									"thumbnails": {}
+								}
+							],
+							[
+								"key",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "02"
+								}
+							],
+							[
+								"title",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Additional detail"
+								}
+							],
+							[
+								"chapter",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "Development"
+								}
+							],
+							[
+								"selected",
+								{
+									"__TYPE__": "BooleanContent",
+									"value": false
+								}
+							]
+						]
+					}
+				]
+			}
+		},
+		"items": []
 	}
 ]

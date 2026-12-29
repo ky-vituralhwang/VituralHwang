@@ -1,0 +1,29 @@
+.zone {min-width:0; }
+.unit {display:contents;}
+.sidebarLead p {font-size:clamp(23px,2.45vw,36px);letter-spacing:-.035em;line-height:1.35;color:inherit;margin-bottom:20px}
+.noRule {border:0!important}
+.noContrast {background:transparent!important}
+.largeGap {margin-top:clamp(44px,6vw,96px)}
+.equalPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.fullMedia {min-width:0}
+.fullMedia > img {width:100%;height:auto}
+.mediaFigure {margin:0!important}
+.mediaFigure > img {width:100%;height:auto}
+.evidenceFigure {min-width:0}
+.singleEvidence {min-width:0}
+.reverse > :first-child {order:2}
+.reverse > :last-child {order:1}
+@media(max-width:800px){.equalPair{grid-template-columns:1fr}.reverse > :first-child{order:0}.reverse > :last-child{order:1}}
+@media(max-width:800px){.progressionMediaSide{order:2!important}}
+.zone {padding-bottom:clamp(48px,5vw,88px)}
+.run {margin-bottom:0!important;padding-bottom:0!important}
+.regularRun {display:flex;flex-direction:column;gap:4rem;min-width:0}
+.regularRun:not(:first-child), .regularRun + .run:not(:first-child) {margin-top:4rem}
+/* A leading legacy hero must meet the overview exactly as before. */
+.regularRun:first-child:has(> .unit:only-child) + .run {margin-top:0}
+.dialogWrap {display:contents}
+.standalone {width:var(--content-width,90%);max-width:1696px;margin:clamp(28px,4vw,64px) auto}
+.mediaFrame {position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#161616}
+.mediaFrame img,.mediaFrame video,.mediaFrame > div {width:100%;height:100%;object-fit:cover}
+.fitContain video {object-fit:contain}
+.block {padding-bottom:0!important}

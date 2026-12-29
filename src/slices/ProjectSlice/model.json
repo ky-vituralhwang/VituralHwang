@@ -1076,6 +1076,697 @@
           }
         }
       }
+    },
+    {
+      "id": "editorialOverview",
+      "name": "Project Overview",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Full-width or sidebar project overview with optional metric.",
+      "imageUrl": "",
+      "primary": {
+        "layout": {
+          "type": "Select",
+          "config": {
+            "label": "Layout",
+            "placeholder": "",
+            "options": [
+              "Full width",
+              "Sidebar"
+            ],
+            "default_value": "Full width"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          }
+        },
+        "lead": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Lead statement",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Supporting paragraphs",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "metric": {
+          "type": "Text",
+          "config": {
+            "label": "Metric (optional)",
+            "placeholder": ""
+          }
+        },
+        "metric_label": {
+          "type": "Text",
+          "config": {
+            "label": "Metric label",
+            "placeholder": ""
+          }
+        },
+        "metric_anchor": {
+          "type": "Text",
+          "config": {
+            "label": "Link to section anchor (optional)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialChapter",
+      "name": "Editorial Chapter",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Start a chapter; following Editorial Media and Insight blocks become its content.",
+      "imageUrl": "",
+      "primary": {
+        "layout": {
+          "type": "Select",
+          "config": {
+            "label": "Layout",
+            "placeholder": "",
+            "options": [
+              "Sidebar",
+              "Stacked",
+              "Split heading",
+              "Media right"
+            ],
+            "default_value": "Stacked"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Chapter label / optional number",
+            "placeholder": ""
+          }
+        },
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "lead": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Lead statement (optional)",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction (optional)",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "anchor": {
+          "type": "Text",
+          "config": {
+            "label": "Section anchor (optional)",
+            "placeholder": ""
+          }
+        },
+        "nav_label": {
+          "type": "Text",
+          "config": {
+            "label": "Sticky navigation label (optional)",
+            "placeholder": ""
+          }
+        },
+        "divider": {
+          "type": "Boolean",
+          "config": {
+            "label": "Chapter divider",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialMedia",
+      "name": "Editorial Media",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Flexible media arrangement, evidence, reveal, hero, or media with text.",
+      "imageUrl": "",
+      "primary": {
+        "layout": {
+          "type": "Select",
+          "config": {
+            "label": "Layout",
+            "placeholder": "",
+            "options": [
+              "Hero",
+              "Full width",
+              "Equal pair",
+              "Wide left",
+              "Media left",
+              "Media right",
+              "Evidence",
+              "Expandable gallery"
+            ],
+            "default_value": "Full width"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "media": {
+          "type": "Group",
+          "config": {
+            "label": "Media items",
+            "repeat": true,
+            "fields": {
+              "media": {
+                "type": "Link",
+                "config": {
+                  "label": "Image or video",
+                  "placeholder": "",
+                  "allowText": false,
+                  "select": "media"
+                }
+              },
+              "poster": {
+                "type": "Link",
+                "config": {
+                  "label": "Video poster (media or URL, optional)",
+                  "placeholder": "",
+                  "allowText": false
+                }
+              },
+              "alt": {
+                "type": "Text",
+                "config": {
+                  "label": "Alt text / video label",
+                  "placeholder": ""
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption (optional)",
+                  "placeholder": ""
+                }
+              },
+              "slide_key": {
+                "type": "Text",
+                "config": {
+                  "label": "Presentation slide key (optional)",
+                  "placeholder": ""
+                }
+              },
+              "crop_width": {
+                "type": "Number",
+                "config": {
+                  "label": "Crop image width % (optional)",
+                  "placeholder": ""
+                }
+              },
+              "crop_x": {
+                "type": "Number",
+                "config": {
+                  "label": "Crop image left % (optional)",
+                  "placeholder": ""
+                }
+              },
+              "crop_y": {
+                "type": "Number",
+                "config": {
+                  "label": "Crop image top % (optional)",
+                  "placeholder": ""
+                }
+              },
+              "crop_aspect": {
+                "type": "Number",
+                "config": {
+                  "label": "Crop aspect ratio (optional)",
+                  "placeholder": ""
+                }
+              },
+              "aspect_ratio": {
+                "type": "Select",
+                "config": {
+                  "label": "Frame aspect ratio",
+                  "placeholder": "",
+                  "options": [
+                    "Auto",
+                    "16:9",
+                    "9:16",
+                    "21:9",
+                    "1:1",
+                    "4:5"
+                  ],
+                  "default_value": "Auto"
+                }
+              },
+              "fit": {
+                "type": "Select",
+                "config": {
+                  "label": "Media fit",
+                  "placeholder": "",
+                  "options": [
+                    "Cover",
+                    "Contain"
+                  ],
+                  "default_value": "Cover"
+                }
+              },
+              "deck_key": {
+                "type": "Text",
+                "config": {
+                  "label": "Presentation key (only if multiple decks)",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "rows_style": {
+          "type": "Select",
+          "config": {
+            "label": "Supporting rows",
+            "placeholder": "",
+            "options": [
+              "None",
+              "Quotes",
+              "Hooks"
+            ],
+            "default_value": "None"
+          }
+        },
+        "rows": {
+          "type": "Group",
+          "config": {
+            "label": "Supporting rows (optional)",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Eyebrow / label",
+                  "placeholder": ""
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+                }
+              },
+              "quote": {
+                "type": "Text",
+                "config": {
+                  "label": "Quote / slogan (optional)",
+                  "placeholder": ""
+                }
+              },
+              "translation": {
+                "type": "Text",
+                "config": {
+                  "label": "Quote translation (optional)",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "after": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Closing text (optional)",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "link_label": {
+          "type": "Text",
+          "config": {
+            "label": "Link label (optional)",
+            "placeholder": ""
+          }
+        },
+        "destination": {
+          "type": "Link",
+          "config": {
+            "label": "Link destination",
+            "placeholder": "",
+            "allowText": false
+          }
+        },
+        "spacing": {
+          "type": "Select",
+          "config": {
+            "label": "Spacing above",
+            "placeholder": "",
+            "options": [
+              "Normal",
+              "Subsection",
+              "Large",
+              "None"
+            ],
+            "default_value": "Normal"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialInsight",
+      "name": "Editorial Insight and Sequence",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Text, insight cards, ordered narrative steps, or metric and explanation.",
+      "imageUrl": "",
+      "primary": {
+        "layout": {
+          "type": "Select",
+          "config": {
+            "label": "Layout",
+            "placeholder": "",
+            "options": [
+              "Text",
+              "Cards",
+              "Sequence",
+              "Metric"
+            ],
+            "default_value": "Cards"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Introduction",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "rows": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Eyebrow / label",
+                  "placeholder": ""
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+                }
+              },
+              "quote": {
+                "type": "Text",
+                "config": {
+                  "label": "Quote / slogan (optional)",
+                  "placeholder": ""
+                }
+              },
+              "translation": {
+                "type": "Text",
+                "config": {
+                  "label": "Quote translation (optional)",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "after_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Closing heading",
+            "placeholder": ""
+          }
+        },
+        "after": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Closing text",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "metric": {
+          "type": "Text",
+          "config": {
+            "label": "Metric (optional)",
+            "placeholder": ""
+          }
+        },
+        "metric_label": {
+          "type": "Text",
+          "config": {
+            "label": "Metric label",
+            "placeholder": ""
+          }
+        },
+        "spacing": {
+          "type": "Select",
+          "config": {
+            "label": "Spacing above",
+            "placeholder": "",
+            "options": [
+              "Normal",
+              "Subsection",
+              "None"
+            ],
+            "default_value": "Normal"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "editorialCta",
+      "name": "Editorial Call to Action",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Closing section linking to a product or another project.",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "link_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button label",
+            "placeholder": ""
+          }
+        },
+        "destination": {
+          "type": "Link",
+          "config": {
+            "label": "Destination",
+            "placeholder": "",
+            "allowText": false
+          }
+        },
+        "contrast": {
+          "type": "Boolean",
+          "config": {
+            "label": "Use contrasting background",
+            "default_value": true,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "slidePresentation",
+      "name": "Slide Presentation",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Independent original deck, selected slides, zoom and wheel navigation.",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Button label",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Presentation title",
+            "placeholder": ""
+          }
+        },
+        "selected_label": {
+          "type": "Text",
+          "config": {
+            "label": "Supporting caption (optional)",
+            "placeholder": ""
+          }
+        },
+        "slides": {
+          "type": "Group",
+          "config": {
+            "label": "Slides",
+            "repeat": true,
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Slide image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "key": {
+                "type": "Text",
+                "config": {
+                  "label": "Stable slide key (unique)",
+                  "placeholder": ""
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Slide title",
+                  "placeholder": ""
+                }
+              },
+              "chapter": {
+                "type": "Text",
+                "config": {
+                  "label": "Chapter",
+                  "placeholder": ""
+                }
+              },
+              "selected": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Include in curated deck",
+                  "default_value": true,
+                  "placeholder_true": "Yes",
+                  "placeholder_false": "No"
+                }
+              }
+            }
+          }
+        },
+        "presentation_key": {
+          "type": "Text",
+          "config": {
+            "label": "Presentation key (optional)",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }

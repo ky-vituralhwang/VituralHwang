@@ -2635,7 +2635,78 @@ export type ProjectSliceSliceVisualReferences = prismic.SharedSliceVariation<
 /**
  * Slice variation for *ProjectSlice*
  */
+export type ProjectSliceSliceEditorialOverview = prismic.SharedSliceVariation<"editorialOverview", {
+  layout: prismic.SelectField<"Full width" | "Sidebar">;
+  eyebrow: prismic.KeyTextField;
+  heading: prismic.KeyTextField;
+  lead: prismic.RichTextField;
+  body: prismic.RichTextField;
+  metric: prismic.KeyTextField;
+  metric_label: prismic.KeyTextField;
+  metric_anchor: prismic.KeyTextField;
+}, never>;
+
+export type ProjectSliceSliceEditorialChapter = prismic.SharedSliceVariation<"editorialChapter", {
+  layout: prismic.SelectField<"Sidebar" | "Stacked" | "Split heading" | "Media right">;
+  eyebrow: prismic.KeyTextField;
+  heading: prismic.RichTextField;
+  lead: prismic.RichTextField;
+  body: prismic.RichTextField;
+  anchor: prismic.KeyTextField;
+  nav_label: prismic.KeyTextField;
+  divider: prismic.BooleanField;
+}, never>;
+
+export type ProjectSliceSliceEditorialMedia = prismic.SharedSliceVariation<"editorialMedia", {
+  layout: prismic.SelectField<"Hero" | "Full width" | "Equal pair" | "Wide left" | "Media left" | "Media right" | "Evidence" | "Expandable gallery">;
+  eyebrow: prismic.KeyTextField;
+  heading: prismic.KeyTextField;
+  body: prismic.RichTextField;
+  media: prismic.GroupField<{ media: prismic.LinkToMediaField; poster: prismic.LinkField; alt: prismic.KeyTextField; caption: prismic.KeyTextField; slide_key: prismic.KeyTextField; crop_width: prismic.NumberField; crop_x: prismic.NumberField; crop_y: prismic.NumberField; crop_aspect: prismic.NumberField; aspect_ratio: prismic.SelectField<"Auto" | "16:9" | "9:16" | "21:9" | "1:1" | "4:5">; fit: prismic.SelectField<"Cover" | "Contain">; deck_key: prismic.KeyTextField; }>;
+  rows_style: prismic.SelectField<"None" | "Quotes" | "Hooks">;
+  rows: prismic.GroupField<{ label: prismic.KeyTextField; title: prismic.KeyTextField; description: prismic.RichTextField; quote: prismic.KeyTextField; translation: prismic.KeyTextField; }>;
+  after: prismic.RichTextField;
+  link_label: prismic.KeyTextField;
+  destination: prismic.LinkField;
+  spacing: prismic.SelectField<"Normal" | "Subsection" | "Large" | "None">;
+}, never>;
+
+export type ProjectSliceSliceEditorialInsight = prismic.SharedSliceVariation<"editorialInsight", {
+  layout: prismic.SelectField<"Text" | "Cards" | "Sequence" | "Metric">;
+  heading: prismic.KeyTextField;
+  intro: prismic.RichTextField;
+  rows: prismic.GroupField<{ label: prismic.KeyTextField; title: prismic.KeyTextField; description: prismic.RichTextField; quote: prismic.KeyTextField; translation: prismic.KeyTextField; }>;
+  after_heading: prismic.KeyTextField;
+  after: prismic.RichTextField;
+  metric: prismic.KeyTextField;
+  metric_label: prismic.KeyTextField;
+  spacing: prismic.SelectField<"Normal" | "Subsection" | "None">;
+}, never>;
+
+export type ProjectSliceSliceEditorialCta = prismic.SharedSliceVariation<"editorialCta", {
+  eyebrow: prismic.KeyTextField;
+  heading: prismic.KeyTextField;
+  body: prismic.RichTextField;
+  link_label: prismic.KeyTextField;
+  destination: prismic.LinkField;
+  contrast: prismic.BooleanField;
+}, never>;
+
+export type ProjectSliceSliceSlidePresentation = prismic.SharedSliceVariation<"slidePresentation", {
+  heading: prismic.KeyTextField;
+  title: prismic.KeyTextField;
+  selected_label: prismic.KeyTextField;
+  slides: prismic.GroupField<{ image: prismic.ImageField; key: prismic.KeyTextField; title: prismic.KeyTextField; chapter: prismic.KeyTextField; selected: prismic.BooleanField; }>;
+  presentation_key: prismic.KeyTextField;
+}, never>;
+
 type ProjectSliceSliceVariation =
+  | ProjectSliceSliceEditorialOverview
+  | ProjectSliceSliceEditorialChapter
+  | ProjectSliceSliceEditorialMedia
+  | ProjectSliceSliceEditorialInsight
+  | ProjectSliceSliceEditorialCta
+  | ProjectSliceSliceSlidePresentation
   | prismic.SharedSliceVariation<"fullProjectVideo", {
       heading: prismic.KeyTextField;
       video_url: prismic.LinkField;
@@ -3993,6 +4064,13 @@ declare module "@prismicio/client" {
       ProjectSliceSliceListImage,
       ProjectSliceSliceDetail,
       ProjectSliceSliceCaseStudy,
+      ProjectSliceSliceEditorialOverview,
+      ProjectSliceSliceEditorialChapter,
+      ProjectSliceSliceEditorialMedia,
+      ProjectSliceSliceEditorialInsight,
+      ProjectSliceSliceEditorialCta,
+      ProjectSliceSliceSlidePresentation,
+
       ProjectSliceSliceEmbedVideo,
       ProjectSliceSliceGridLayout,
       ProjectSliceSliceVideoGridLayout,

@@ -1,3 +1,5 @@
+import EditorialStory from "@/modules/WorkDetail/EditorialStory";
+import {isNative} from "@/modules/WorkDetail/EditorialStory/model";
 import VituralightStory from "@/modules/WorkDetail/VituralightStory";
 import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import detailStyle from "@/modules/WorkDetail/style.module.scss";
@@ -46,7 +48,8 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
 
     const isYuki = uid === "yuki-chiba-vn-style"
     const isTraiDep = uid === "trai-dep-lam-do-hoa"
-    const hasCaseStudy = isTraiDep
+    const hasNativeEditorial = page.data.slices.some(isNative)
+    const hasCaseStudy = isTraiDep && !hasNativeEditorial
     const isVituralight = uid === "vituralight"
     const caseVideo = page.data.feature_media && "url" in page.data.feature_media ? page.data.feature_media.url : undefined
     const casePoster = page.data.thumbnail?.url || undefined
@@ -78,8 +81,8 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 className={uid === "aib-uap-pr38" ? detailStyle.aib : undefined}
                 style={wrapperStyle}
             >
-                <WorkdetailModule data={page} showSectionNav={!hasCaseStudy}/>
-                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
+                <WorkdetailModule data={page} showSectionNav={!hasCaseStudy && !hasNativeEditorial}/>
+                {hasNativeEditorial ? <EditorialStory slices={page.data.slices} regular={Object.fromEntries(page.data.slices.filter(s=>!isNative(s)).map(s=>[s.id,<SliceZone key={s.id} slices={[s]} components={components}/>]))}/> : hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
                     {vituralightHero && <SliceZone slices={[vituralightHero]} components={components} />}
                     <VituralightStory slices={page.data.slices} />
                 </> : <WorkDetailSliceWrapper>
