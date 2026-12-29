@@ -22,7 +22,7 @@ const groups = [
 ] as const;
 const catalog = new Map<string,{title:string;chapter:string}>();
 groups.forEach(([chapter, titles,start])=>titles.forEach((title,i)=>catalog.set(String(start+i).padStart(2,"0"),{title,chapter})));
-const selectedIds = new Set(["02","13","16","19","21","23","24","25","30","31","32","33","35","37","39"]);
+const selectedIds = new Set(["02","13","16","19","21","23","24","25","28","30","31","32","33","35","37","39"]);
 
 export function extractCaseStudy(slices: readonly SliceLike[]) {
   const copy = {...defaults};
@@ -110,6 +110,10 @@ export default function CaseStudy({slices,video,poster,credits}: {slices:readonl
     </div></section>
     <section id="case-mechanics" className={styles.chapter}><h2>Why it<br/> worked.</h2><div>
       <p className={styles.lead}>{c["Mechanics headline"]}</p><p>{c["Mechanics intro"]}</p>
+      <div className={styles.subsection}><h3>{c["Audience insight heading"]}</h3><p>{c["Audience insight intro"]}</p>
+      <div className={styles.cols+" "+styles.two}><div><h4>{c["Social context heading"]}</h4><p>{c["Social context"]}</p></div><div><h4>{c["Cultural behavior heading"]}</h4><p>{c["Cultural behavior"]}</p></div></div>
+      <h4>{c["Creative response heading"]}</h4><p>{c["Creative response"]}</p>
+      {slide("28")&&<details className={styles.reveal}><summary>See the original audience insight<span aria-hidden="true"/></summary><div>{evidence("28")}</div></details>}</div>
       <div className={styles.subsection}><h3>{c["Packaging heading"]}</h3><div className={styles.split}><div>{crop("37",styles.postCrop)}<p className={styles.note}>The original post · Threads</p></div><div><p>{c["Packaging intro"]}</p><ol className={styles.hooks}>{(["Hook","Natural follow-up","Clear CTA"] as const).map(k=><li key={k}><small>{k}</small><p>{c[k]}</p></li>)}</ol><p>{c["Distribution"]}</p></div></div></div>
       <div className={styles.subsection}><h3>{c["Script heading"]}</h3><p>{c["Script intro"]}</p><ol className={styles.timeline}>{[1,2,3,4,5].map(i=><li key={i}><span>{String(i).padStart(2,"0")}</span><div><h4>{c[("Beat "+i+" title") as keyof Copy]}</h4><p>{c[("Beat "+i) as keyof Copy]}</p></div></li>)}</ol>
       {slide("30")&&<details className={styles.reveal}><summary>See the original script breakdown<span aria-hidden="true"/></summary><div>{evidence("30")}</div></details>}</div>
