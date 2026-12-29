@@ -8,7 +8,7 @@ function Meta({label, field}: {label: string; field: RichTextField}) {
     return <div><dt>{label}</dt><dd>{lines.map((text,i) => <span key={i}>{text}</span>)}</dd></div>
 }
 
-export default function WorkdetailModule({data}: {data: Content.ProjectDocument}) {
+export default function WorkdetailModule({data, showSectionNav = true}: {data: Content.ProjectDocument; showSectionNav?: boolean}) {
     const {title, subtitle, live_url, role, responsibilities, work_detail_image: image, slices} = data.data
     const links = new Map<string,string>()
     let film = ''
@@ -35,7 +35,7 @@ export default function WorkdetailModule({data}: {data: Content.ProjectDocument}
     const url = live || film
     const watch = !live || /youtu\.be|youtube\.com|vimeo\.com/.test(live)
     return <section id="project-top" className={style.project}>
-        {links.size > 0 && <nav aria-label="Project sections">{Array.from(links, ([id,label]) =>
+        {showSectionNav && links.size > 0 && <nav aria-label="Project sections">{Array.from(links, ([id,label]) =>
             <a key={id} href={'#'+id}>{label}</a>)}</nav>}
         <div className={style.intro}>
             <div>{subtitle && <small>{subtitle}</small>}<h1>{title || data.uid.replaceAll('-', ' ')}</h1></div>

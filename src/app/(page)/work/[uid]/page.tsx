@@ -12,7 +12,7 @@ import NextProjectModule from "@/modules/WorkDetail/NextProject";
 import WorkDetailSliceWrapper from "@/modules/WorkDetail/SliceWrapper";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
-import { isFilled } from "@prismicio/client";
+import { asText, isFilled, type Content } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import { notFound } from "next/navigation";
@@ -48,6 +48,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     const hasCaseStudy = isTraiDep
     const caseVideo = page.data.feature_media && "url" in page.data.feature_media ? page.data.feature_media.url : undefined
     const casePoster = page.data.thumbnail?.url || undefined
+    const credits = hasCaseStudy ? caseCredits(page.data.slices) : []
     const slices = isYuki ? migrateYuki(page.data.slices) : page.data.slices
     // Group only the original Yuki links. Keep the article clip and wrap footage.
     const hasFeatures = slices.some(s => s.variation === "filmFeatures")
@@ -74,8 +75,8 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 className={uid === "aib-uap-pr38" ? detailStyle.aib : undefined}
                 style={wrapperStyle}
             >
-                <WorkdetailModule data={page}/>
-                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster}/> : <WorkDetailSliceWrapper>
+                <WorkdetailModule data={page} showSectionNav={!hasCaseStudy}/>
+                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : <WorkDetailSliceWrapper>
                     {featureIndex < 0 ? <SliceZone slices={slices} components={components} /> : (
                         <>
                             <SliceZone slices={slices.slice(0,featureIndex).filter(retained)} components={components} />
@@ -123,4 +124,25 @@ function migrateYuki<T extends { id: string; slice_type: string; variation?: str
         const big_title = legacy(data.big_title) ? null : data.big_title
         return big_title || rows?.length ? [{...s, primary: {...data, big_title, list_content: rows}}] : []
     })
+}
+
+// Use the same native Credits detail slice as every other work detail page.
+// Until the staged CMS credits are published, map existing legacy credit rows
+// into that same slice so the credits remain visible throughout deployment.
+function caseCredits(slices: Content.ProjectDocument["data"]["slices"]) {
+    const standard = slices.filter(s => s.slice_type === "project_slice" && s.variation === "detail" && s.primary.big_title?.trim() === "Credits");
+    if (standard.length) return standard;
+    const legacy = slices.find(s =>
+        s.slice_type === "project_slice" && s.variation === "detail" && s.primary.big_title?.trim() === "Case Study — Response & Credits");
+    if (!legacy || legacy.slice_type !== "project_slice" || legacy.variation !== "detail") return [];
+    const rows = legacy.primary.list_content.filter(row => ["Project credits", "Showcase credits"].includes(row.title || ""));
+    const list_content = rows.flatMap(row => asText(row.description, "\n").split("\n").flatMap(line => {
+        const at = line.indexOf(":");
+        if (at < 0) return [];
+        const role = line.slice(0, at).trim();
+        const name = line.slice(at + 1).trim();
+        const title = row.title === "Showcase credits" && !role.startsWith("Showcase") ? "Showcase / " + role : role;
+        return [{title, description: [{type: "paragraph" as const, text: name, spans: []}]}];
+    }));
+    return list_content.length ? [{...legacy, id: legacy.id + "-native-credits", primary: {...legacy.primary, big_title: "Credits", list_content}}] : [];
 }
