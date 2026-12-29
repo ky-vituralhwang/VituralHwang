@@ -1019,6 +1019,63 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "fullProjectVideo",
+      "name": "Full Project Video",
+      "version": "initial",
+      "description": "Click-to-play video in a selectable aspect ratio, with an optional Threads post.",
+      "docURL": "",
+      "imageUrl": "",
+      "items": {},
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading",
+            "placeholder": "Watch the project."
+          }
+        },
+        "video_url": {
+          "type": "Link",
+          "config": {
+            "label": "Video URL (YouTube, Vimeo, MP4 or Threads)",
+            "select": null,
+            "allowText": false
+          }
+        },
+        "threads_url": {
+          "type": "Link",
+          "config": {
+            "label": "Threads post (optional)",
+            "select": "web",
+            "allowText": false
+          }
+        },
+        "aspect_ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Aspect Ratio",
+            "options": [
+              "Auto",
+              "16:9",
+              "9:16",
+              "4:5",
+              "1:1",
+              "2.39:1"
+            ],
+            "default_value": "Auto"
+          }
+        },
+        "poster": {
+          "type": "Image",
+          "config": {
+            "label": "Video poster (optional)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      }
     }
   ]
 }

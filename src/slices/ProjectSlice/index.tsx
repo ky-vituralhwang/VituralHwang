@@ -1,3 +1,5 @@
+import FullProjectVideo from "@/modules/WorkDetail/FullProjectVideo";
+import { videoConfig, videoSources } from "@/modules/WorkDetail/FullProjectVideo/sources";
 import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import { MediaGrid } from "@/modules/PortfolioGrid";
 import { asText } from "@prismicio/client";
@@ -34,6 +36,14 @@ const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
   const anchor = firstBreakdown ? "breakdown" : undefined;
   switch (slice.variation) {
+    case "fullProjectVideo": {
+      const media=videoConfig(slice.primary);
+      if (!videoSources(media.videoUrl,media.threadsUrl).length) return null;
+      return <section className={style.summary}>
+        <h2>{media.heading}</h2>
+        <FullProjectVideo title={media.heading} videoUrl={media.videoUrl} threadsUrl={media.threadsUrl} poster={media.poster} ratio={media.ratio}/>
+      </section>;
+    }
     case "mediaGridFull":
     case "mediaGridDouble":
     case "mediaGridTriple":

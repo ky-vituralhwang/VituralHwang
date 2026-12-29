@@ -705,5 +705,30 @@
 			}
 		},
 		"items": []
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "fullProjectVideo",
+		"primary": {
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Watch the project."
+			},
+			"video_url": {
+				"key": "37f92660-a960-455c-9e01-41e1cff07473",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://www.youtube.com/watch?v=CHsvPhdq6eY"
+				}
+			},
+			"aspect_ratio": {
+				"__TYPE__": "FieldContent",
+				"type": "Select",
+				"value": "16:9"
+			}
+		},
+		"items": []
 	}
 ]
