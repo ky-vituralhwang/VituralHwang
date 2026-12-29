@@ -2636,6 +2636,13 @@ export type ProjectSliceSliceVisualReferences = prismic.SharedSliceVariation<
  * Slice variation for *ProjectSlice*
  */
 type ProjectSliceSliceVariation =
+  | prismic.SharedSliceVariation<"fullProjectVideo", {
+      heading: prismic.KeyTextField;
+      video_url: prismic.LinkField;
+      threads_url: prismic.LinkField;
+      aspect_ratio: prismic.SelectField<"Auto" | "16:9" | "9:16" | "4:5" | "1:1" | "2.39:1">;
+      poster: prismic.ImageField;
+    }, never>
   | prismic.SharedSliceVariation<"mediaGridFull", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; }, never>
   | prismic.SharedSliceVariation<"mediaGridDouble", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; media_2: prismic.LinkToMediaField; }, never>
   | prismic.SharedSliceVariation<"mediaGridTriple", { ratio: prismic.SelectField; custom_ratio: prismic.NumberField; fit: prismic.SelectField; full_bleed: prismic.BooleanField; gap: prismic.NumberField; media_1: prismic.LinkToMediaField; media_2: prismic.LinkToMediaField; media_3: prismic.LinkToMediaField; }, never>

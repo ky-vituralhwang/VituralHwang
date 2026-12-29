@@ -1,37 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { videoSources, resolveRatio, type VideoSource } from "./sources";
 import styles from "./style.module.scss";
-
-export function youtubeSource(value?: string) {
-  try {
-    const u = new URL(value || "");
-    if (u.protocol !== "https:") return null;
-    const isShort = u.pathname.startsWith("/shorts/");
-    const id = u.hostname === "youtu.be" ? u.pathname.split("/")[1]
-      : ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(u.hostname)
-        ? (isShort || u.pathname.startsWith("/embed/") ? u.pathname.split("/")[2] : u.searchParams.get("v"))
-        : null;
-    if (!id || !/^[\w-]{11}$/.test(id)) return null;
-    return { url: u.href, id, isShort };
-  } catch { return null; }
-}
-
-export function threadsSource(value?: string) {
-  try {
-    const u = new URL(value || "");
-    if (u.protocol !== "https:" || !["threads.com","www.threads.com","threads.net","www.threads.net"].includes(u.hostname)) return null;
-    const path = u.pathname.match(/^\/@[\w.]+\/post\/[\w-]+|^\/t\/[\w-]+/);
-    if (!path) return null;
-    return { url: u.href, permalink: "https://www.threads.com" + path[0] };
-  } catch { return null; }
-}
 
 // Meta's embed script upgrades this blockquote to the public post. Keep its
 // mutation in an unmanaged subtree and never inline content scraped from the post.
-function ThreadsPost({ permalink, link }: { permalink: string; link: string }) {
+function ThreadsPost({ permalink, link, onUnavailable }: { permalink: string; link: string; onUnavailable: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const unavailable=useRef(onUnavailable);
+  unavailable.current=onUnavailable;
   useEffect(() => {
     const host = root.current;
     if (!host) return;
@@ -50,11 +29,11 @@ function ThreadsPost({ permalink, link }: { permalink: string; link: string }) {
     const script = document.createElement("script");
     script.src = "https://www.threads.com/embed.js";
     script.async = true;
-    script.onerror = () => setFailed(true);
+    script.onerror = () => {setFailed(true);unavailable.current()};
     host.replaceChildren(quote);
     host.append(script);
     const timeout = window.setTimeout(() => {
-      if (!host.querySelector("iframe")) setFailed(true);
+      if (!host.querySelector("iframe")) {setFailed(true);unavailable.current()}
     }, 12000);
     const observer = new MutationObserver(() => {
       if (host.querySelector("iframe")) setFailed(false);
@@ -73,52 +52,150 @@ function ThreadsPost({ permalink, link }: { permalink: string; link: string }) {
   </div>;
 }
 
-type Props = {
-  title?: string;
-  youtubeUrl?: string;
-  threadsUrl?: string;
-  poster?: string;
-  onActiveChange?: (active: boolean) => void;
+
+type YouTubePlayer = { destroy: () => void };
+type YouTubeAPI = { Player: new (element: HTMLIFrameElement, options: {
+  events: { onStateChange: (event: {data: number}) => void; onError: () => void }
+}) => YouTubePlayer };
+type VimeoPlayer = { on: (name: string, callback: () => void) => void; off: (name: string, callback: () => void) => void };
+type VideoWindow = Window & {
+  YT?: YouTubeAPI; onYouTubeIframeAPIReady?: () => void;
+  Vimeo?: { Player: new (element: HTMLIFrameElement) => VimeoPlayer };
 };
 
-export default function FullProjectVideo({ title="Project video", youtubeUrl, threadsUrl, poster, onActiveChange }: Props) {
-  const youtube = youtubeSource(youtubeUrl);
-  const threads = threadsSource(threadsUrl);
-  const [source, setSource] = useState<"youtube" | "threads">("youtube");
-  const [playing, setPlaying] = useState(false);
-  const current = youtube && source === "youtube" ? "youtube" : threads ? "threads" : "youtube";
-  if (!youtube && !threads) return null;
-  const select = (next: "youtube" | "threads") => {
-    setSource(next);
-    setPlaying(next === "threads");
-    onActiveChange?.(next === "threads");
-  };
-  const open = () => { setPlaying(true); onActiveChange?.(true); };
-  const close = () => { setPlaying(false); onActiveChange?.(false); };
+let youtubeReady: Promise<YouTubeAPI> | undefined;
+let vimeoReady: Promise<NonNullable<VideoWindow["Vimeo"]>> | undefined;
+function loadYouTube() {
+  const w = window as VideoWindow;
+  if (w.YT?.Player) return Promise.resolve(w.YT);
+  if (!youtubeReady) youtubeReady = new Promise<YouTubeAPI>((resolve,reject) => {
+    const script = document.createElement("script");
+    const previous = w.onYouTubeIframeAPIReady;
+    w.onYouTubeIframeAPIReady = () => { previous?.(); if (w.YT?.Player) resolve(w.YT); };
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    script.onerror = () => { script.remove(); reject(new Error("YouTube API unavailable")); };
+    document.head.append(script);
+  }).catch(error => { youtubeReady = undefined; throw error; });
+  return youtubeReady;
+}
+function loadVimeo() {
+  const w = window as VideoWindow;
+  if (w.Vimeo?.Player) return Promise.resolve(w.Vimeo);
+  if (!vimeoReady) vimeoReady = new Promise<NonNullable<VideoWindow["Vimeo"]>>((resolve,reject) => {
+    const script = document.createElement("script");
+    script.src = "https://player.vimeo.com/api/player.js";
+    script.async = true;
+    script.onload = () => w.Vimeo?.Player ? resolve(w.Vimeo) : reject(new Error("Vimeo API unavailable"));
+    script.onerror = () => { script.remove(); reject(new Error("Vimeo API unavailable")); };
+    document.head.append(script);
+  }).catch(error => { vimeoReady = undefined; throw error; });
+  return vimeoReady;
+}
+
+function EmbeddedPlayer({source,title,onActiveChange,onError}: {
+  source: Extract<VideoSource,{kind:"youtube"|"vimeo"}>;
+  title:string; onActiveChange:(active:boolean)=>void; onError:()=>void;
+}) {
+  const host=useRef<HTMLDivElement>(null);
+  const handlers=useRef({onActiveChange,onError});
+  handlers.current={onActiveChange,onError};
+  const kind=source.kind;
+  const src=kind==="youtube"
+    ? "https://www.youtube-nocookie.com/embed/"+source.id+"?autoplay=1&playsinline=1&rel=0&enablejsapi=1"
+    : source.embed;
+  useEffect(()=>{
+    if(!host.current) return;
+    // Own this subtree because the provider SDK may remove the iframe on cleanup.
+    const root=host.current;
+    const iframe=document.createElement("iframe");
+    iframe.title=title;
+    const url=new URL(src);
+    if(kind==="youtube" && window.location.origin!=="null") url.searchParams.set("origin",window.location.origin);
+    iframe.src=url.href;
+    iframe.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    iframe.referrerPolicy="strict-origin-when-cross-origin";
+    iframe.allowFullscreen=true;
+    root.replaceChildren(iframe);
+    let disposed=false, player:YouTubePlayer|undefined, vimeo:VimeoPlayer|undefined;
+    const active=()=>{if(!disposed)handlers.current.onActiveChange(true)};
+    const ended=()=>{if(!disposed)handlers.current.onActiveChange(false)};
+    const error=()=>{if(!disposed){ended();handlers.current.onError()}};
+    if(kind==="youtube") {
+      loadYouTube().then(api=>{
+        if(disposed)return;
+        player=new api.Player(iframe,{events:{
+          onStateChange: ({data})=>{if(data===1||data===3)active();if(data===0||data===2)ended()},
+          onError:error
+        }});
+      }).catch(()=>{/* Native player and external link remain usable without the API. */});
+    } else {
+      loadVimeo().then(api=>{
+        if(disposed)return;
+        vimeo=new api.Player(iframe);
+        vimeo.on("play",active);vimeo.on("pause",ended);vimeo.on("ended",ended);vimeo.on("error",error);
+      }).catch(()=>{});
+    }
+    return ()=>{
+      disposed=true;
+      if(vimeo){vimeo.off("play",active);vimeo.off("pause",ended);vimeo.off("ended",ended);vimeo.off("error",error)}
+      player?.destroy();
+      root.replaceChildren();
+    };
+  },[kind,src,title]);
+  return <div ref={host} className={styles.embedded}/>;
+}
+
+type Props = {
+  title?: string;
+  videoUrl?: string;
+  threadsUrl?: string;
+  poster?: string;
+  ratio?: string | null;
+  onActiveChange?: (active: boolean) => void;
+};
+const labels={youtube:"YouTube",vimeo:"Vimeo",direct:"Video",threads:"Threads"};
+
+export default function FullProjectVideo({ title="Project video", videoUrl, threadsUrl, poster, ratio, onActiveChange }: Props) {
+  const sources=videoSources(videoUrl,threadsUrl);
+  const [selected,setSelected]=useState<string>();
+  const [opened,setOpened]=useState(false);
+  const [failed,setFailed]=useState(false);
+  const source=sources.find(s=>s.kind===selected)||sources[0];
+  const callback=useRef(onActiveChange);
+  callback.current=onActiveChange;
+  const active=(value:boolean)=>callback.current?.(value);
+  useEffect(()=>{setSelected(undefined);setOpened(false);setFailed(false);active(false);return ()=>active(false)},[videoUrl,threadsUrl]);
+  if (!source) return null;
+  const select=(kind:string)=>{if(kind===source.kind)return;setSelected(kind);setOpened(kind==="threads");setFailed(false);active(kind==="threads")};
+  const open=()=>{setOpened(true);setFailed(false);active(true)};
+  const close=()=>{setOpened(false);setFailed(false);active(false)};
+  const playbackError=()=>{setFailed(true);active(false)};
+  const aspect=resolveRatio(ratio,source);
+  const frameStyle={"--video-ratio":aspect.replace(":"," / ")} as CSSProperties;
+  const portrait=aspect==="9:16"||aspect==="4:5";
   return <div className={styles.player}>
-    {youtube && threads && <div className={styles.sources} aria-label="Video source">
-      <button type="button" aria-pressed={current === "youtube"} onClick={() => select("youtube")}>YouTube</button>
-      <button type="button" aria-pressed={current === "threads"} onClick={() => select("threads")}>Threads</button>
+    {sources.length>1&&<div className={styles.sources} role="group" aria-label="Video source">
+      {sources.map(s=><button key={s.kind} type="button" aria-pressed={source.kind===s.kind} onClick={()=>select(s.kind)}>{labels[s.kind]}</button>)}
     </div>}
-    {current === "youtube" && youtube ? <div className={styles.youtube} data-portrait={youtube.isShort}>
-      <div className={styles.frame}>
-        {playing ? <iframe title={title} src={`https://www.youtube-nocookie.com/embed/${youtube.id}?autoplay=1&playsinline=1&rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> :
-          <button className={styles.poster} type="button" onClick={open} aria-label="Play full project video">
-            {poster && <img src={poster} alt="" loading="lazy" />}
-            <span><b aria-hidden="true">▶</b>Watch the full project</span>
-          </button>}
-      </div>
+    <div className={source.kind==="threads"?styles.threadsWrap:styles.video} data-ratio={aspect} data-portrait={portrait} data-provider={source.kind}>
+      {source.kind==="threads"
+        ? opened ? <ThreadsPost permalink={source.permalink} link={source.url} onUnavailable={()=>active(false)}/> : <button className={styles.openThreads} type="button" onClick={open}>Load Threads post</button>
+        : <div className={styles.frame} style={frameStyle}>
+            {opened
+              ? source.kind==="direct"
+                ? <video title={title} src={source.url} controls autoPlay playsInline preload="metadata" onPlay={()=>active(true)} onPause={()=>active(false)} onEnded={()=>active(false)} onError={playbackError}/>
+                : <EmbeddedPlayer source={source} title={title} onActiveChange={active} onError={playbackError}/>
+              : <button className={styles.poster} type="button" onClick={open} aria-label="Play full project video">
+                  {poster&&<img src={poster} alt="" loading="lazy"/>}
+                  <span><b aria-hidden="true">▶</b>Watch the full project</span>
+                </button>}
+          </div>}
+      {failed&&<p className={styles.error} role="status">This video could not be played here. Use the link below to watch it.</p>}
       <div className={styles.links}>
-        <a href={youtube.url} target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
-        {playing && <button type="button" onClick={close}>Close video ×</button>}
+        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.kind==="threads"?"Open original post":source.kind==="direct"?"Open video":"Open on "+labels[source.kind]} ↗</a>
+        {opened&&<button type="button" onClick={close}>{source.kind==="threads"?"Close post":"Close video"} ×</button>}
       </div>
-    </div> : threads && <div className={styles.threadsWrap}>
-      {playing ? <ThreadsPost permalink={threads.permalink} link={threads.url} /> :
-        <button className={styles.openThreads} type="button" onClick={open}>Load Threads post ↗</button>}
-      <div className={styles.links}>
-        <a href={threads.url} target="_blank" rel="noopener noreferrer">Open original post ↗</a>
-        {playing && <button type="button" onClick={close}>Close post ×</button>}
-      </div>
-    </div>}
+    </div>
   </div>;
 }

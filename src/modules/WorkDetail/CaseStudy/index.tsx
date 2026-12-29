@@ -2,7 +2,8 @@
 
 import { asText, type RichTextField } from "@prismicio/client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import FullProjectVideo, { youtubeSource, threadsSource } from "../FullProjectVideo";
+import FullProjectVideo from "../FullProjectVideo";
+import { videoConfig, videoSources } from "../FullProjectVideo/sources";
 import defaults from "./copy.json";
 import styles from "./style.module.scss";
 
@@ -26,6 +27,18 @@ const selectedIds = new Set(["02","13","16","19","21","23","24","25","30","31","
 export function extractCaseStudy(slices: readonly SliceLike[]) {
   const copy = {...defaults};
   const rows: SlideRow[] = [];
+  const videoKeys = ["Full video YouTube", "Full video Threads", "Full video aspect ratio"] as const;
+  const videoRows: Record<string,string> = {};
+  for (const slice of slices) {
+    const p=slice.primary as Primary;
+    if (slice.variation==="caseStudy" || (slice.variation==="detail" && p.big_title?.startsWith("Case Study —"))) {
+      for (const row of p.list_content??[]) {
+        if (videoKeys.includes(row.title as typeof videoKeys[number])) videoRows[row.title!]=asText(row.description??[],"\n").trim();
+      }
+    }
+  }
+  const configuredVideo=slices.find(s=>s.variation==="fullProjectVideo");
+  const media=configuredVideo ? videoConfig(configuredVideo.primary) : {heading:"Watch the project.",videoUrl:videoRows["Full video YouTube"],threadsUrl:videoRows["Full video Threads"],ratio:videoRows["Full video aspect ratio"]||"Auto",poster:undefined};
   const native = slices.find(s=>s.variation==="caseStudy");
   for (const slice of (native ? [native] : slices)) {
     if (slice.slice_type && slice.slice_type !== "project_slice") continue;
@@ -59,14 +72,14 @@ export function extractCaseStudy(slices: readonly SliceLike[]) {
       }
     }
   }
-  return {copy,slides:Array.from(map.values()).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))};
+  return {copy,media,slides:Array.from(map.values()).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))};
 }
 
 type Viewer = {kind:"focus"|"deck";ids:string[];initial:string};
 const sections=[["case-concept","Concept & Objectives"],["case-execution","Creative Execution"],["case-mechanics","Why it worked"],["case-response","Audience Response"]] as const;
 
 export default function CaseStudy({slices,video,poster,credits}: {slices:readonly SliceLike[];video?:string;poster?:string;credits?:ReactNode}) {
-  const {copy:c,slides}=useMemo(()=>extractCaseStudy(slices),[slices]);
+  const {copy:c,media,slides}=useMemo(()=>extractCaseStudy(slices),[slices]);
   const [viewer,setViewer]=useState<Viewer|null>(null);
   const [active,setActive]=useState<string>(sections[0][0]);
   const [fullVideoActive,setFullVideoActive]=useState(false);
@@ -82,7 +95,7 @@ export default function CaseStudy({slices,video,poster,credits}: {slices:readonl
   return <div className={styles.caseStudy} data-slice-type="project_slice" data-slice-variation="caseStudy">
     {(video||poster)&&<HeroPreview video={video} poster={poster} blocked={fullVideoActive}/>}
     <section className={styles.chapter}><h2>Project Overview.</h2><div><p className={styles.lead}>{c["Overview headline"]}</p><div className={styles.body}><p>{c["Overview paragraph 1"]}</p><p>{c["Overview paragraph 2"]}</p></div><a className={styles.stat} href="#case-response"><strong>{c["Repost metric"]}</strong><span>{c["Repost metric label"]} ↓</span></a></div></section>
-    {(youtubeSource(c["Full video YouTube"])||threadsSource(c["Full video Threads"]))&&<section className={styles.chapter} id="watch-project"><h2>Watch the project.</h2><FullProjectVideo title="Trai Đẹp Làm Đồ Họa — full video" youtubeUrl={c["Full video YouTube"]} threadsUrl={c["Full video Threads"]} poster={poster} onActiveChange={setFullVideoActive}/></section>}
+    {videoSources(media.videoUrl,media.threadsUrl).length>0&&<section className={styles.chapter} id="watch-project"><h2>{media.heading}</h2><FullProjectVideo title={media.heading} videoUrl={media.videoUrl} threadsUrl={media.threadsUrl} ratio={media.ratio} poster={media.poster||poster} onActiveChange={setFullVideoActive}/></section>}
     <nav className={styles.nav} aria-label="Case study chapters"><div>{sections.map(([id,label])=><a key={id} href={"#"+id} aria-current={active===id?"location":undefined}>{label}</a>)}</div></nav>
     <section id="case-concept" className={styles.chapter}><h2>Concept &amp;<br/> Objectives.</h2><div>
       <p className={styles.lead}>{c["Concept headline"]}</p>
@@ -142,7 +155,7 @@ function HeroPreview({video,poster,blocked}:{video?:string;poster?:string;blocke
     }
   }, [video, blocked, failed]);
   return <div className={styles.hero}>
-    {video && !failed ? <video ref={ref} src={video} poster={poster} autoPlay={!blocked} muted loop playsInline preload="metadata" aria-label="Project preview, muted" onError={()=>setFailed(true)}/> : poster && <img src={poster} alt="Project storefront"/>}
+    {video && !failed ? <video ref={ref} src={video} poster={poster} muted loop playsInline preload="metadata" aria-label="Project preview, muted" onError={()=>setFailed(true)}/> : poster && <img src={poster} alt="Project storefront"/>}
   </div>
 }
 
