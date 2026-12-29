@@ -1,3 +1,4 @@
+import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import { MediaGrid } from "@/modules/PortfolioGrid";
 import { asText } from "@prismicio/client";
 import style from "@/modules/WorkDetail/style.module.scss";
@@ -28,6 +29,7 @@ export type ProjectSliceProps = SliceComponentProps<Content.ProjectSliceSlice>;
  */
 const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const { variation } = slice || {};
+  if (variation === "caseStudy") return <CaseStudy slices={[slice]} />;
 
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
   const anchor = firstBreakdown ? "breakdown" : undefined;

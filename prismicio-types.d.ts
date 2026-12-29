@@ -2066,6 +2066,25 @@ export type ProjectSliceSliceDetail = prismic.SharedSliceVariation<
   never
 >;
 
+/** Primary content in ProjectSlice → Editorial Case Study. */
+export interface ProjectSliceSliceCaseStudyPrimaryListImagesItem {
+  image: prismic.ImageField<never>;
+  number: prismic.KeyTextField;
+  title: prismic.KeyTextField;
+}
+
+export interface ProjectSliceSliceCaseStudyPrimary {
+  big_title: prismic.KeyTextField;
+  list_content: prismic.GroupField<Simplify<ProjectSliceSliceDetailPrimaryListContentItem>>;
+  list_images: prismic.GroupField<Simplify<ProjectSliceSliceCaseStudyPrimaryListImagesItem>>;
+}
+
+export type ProjectSliceSliceCaseStudy = prismic.SharedSliceVariation<
+  "caseStudy",
+  Simplify<ProjectSliceSliceCaseStudyPrimary>,
+  never
+>;
+
 /**
  * Primary content in *ProjectSlice → Embed Video → Primary*
  */
@@ -2624,6 +2643,7 @@ type ProjectSliceSliceVariation =
   | ProjectSliceSliceSingleImage
   | ProjectSliceSliceListImage
   | ProjectSliceSliceDetail
+  | ProjectSliceSliceCaseStudy
   | ProjectSliceSliceEmbedVideo
   | ProjectSliceSliceGridLayout
   | ProjectSliceSliceVideoGridLayout
@@ -3941,6 +3961,8 @@ declare module "@prismicio/client" {
       ProjectSliceSliceListImagePrimary,
       ProjectSliceSliceDetailPrimaryListContentItem,
       ProjectSliceSliceDetailPrimary,
+      ProjectSliceSliceCaseStudyPrimaryListImagesItem,
+      ProjectSliceSliceCaseStudyPrimary,
       ProjectSliceSliceEmbedVideoPrimary,
       ProjectSliceSliceGridLayoutPrimaryListImageItem,
       ProjectSliceSliceGridLayoutPrimary,
@@ -3963,6 +3985,7 @@ declare module "@prismicio/client" {
       ProjectSliceSliceSingleImage,
       ProjectSliceSliceListImage,
       ProjectSliceSliceDetail,
+      ProjectSliceSliceCaseStudy,
       ProjectSliceSliceEmbedVideo,
       ProjectSliceSliceGridLayout,
       ProjectSliceSliceVideoGridLayout,

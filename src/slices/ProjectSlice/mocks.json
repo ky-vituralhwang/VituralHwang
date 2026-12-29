@@ -356,5 +356,354 @@
 				"value": []
 			}
 		]
+	},
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "caseStudy",
+		"primary": {
+			"big_title": {
+				"__TYPE__": "FieldContent",
+				"type": "Text",
+				"value": "Trai Đẹp Làm Đồ Họa"
+			},
+			"list_content": {
+				"__TYPE__": "GroupContentType",
+				"value": []
+			},
+			"list_images": {
+				"__TYPE__": "GroupContentType",
+				"value": [
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "83451819-95c6-4675-ae26-a907ae7ecd74",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY3Up5xUNkB1u-z",
+										"url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "02"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "14a208b4-f8d4-421d-b46b-cb812075ab3e",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4cJ5xUNkB1vAd",
+										"url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "21"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "5e77b82a-eaec-420b-ba5c-fda0e9c6dc72",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4c55xUNkB1vAf",
+										"url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "23"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "1454e6d5-a3a1-4e11-b5ba-97a23cb65fc0",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4d55xUNkB1vAi",
+										"url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "24"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "2df018a8-3501-4762-864f-0acab7fa24a6",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4eZ5xUNkB1vAj",
+										"url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "25"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "3bbf572b-57ed-4d12-9d41-22d909f065aa",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4mJ5xUNkB1vAv",
+										"url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "30"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "ff9b6f68-a0cc-4315-9cca-5ab9b16a77bc",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY6W55xUNkB1vCP",
+										"url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
+										"width": 4000,
+										"height": 2250
+									},
+									"width": 4000,
+									"height": 2250,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "31"
+								}
+							]
+						]
+					},
+					{
+						"__TYPE__": "GroupItemContent",
+						"key": "67bba55a-133a-483c-89b5-d29af1726c24",
+						"value": [
+							[
+								"image",
+								{
+									"origin": {
+										"id": "aOY4pp5xUNkB1vA6",
+										"url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
+										"width": 1920,
+										"height": 1080
+									},
+									"width": 1920,
+									"height": 1080,
+									"edit": {
+										"zoom": 1,
+										"crop": {
+											"x": 0,
+											"y": 0
+										},
+										"background": "transparent"
+									},
+									"url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
+									"credits": null,
+									"alt": null,
+									"provider": "imgix",
+									"thumbnails": {},
+									"__TYPE__": "ImageContent"
+								}
+							],
+							[
+								"number",
+								{
+									"__TYPE__": "FieldContent",
+									"type": "Text",
+									"value": "37"
+								}
+							]
+						]
+					}
+				]
+			}
+		},
+		"items": []
 	}
 ]

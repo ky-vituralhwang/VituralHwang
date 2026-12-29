@@ -1,3 +1,4 @@
+import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import detailStyle from "@/modules/WorkDetail/style.module.scss";
 import directorNote from "@/modules/WorkDetail/Editorial/yuki.json";
 import FilmFeatures from "@/modules/WorkDetail/FilmFeatures";
@@ -43,6 +44,10 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     const isSecondaryTextColorFilled = isFilled.color(secondary_text_color)
 
     const isYuki = uid === "yuki-chiba-vn-style"
+    const isTraiDep = uid === "trai-dep-lam-do-hoa"
+    const hasCaseStudy = isTraiDep
+    const caseVideo = page.data.feature_media && "url" in page.data.feature_media ? page.data.feature_media.url : undefined
+    const casePoster = page.data.thumbnail?.url || undefined
     const slices = isYuki ? migrateYuki(page.data.slices) : page.data.slices
     // Group only the original Yuki links. Keep the article clip and wrap footage.
     const hasFeatures = slices.some(s => s.variation === "filmFeatures")
@@ -70,7 +75,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 style={wrapperStyle}
             >
                 <WorkdetailModule data={page}/>
-                <WorkDetailSliceWrapper>
+                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster}/> : <WorkDetailSliceWrapper>
                     {featureIndex < 0 ? <SliceZone slices={slices} components={components} /> : (
                         <>
                             <SliceZone slices={slices.slice(0,featureIndex).filter(retained)} components={components} />
@@ -78,7 +83,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                             <SliceZone slices={slices.slice(featureIndex+1).filter(retained)} components={components} />
                         </>
                     )}
-                </WorkDetailSliceWrapper>
+                </WorkDetailSliceWrapper>}
                 <div className={detailStyle.return}><a href="#project-top">Back to top ↑</a></div>
                 <NextProjectModule projects={listProjects} current={page.id}/>
             </div>
