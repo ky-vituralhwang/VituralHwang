@@ -1,3 +1,4 @@
+import VituralightStory from "@/modules/WorkDetail/VituralightStory";
 import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import detailStyle from "@/modules/WorkDetail/style.module.scss";
 import directorNote from "@/modules/WorkDetail/Editorial/yuki.json";
@@ -46,10 +47,12 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
     const isYuki = uid === "yuki-chiba-vn-style"
     const isTraiDep = uid === "trai-dep-lam-do-hoa"
     const hasCaseStudy = isTraiDep
+    const isVituralight = uid === "vituralight"
     const caseVideo = page.data.feature_media && "url" in page.data.feature_media ? page.data.feature_media.url : undefined
     const casePoster = page.data.thumbnail?.url || undefined
     const credits = hasCaseStudy ? caseCredits(page.data.slices) : []
     const slices = isYuki ? migrateYuki(page.data.slices) : page.data.slices
+    const vituralightHero = isVituralight ? slices.find(s => s.variation === "default") : undefined
     // Group only the original Yuki links. Keep the article clip and wrap footage.
     const hasFeatures = slices.some(s => s.variation === "filmFeatures")
     const featureIndex = isYuki ? slices.findIndex(s => s.variation === "embedVideo" &&
@@ -76,7 +79,10 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 style={wrapperStyle}
             >
                 <WorkdetailModule data={page} showSectionNav={!hasCaseStudy}/>
-                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : <WorkDetailSliceWrapper>
+                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
+                    {vituralightHero && <SliceZone slices={[vituralightHero]} components={components} />}
+                    <VituralightStory slices={page.data.slices} />
+                </> : <WorkDetailSliceWrapper>
                     {featureIndex < 0 ? <SliceZone slices={slices} components={components} /> : (
                         <>
                             <SliceZone slices={slices.slice(0,featureIndex).filter(retained)} components={components} />
@@ -146,3 +152,4 @@ function caseCredits(slices: Content.ProjectDocument["data"]["slices"]) {
     }));
     return list_content.length ? [{...legacy, id: legacy.id + "-native-credits", primary: {...legacy.primary, big_title: "Credits", list_content}}] : [];
 }
+

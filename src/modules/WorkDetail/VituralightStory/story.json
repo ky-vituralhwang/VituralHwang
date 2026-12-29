@@ -1,0 +1,16 @@
+{
+  "sections": [
+    {"title":"From a production need to a product.", "body":["VituraLight is a lighting system I developed for productions where traditional lighting rigs would be excessive, particularly fast-paced, run-and-gun shoots.","Originally built for the music video Vậy Đã Đủ Xịn Chưa?, it has since evolved into a commercial product used across multiple productions."]},
+    {"title":"When a traditional lighting rig is overkill.", "body":["Smaller, fast-moving productions often need creative control over lighting without the complexity of a full rig. The challenge was to make a more practical lighting setup for those shoots."]},
+    {"title":"Building my own lighting system.", "body":["I developed a flexible system for practical lighting on set, with a simpler setup for fast shoots. It also supported lighting visualization and experimentation during pre-production."]},
+    {"title":"On set for the first time.", "body":["I first put VituraLight into production on the music video I had built it for, Vậy Đã Đủ Xịn Chưa?"]},
+    {"title":"One solution. More applications.", "body":["The system continued to find new uses after the first music video, from creative lighting on set to live performance environments."]},
+    {"title":"From an in-house tool to a commercial product.", "body":["VituraLight is now available as a commercial lighting solution for fast-paced productions, pre-production and creative experimentation."]}
+  ],
+  "media": [
+    ["https://vituralhwang.cdn.prismic.io/vituralhwang/aOSt2Z5xUNkB1qjx_MVPCase_3.mp4"],
+    ["https://images.prismic.io/vituralhwang/aOSuTJ5xUNkB1qkV_circuit1.webp?auto=format,compress","https://images.prismic.io/vituralhwang/aOSuTp5xUNkB1qkX_circuit3.webp?auto=format,compress"],
+    ["https://vituralhwang.cdn.prismic.io/vituralhwang/aOjLgZ5xUNkB10NS_ending.mp4"],
+    ["https://vituralhwang.cdn.prismic.io/vituralhwang/aOecKJ5xUNkB1yIV_Arcan_Vsoul_1.mp4","https://vituralhwang.cdn.prismic.io/vituralhwang/aOecM55xUNkB1yIW_Arcan.mp4"]
+  ]
+}
