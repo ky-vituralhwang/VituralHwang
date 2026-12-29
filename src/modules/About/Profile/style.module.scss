@@ -345,14 +345,34 @@
     letter-spacing: -0.025em;
   }
 }
-.row {
-  padding: 12px 0;
+.qualifications .row {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(18px, 2.2vw, 40px);
+  padding: 16px 0;
+  & + .row {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
   h3 {
     margin: 0;
-    font-weight: 400;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
   }
-  p:first-child {
-    padding-top: 10px;
+  > .expand {
+    min-width: 0;
+    grid-column: 2;
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 14px;
+    > .expand {
+      grid-column: 1;
+    }
+    p:first-child {
+      padding-top: 8px;
+    }
   }
 }
 .media > div {
