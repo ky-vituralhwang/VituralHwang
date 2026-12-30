@@ -57,7 +57,7 @@ function vituralight(doc){
  const intro=b(0);const lead={...intro,value:intro.value.slice(0,1)},body={...intro,value:intro.value.slice(1)};
  return [
   keep(hero[0]),
-  slice("editorialOverview",{layout:"Full width",eyebrow:"Project Overview",heading:h(0),lead,body}),
+  slice("editorialOverview",{layout:"Full width",eyebrow:"Project Overview",heading:h(0),anchor:"vituralight-overview",lead,body}),
   chapter("Media right",h(1),{eyebrow:"01 / The production need",body:b(1),anchor:"vituralight-need"}),
   media("Full width",[image(0,1,"Lighting test on a green screen","MVPCase_3.mp4.webp")]),
   chapter("Split heading",h(2),{eyebrow:"02 / Building a solution",body:b(2),anchor:"vituralight-build"}),
@@ -65,7 +65,7 @@ function vituralight(doc){
   media("Media left",[image(2,1,"Behind the scenes — Vậy Đã Đủ Xịn Chưa?")],{eyebrow:"First production",heading:h(3),body:b(3),link_label:"View music video project ↗",destination:documentLink("aODjrRIAACAAuMBZ")}),
   chapter("Stacked",h(4),{eyebrow:"03 / Beyond the first shoot",body:b(4),anchor:"vituralight-more"}),
   media("Equal pair",[image(3,1,"Arcan / Vsoul","Arcan_Vsoul_1.mp4.webp"),image(3,2,"Arcan","Arcan.mp4.webp")]),
-  slice("editorialCta",{eyebrow:"04 / A commercial product",heading:h(5),body:b(5),link_label:"Explore VituraLight ↗",destination:documentLink("aN5gVhIAACIAtJlC"),contrast:true})
+  slice("editorialCta",{eyebrow:"04 / A commercial product",heading:h(5),anchor:"vituralight-product",body:b(5),link_label:"Explore VituraLight ↗",destination:documentLink("aN5gVhIAACIAtJlC"),contrast:true})
  ];
 }
 const titles=[

@@ -16,7 +16,7 @@ import WorkDetailSliceWrapper from "@/modules/WorkDetail/SliceWrapper";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 import { asText, isFilled, type Content } from "@prismicio/client";
-import { SliceZone } from "@prismicio/react";
+import { SliceZone, type SliceComponentType } from "@prismicio/react";
 
 import { notFound } from "next/navigation";
 
@@ -68,6 +68,13 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
         return !["instagramBlock", "embedVideo"].includes(slice.variation) ||
             !/DW1Vw3mD-Ti|Adv7hY3j-Kg/.test(JSON.stringify(slice.primary))
     }
+    // Preserve the original zone and index for ordinary slice components that
+    // rely on adjacent chapters or other entries in the same zone.
+    const regularSlices = hasNativeEditorial ? Object.fromEntries(slices.flatMap((slice, index) => {
+        if (isNative(slice)) return [];
+        const Component = components[slice.slice_type] as SliceComponentType<typeof slice>;
+        return Component ? [[slice.id, <Component key={slice.id} slice={slice} slices={slices} index={index} context={undefined}/>]] : [];
+    })) : undefined;
     const wrapperStyle = {
         ...(isBackgroundColorFilled && { backgroundColor: background_color }),
         ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "var(--background, #0b0c0c)" }),
@@ -82,7 +89,7 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 style={wrapperStyle}
             >
                 <WorkdetailModule data={page} showSectionNav={!hasCaseStudy && !hasNativeEditorial}/>
-                {hasNativeEditorial ? <EditorialStory slices={page.data.slices} regular={Object.fromEntries(page.data.slices.filter(s=>!isNative(s)).map(s=>[s.id,<SliceZone key={s.id} slices={[s]} components={components}/>]))}/> : hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
+                {hasNativeEditorial ? <EditorialStory slices={slices} regular={regularSlices}/> : hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
                     {vituralightHero && <SliceZone slices={[vituralightHero]} components={components} />}
                     <VituralightStory slices={page.data.slices} />
                 </> : <WorkDetailSliceWrapper>

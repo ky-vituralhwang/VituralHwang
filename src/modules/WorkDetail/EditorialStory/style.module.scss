@@ -1,6 +1,6 @@
 .zone {min-width:0; }
 .unit {display:contents;}
-.sidebarLead p {font-size:clamp(23px,2.45vw,36px);letter-spacing:-.035em;line-height:1.35;color:inherit;margin-bottom:20px}
+.sidebarLead.sidebarLead p {font-size:clamp(23px,2.45vw,36px);letter-spacing:-.035em;line-height:1.35;color:inherit;margin-bottom:20px}
 .noRule {border:0!important}
 .noContrast {background:transparent!important}
 .largeGap {margin-top:clamp(44px,6vw,96px)}
@@ -27,3 +27,5 @@
 .mediaFrame img,.mediaFrame video,.mediaFrame > div {width:100%;height:100%;object-fit:cover}
 .fitContain video {object-fit:contain}
 .block {padding-bottom:0!important}
+
+@media(max-width:800px){.sidebarLead.sidebarLead p{font-size:24px}}

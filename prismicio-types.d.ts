@@ -2644,6 +2644,7 @@ export type ProjectSliceSliceEditorialOverview = prismic.SharedSliceVariation<"e
   metric: prismic.KeyTextField;
   metric_label: prismic.KeyTextField;
   metric_anchor: prismic.KeyTextField;
+  anchor: prismic.KeyTextField;
 }, never>;
 
 export type ProjectSliceSliceEditorialChapter = prismic.SharedSliceVariation<"editorialChapter", {
@@ -2690,6 +2691,7 @@ export type ProjectSliceSliceEditorialCta = prismic.SharedSliceVariation<"editor
   link_label: prismic.KeyTextField;
   destination: prismic.LinkField;
   contrast: prismic.BooleanField;
+  anchor: prismic.KeyTextField;
 }, never>;
 
 export type ProjectSliceSliceSlidePresentation = prismic.SharedSliceVariation<"slidePresentation", {

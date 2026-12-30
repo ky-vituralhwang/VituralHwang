@@ -1149,6 +1149,13 @@
             "label": "Link to section anchor (optional)",
             "placeholder": ""
           }
+        },
+        "anchor": {
+          "type": "Text",
+          "config": {
+            "label": "Section anchor (optional)",
+            "placeholder": "e.g. overview"
+          }
         }
       },
       "items": {}
@@ -1677,6 +1684,13 @@
             "default_value": true,
             "placeholder_true": "Yes",
             "placeholder_false": "No"
+          }
+        },
+        "anchor": {
+          "type": "Text",
+          "config": {
+            "label": "Section anchor (optional)",
+            "placeholder": "e.g. overview"
           }
         }
       },

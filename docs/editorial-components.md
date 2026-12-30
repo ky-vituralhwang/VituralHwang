@@ -27,7 +27,7 @@ Run from repo root:
 
 The first plan translates VituraLight's 13 slices to 10, retaining the current hero. The second translates Trai Đẹp Làm Đồ Họa's 17 slices to 21, retaining its Full Project Video and existing Credits component. It carries all 37 original slides (16 selected) into the presentation catalog, preserving asset references. The product page at /vituralight is out of scope.
 
-## Phase 2 (not executed by phase 1)
+## Phase 2 — migration and rollout
 1. Review the branch; generate all six Slice Machine thumbnails and confirm the standalone simulator previews.
 2. Verify the shared model in Slice Machine, push the schema before creating the migration release. Do not publish before a compatible frontend is deployed.
 3. Compare the migrated pages with the live production pages at desktop and mobile sizes, including crop, videos, keyboard/wheel navigation, zoom, close/focus, navigation links, regular slices, related work, footer and legacy page rendering.
@@ -35,3 +35,10 @@ The first plan translates VituraLight's 13 slices to 10, retaining the current h
 5. Remove legacy UID-specific fallbacks only once both migrations are confirmed; keeping compatibility is deliberate in this phase.
 
 Phase 1 checks: TypeScript, Sass, standalone mock server rendering, mixed chapter/ordinary slices, slide selection and IDs, and migration tests against both published documents. Full browser and production checks are reserved for phase 2.
+
+### Phase 2 preparation status
+- All six Slice Machine picker thumbnails are provided. They use synthetic illustration data, not captures of the published projects. Regenerate with `node scripts/generate-editorial-thumbnails.cjs`.
+- Migration plans have been validated against the two published editor-shape documents. The legacy rendering context is retained for ordinary slices; overview and CTA anchors preserve VituraLight deep links.
+- Schema sync is still required in Slice Machine before staging either document. The new variations are additive; keep the existing 22 variations.
+- TypeScript and offline rendering/migration checks pass. Actual desktop/mobile browser verification of the migrated pages, video playback and slide interactions is still pending. Do not interpret the thumbnail illustrations as browser screenshots.
+- Do not publish the migration until the compatible frontend and both release previews have been verified. Retain the legacy fallback for rollback.

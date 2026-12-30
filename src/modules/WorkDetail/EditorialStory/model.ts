@@ -43,7 +43,7 @@ export function compose(slices:readonly SliceLike[]):Unit[] {
     const previous=result[result.length-1];
     if(isBlock(slice)&&previous?.slice.variation==="editorialChapter"&&isNative(previous.slice)){previous.blocks.push(slice);return;}
     let id:string|undefined;
-    if(isNative(slice)&&slice.variation==="editorialChapter"){
+    if(isNative(slice)&&(slice.variation==="editorialChapter"||(["editorialOverview","editorialCta"].includes(slice.variation||"")&&anchor(data(slice).anchor)))){
       const raw=anchor(data(slice).anchor)||anchor(plain(data(slice).heading))||"chapter-"+(index+1);
       id=raw;let n=1;while(seen.has(id))id=raw+"-"+(++n);seen.add(id);
     }

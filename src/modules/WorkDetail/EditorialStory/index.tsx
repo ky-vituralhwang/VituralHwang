@@ -20,19 +20,19 @@ function Rich({value,className}:{value:unknown;className?:string}){
 }
 function TextHeading({value,className,tag:Tag="h2",id}:{value:unknown;className?:string;tag?:"h2"|"h3"|"h4";id?:string}){
   const text=plain(value);
-  return text?<Tag id={id} className={className}>{text.split("\n").map((line,i)=><span key={i}>{i>0&&<br/>}{line}</span>)}</Tag>:null;
+  return text?<Tag id={id} className={className}>{text.split("\n").map((line,i)=><span key={i}>{i>0&&<><br/>{" "}</>}{line}</span>)}</Tag>:null;
 }
 function Action({p,className}:{p:Fields;className:string}){
   const to=url(p.destination), label=field(p,"link_label");
   if(!to||!label)return null;
   return to.startsWith("/")||to.startsWith("#")?<Link className={className} href={to}>{label}</Link>:<a className={className} href={to} target="_blank" rel="noopener noreferrer">{label}</a>;
 }
-function Overview({p}:{p:Fields}){
-  if(p.layout==="Sidebar")return <section className={editorial.chapter}><TextHeading value={p.heading}/><div>
+function Overview({p,id}:{p:Fields;id?:string}){
+  if(p.layout==="Sidebar")return <section id={id} className={editorial.chapter}><TextHeading value={p.heading}/><div>
     <Rich value={p.lead} className={style.sidebarLead}/><Rich value={p.body} className={editorial.body}/>
     {field(p,"metric")&& (field(p,"metric_anchor")?<a className={editorial.stat} href={"#"+field(p,"metric_anchor").replace(/^#/,"")}><strong>{field(p,"metric")}</strong><span>{field(p,"metric_label")} ↓</span></a>:<div className={editorial.stat}><strong>{field(p,"metric")}</strong><span>{field(p,"metric_label")}</span></div>)}
   </div></section>;
-  return <section className={progression.inner+" "+progression.overview}>
+  return <section id={id} className={progression.inner+" "+progression.overview}>
     {field(p,"eyebrow")&&<p className={progression.eyebrow}>{field(p,"eyebrow")}</p>}
     <TextHeading value={p.heading}/><Rich value={p.lead} className={progression.lede}/><Rich value={p.body} className={progression.origin}/>
     {field(p,"metric")&&<div className={editorial.stat}><strong>{field(p,"metric")}</strong><span>{field(p,"metric_label")}</span></div>}
@@ -49,7 +49,7 @@ function MediaVisual({r,ctx,focus=false,focusKeys,showCaption=true}:{r:Fields;ct
   if(!m.src)return null;
   const crop=number(r.crop_width), aspect=number(r.crop_aspect);
   const isVideo=/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(m.src);
-  const fit=r.fit==="Contain"?"contain":"cover";
+  const fit=r.fit==="Contain"||(!r.fit&&focus)?"contain":"cover";
   const aspectValue=field(r,"aspect_ratio");const frameStyle=aspectValue&&aspectValue!=="Auto"?{aspectRatio:aspectValue.replace(":"," / "),height:"auto"}:undefined;
   const image=<img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{objectFit:fit}}/>;
   let visual:ReactNode;
@@ -129,8 +129,8 @@ function Chapter({unit,ctx}:{unit:Unit;ctx:Context}){
     {layout==="Split heading"?<div className={progression.headingRow}>{heading}<div>{body}</div></div>:<>{heading}{body}</>}{content}
   </section>;
 }
-function Cta({p}:{p:Fields}){
-  return <section className={progression.product+(p.contrast===false?" "+style.noContrast:"")}><div className={progression.inner+" "+progression.productInner}><div>{field(p,"eyebrow")&&<p className={progression.eyebrow}>{field(p,"eyebrow")}</p>}<TextHeading value={p.heading}/></div><div><Rich value={p.body} className={progression.body}/><Action p={p} className={progression.cta}/></div></div></section>;
+function Cta({p,id}:{p:Fields;id?:string}){
+  return <section id={id} className={progression.product+(p.contrast===false?" "+style.noContrast:"")}><div className={progression.inner+" "+progression.productInner}><div>{field(p,"eyebrow")&&<p className={progression.eyebrow}>{field(p,"eyebrow")}</p>}<TextHeading value={p.heading}/></div><div><Rich value={p.body} className={progression.body}/><Action p={p} className={progression.cta}/></div></div></section>;
 }
 function PresentationTrigger({deck,open}:{deck:Deck;open:OpenDeck}){
   if(!deck.slides.length)return null;
@@ -167,11 +167,11 @@ export default function EditorialStory({slices,regular={}}:{slices:readonly Slic
     const s=u.slice,p=data(s);
     if(isNative(s)){
       switch(s.variation){
-        case "editorialOverview":return <Overview p={p}/>;
+        case "editorialOverview":return <Overview p={p} id={u.id}/>;
         case "editorialChapter":return <Chapter unit={u} ctx={ctx}/>;
         case "editorialMedia":return p.layout==="Hero"?<MediaBlock p={p} ctx={ctx}/>:<section className={style.standalone}><MediaBlock p={p} ctx={ctx}/></section>;
         case "editorialInsight":return <section className={style.standalone}><Insight p={p}/></section>;
-        case "editorialCta":return <Cta p={p}/>;
+        case "editorialCta":return <Cta p={p} id={u.id}/>;
         case "slidePresentation":return <PresentationTrigger deck={parseDeck(s,u.index)} open={ctx.open}/>;
       }
     }
