@@ -29,43 +29,71 @@
 .block {padding-bottom:0!important}
 
 @media(max-width:800px){.sidebarLead.sidebarLead p{font-size:24px}}
+/* Inline gallery: a single fixed stage and one compact control rail. */
 .gallery {min-width:0;margin-top:clamp(24px,3vw,48px);color:inherit}
-.gallery > h3 {margin-bottom:16px!important}
+.gallery > h3 {font-size:clamp(22px,2vw,32px);line-height:1.25;margin:0 0 16px!important}
 .gallery > p {max-width:70ch;color:#c3c3c0;line-height:1.6;margin-bottom:20px!important}
 .galleryMedia {min-width:0}
 .gallerySplit {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,68px);align-items:start}
 .galleryTextLeft {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .galleryTextLeft .galleryMedia {order:2}
 .galleryFrame {position:relative;display:grid;place-items:center;overflow:hidden;min-width:0;background:#141414;touch-action:pan-y}
-.galleryFrame img,.galleryFrame video {display:block;width:100%;height:auto;max-height:78vh;object-fit:var(--gallery-fit,contain)}
+.galleryFrame img,.galleryFrame video {display:block;width:100%;height:auto;max-height:76vh;object-fit:var(--gallery-fit,contain)}
 .galleryFrame > div {width:100%;height:auto}
-.galleryFixed > div,.galleryFixed img,.galleryFixed video {width:100%;height:100%;max-height:none;object-fit:var(--gallery-fit,contain)}
-.galleryFixed {max-height:78vh}
-.galleryExpand,.galleryNav button,.galleryDialog button {cursor:pointer;background:#141414;color:#eee;border:1px solid #6b6b6b;padding:8px 13px;font:inherit}
-.galleryExpand {position:absolute;right:12px;top:12px;z-index:1;font-size:20px;line-height:1;background:#111b}
-.galleryNavRow {display:flex;justify-content:flex-end;margin-top:12px}
-.galleryNav {display:flex;align-items:center;gap:15px;font-size:13px;font-variant-numeric:tabular-nums}
-.galleryThumbs {display:flex;gap:8px;overflow-x:auto;padding:6px 2px 9px;scrollbar-width:thin}
-.galleryThumbs button {position:relative;flex:0 0 clamp(70px,10vw,144px);aspect-ratio:16/9;border:1px solid #555;padding:3px;background:#202020;opacity:.65;cursor:pointer;color:#ddd}
-.galleryThumbs button[aria-current=true] {opacity:1;border-color:#fff}
+.galleryFixed {display:block;width:100%;max-height:76vh}
+.galleryFixed > div,.galleryFixed > img,.galleryFixed > video {position:absolute;inset:0;width:100%;height:100%;min-height:0;min-width:0;max-height:none;object-fit:var(--gallery-fit,contain)}
+.galleryFixed > div > video {width:100%;height:100%;max-height:none;object-fit:var(--gallery-fit,contain)}
+.galleryToolbar {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:14px;min-width:0}
+.galleryNav {display:flex;flex:0 0 auto;align-items:center;gap:12px;color:#aaa;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.galleryNav b {color:#f2f2f2;font-weight:500}
+.galleryNav button {display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid #ffffff38;border-radius:50%;background:transparent;color:#eee;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.galleryNav button:hover {background:#f2f2f2;color:#111;border-color:#f2f2f2}
+.galleryNav button:focus-visible,.galleryThumbs button:focus-visible {outline:2px solid #fff;outline-offset:2px}
+.galleryThumbs {display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;padding:3px 3px 7px;scrollbar-width:thin}
+.galleryThumbs button {position:relative;display:grid;place-items:center;flex:0 0 clamp(66px,7.5vw,116px);aspect-ratio:16/9;border:1px solid transparent;padding:2px;background:#1d1d1d;opacity:.55;cursor:pointer;color:#ddd;transition:opacity .18s ease,border-color .18s ease}
+.galleryThumbs button:hover {opacity:.9}
+.galleryThumbs button[aria-current=true] {opacity:1;border-color:#eee}
 .galleryThumbs img {display:block;width:100%;height:100%;object-fit:contain}
-.galleryVideoBadge {position:absolute;right:5px;bottom:5px;background:#111b;padding:3px}
-.galleryCopy {margin-top:16px;line-height:1.6;color:#c3c3c0;max-width:65ch;font-size:clamp(14px,1.15vw,19px)}
+.galleryVideoBadge {position:absolute;right:3px;bottom:3px;background:#111b;padding:2px;display:grid;place-items:center}
+.galleryCopy {display:grid;min-width:0;margin-top:16px;line-height:1.6;color:#c3c3c0;max-width:65ch;font-size:clamp(14px,1.15vw,19px)}
+.galleryCopy > div {grid-area:1/1;min-width:0}
+.galleryCopyInactive {visibility:hidden;pointer-events:none}
 .gallerySplit .galleryCopy {margin-top:0}
 .galleryCopy h4 {font-size:clamp(20px,2vw,32px);font-weight:400;color:#eee;margin:0 0 12px}
 .galleryCaption {font-size:clamp(12px,1vw,16px);color:#aaa;margin-bottom:8px!important}
 .galleryLink {display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
-.galleryDialog {position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:18px;background:#101010;color:#eee;border:0;overflow:hidden;z-index:10000}
-.galleryDialog[open] {display:flex;flex-direction:column;gap:12px}
-.galleryDialog::backdrop {background:#000d}
-.galleryDialogHeader,.galleryDialogFooter {display:flex;justify-content:space-between;align-items:center;gap:12px}
-.galleryDialogFooter {justify-content:center;min-height:42px}
-.galleryDialogStage {flex:1;min-height:0;min-width:0;display:grid;place-items:center;overflow:auto;touch-action:pan-y}
-.galleryDialogStage img,.galleryDialogStage video {display:block;max-width:100%;max-height:100%;object-fit:contain}
-.galleryZoom {display:block;touch-action:auto}
-.galleryZoom img {max-width:none;max-height:none;width:180%;height:auto;margin:auto}
 .originalFrame {aspect-ratio:auto!important;height:auto!important}
 .originalFrame img,.originalFrame video,.originalFrame > div {height:auto!important}
-@media(max-width:800px){.gallerySplit,.galleryTextLeft{grid-template-columns:1fr;gap:12px}.galleryTextLeft .galleryMedia{order:0}.galleryDialog{padding:10px}.galleryFixed{max-height:70vh}}
-.galleryFixed {grid-template: minmax(0,1fr) / minmax(0,1fr)}
-.galleryFixed > div,.galleryFixed img,.galleryFixed video {min-height:0;min-width:0}
+/* Natural side-by-side media use proportional columns, preserving the entire
+ * image at equal visual height. When metadata is missing use a shared frame. */
+.naturalPair {display:grid;grid-template-columns:var(--natural-columns,repeat(2,minmax(0,1fr)));gap:12px;margin-top:clamp(18px,2vw,30px);align-items:start}
+.naturalPair figure {margin:0!important}
+.naturalPairFallback {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(18px,2vw,30px);align-items:start}
+/* Media-led chapters reserve real whitespace around each heading and block.
+ * Editorial text-heavy / split chapters keep their existing design. */
+.mediaChapter {scroll-margin-top:125px}
+.mediaChapterHeader {margin-bottom:clamp(24px,2.5vw,42px)}
+.mediaChapterHeader h2 {font-size:clamp(27px,2.8vw,46px);line-height:1.2;letter-spacing:-.035em;text-wrap:pretty;max-width:100%}
+.mediaChapterBlocks {display:flex;flex-direction:column;gap:clamp(40px,4vw,72px);min-width:0}
+.mediaChapterBlock {min-width:0}
+.mediaChapterBlock > h3,.mediaChapterBlock > .gallery > h3 {font-size:clamp(21px,1.85vw,30px);line-height:1.25;letter-spacing:-.025em;margin:0 0 clamp(16px,1.5vw,24px)!important}
+.mediaChapterBlock > .gallery {margin-top:0}
+.mediaChapterBlock > h3 + .fullMedia {margin-top:0}
+.mediaChapterBlock > h3 + .naturalPair,.mediaChapterBlock > h3 + .naturalPairFallback {margin-top:0}
+.mediaChapterBlock > a {font-size:clamp(14px,1.1vw,18px)}
+@media(max-width:800px){
+  .gallerySplit,.galleryTextLeft{grid-template-columns:1fr;gap:12px}
+  .galleryTextLeft .galleryMedia{order:0}
+  .galleryFixed{max-height:70vh}
+  .galleryToolbar {gap:10px;margin-top:10px}
+  .galleryNav{gap:6px;font-size:11px}
+  .galleryNav button{width:36px;height:36px}
+  .galleryThumbs{gap:6px}
+  .galleryThumbs button{flex-basis:66px}
+  .naturalPair,.naturalPairFallback {grid-template-columns:1fr;gap:12px}
+  .mediaChapter {scroll-margin-top:105px}
+  .mediaChapterBlocks {gap:36px}
+}
+@media(prefers-reduced-motion:reduce){.galleryNav button,.galleryThumbs button{transition:none}}
+.originalSized {height:auto!important}
+.originalSized img,.originalSized video,.originalSized > div {height:100%;width:100%;object-fit:contain}

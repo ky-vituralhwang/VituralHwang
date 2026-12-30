@@ -9,7 +9,8 @@ import {HeroPreview, SlideViewer, type Viewer} from "./Presentation";
 import {compose,data,field,isNative,items,number,parseDeck,plain,rich,url,type Deck,type Fields,type SliceLike,type Unit} from "./model";
 import editorial from "../CaseStudy/style.module.scss";
 import progression from "../VituralightStory/style.module.scss";
-import Gallery, {mediaRatio} from "./Gallery";
+import Gallery from "./Gallery";
+import {assetRatio,mediaRatio,naturalPairColumns} from "./mediaLayout";
 import style from "./style.module.scss";
 
 type Tone="sidebar"|"progression";
@@ -51,15 +52,15 @@ function MediaVisual({r,ctx,focus=false,focusKeys,showCaption=true}:{r:Fields;ct
   const crop=number(r.crop_width), aspect=number(r.crop_aspect);
   const isVideo=/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(m.src);
   const fit=r.fit==="Contain"||(!r.fit&&focus)?"contain":"cover";
-  const aspectValue=field(r,"aspect_ratio");const ratio=mediaRatio(aspectValue,r.custom_ratio);const original=aspectValue==="Original";const frameStyle=ratio?{aspectRatio:ratio,height:"auto"}:undefined;
+  const aspectValue=field(r,"aspect_ratio");const ratio=mediaRatio(aspectValue,r.custom_ratio);const original=aspectValue==="Original";const intrinsic=original?assetRatio(r.media)||assetRatio(r.poster):undefined;const frameStyle=ratio?{aspectRatio:ratio,height:"auto"}:intrinsic?{aspectRatio:String(intrinsic),height:"auto"}:undefined;
   const image=<img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{objectFit:fit}}/>;
   let visual:ReactNode;
   if(isVideo)visual=<StoryClip src={m.src} poster={m.poster||undefined} label={m.alt}/>;
   else if(crop&&crop>=100&&aspect&&aspect>0)visual=<div className={editorial.crop} style={{aspectRatio:aspect,"--crop-width":crop+"%","--crop-left":(number(r.crop_x)||0)+"%","--crop-top":(number(r.crop_y)||0)+"%"} as CSSProperties}>{image}</div>;
   else if(focus&&m.deck&&m.slide)visual=<button className={editorial.evidence} type="button" aria-label={"Enlarge "+m.slide.title} onClick={()=>ctx.open(m.deck!,{kind:"focus",ids:(focusKeys||[m.key]).filter(id=>m.deck!.slides.some(s=>s.id===id)),initial:m.key})}>{image}<span aria-hidden="true">↗</span></button>;
   else visual=image;
-  if(ctx.tone==="progression")return <figure className={progression.figure}><div className={progression.frame+(original?" "+style.originalFrame:"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>{showCaption&&m.caption&&<figcaption>{m.caption}</figcaption>}</figure>;
-  if(!crop&&!focus&&(frameStyle||isVideo||original))visual=<div className={style.mediaFrame+(original?" "+style.originalFrame:"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>;
+  if(ctx.tone==="progression")return <figure className={progression.figure}><div className={progression.frame+(original?" "+(intrinsic?style.originalSized:style.originalFrame):"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>{showCaption&&m.caption&&<figcaption>{m.caption}</figcaption>}</figure>;
+  if(!crop&&!focus&&(frameStyle||isVideo||original))visual=<div className={style.mediaFrame+(original?" "+(intrinsic?style.originalSized:style.originalFrame):"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>;
   if(showCaption&&m.caption)return <figure className={style.mediaFigure}>{visual}<figcaption>{m.caption}</figcaption></figure>;
   return visual;
 }
@@ -102,8 +103,14 @@ function MediaBlock({p,ctx,embedded=false}:{p:Fields;ctx:Context;embedded?:boole
       </div></Spacing>;
   }
   if(layout==="Equal pair"||layout==="Wide left"){
-    const c=ctx.tone==="progression"?(layout==="Wide left"?progression.hardware:progression.applications):style.equalPair;
-    return <Spacing p={p}>{heading&&<h3>{heading}</h3>}<Rich value={p.body}/><div className={c}>{frames()}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
+    // Natural-aspect pairs are aligned without cropping: widths vary to preserve
+    // both original images at a common height. Unknown dimensions use an equal
+    // 16:9 contain frame instead. Existing Auto/preset pairs remain unchanged.
+    const natural=layout==="Equal pair"&&rows.length===2&&rows.every(r=>r.aspect_ratio==="Original"&&r.fit==="Contain");
+    const columns=natural?naturalPairColumns(rows.map(r=>assetRatio(r.media)||assetRatio(r.poster))):undefined;
+    const c=natural?(columns?style.naturalPair:style.naturalPairFallback):ctx.tone==="progression"?(layout==="Wide left"?progression.hardware:progression.applications):style.equalPair;
+    const pair=natural&&!columns?rows.map((r,i)=><MediaVisual key={i} r={{...r,aspect_ratio:"16:9"}} ctx={ctx}/>):frames();
+    return <Spacing p={p}>{heading&&<h3>{heading}</h3>}<Rich value={p.body}/><div className={c} style={columns?{"--natural-columns":columns} as CSSProperties:undefined}>{pair}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
   }
   return <Spacing p={p}>{heading&&<h3>{heading}</h3>}<Rich value={p.body}/><div className={style.fullMedia}>{frames()}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
 }
@@ -125,6 +132,11 @@ function Chapter({unit,ctx}:{unit:Unit;ctx:Context}){
   const content=blocks.map((s,i)=><Block key={s.id||i} s={s} ctx={{...ctx,tone:layout==="Sidebar"?"sidebar":"progression"}}/>);
   if(layout==="Sidebar"&&plain(p.heading))return <section id={id} className={editorial.chapter+" "+noRule}><TextHeading value={p.heading}/><div>{body}{content}</div></section>;
   const eyebrow=label&&<p className={progression.eyebrow}>{label}</p>, heading=<TextHeading value={p.heading}/>;
+  const mediaOnly=layout==="Stacked"&&!plain(p.lead)&&!plain(p.body)&&blocks.length>0&&blocks.every(b=>["editorialMedia","mediaGallery"].includes(b.variation||""));
+  if(mediaOnly)return <section id={id} className={progression.inner+" "+progression.chapter+" "+style.mediaChapter+" "+noRule}>
+    {(label||plain(p.heading))&&<header className={style.mediaChapterHeader}>{eyebrow}{heading}</header>}
+    <div className={style.mediaChapterBlocks}>{content.map((node,i)=><div className={style.mediaChapterBlock} key={blocks[i].id||i}>{node}</div>)}</div>
+  </section>;
   if(layout==="Media right"&&(label||plain(p.heading)||plain(p.lead)||plain(p.body))&&blocks[0]?.variation==="editorialMedia")return <section id={id} className={progression.inner+" "+progression.chapter+" "+noRule}>
     <div className={progression.need}><div>{eyebrow}{heading}{body}</div><MediaBlock p={data(blocks[0])} embedded ctx={{...ctx,tone:"progression"}}/></div>{content.slice(1)}</section>;
   return <section id={id} className={progression.inner+" "+progression.chapter+" "+noRule+(layout==="Stacked"?" "+progression.more:"")}>{eyebrow}

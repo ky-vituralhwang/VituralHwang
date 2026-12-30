@@ -11,6 +11,28 @@ const originalResolve=Module._resolveFilename;
 Module._resolveFilename=function(request,...args){return originalResolve.call(this,request.startsWith('@/')?path.join(__dirname,'../src',request.slice(2)):request,...args)};
 const {compose,parseDeck,isNative,url}=require('../src/modules/WorkDetail/EditorialStory/model.ts');
 const Editorial=require('../src/modules/WorkDetail/EditorialStory/index.tsx').default;
+const Gallery=require('../src/modules/WorkDetail/EditorialStory/Gallery.tsx').default;
+const Clip=require('../src/modules/WorkDetail/VituralightStory/Clip.tsx').default;
+const {assetRatio,galleryRatio,naturalPairColumns}=require('../src/modules/WorkDetail/EditorialStory/mediaLayout.ts');
+const ratioSet=[1783/258,1913/671,2001/355,1586/608];
+assert.equal(galleryRatio('Original',null,ratioSet),String(Math.min(...ratioSet)));
+assert.equal(galleryRatio('Original',null,[undefined,ratioSet[0]]),'16 / 9');
+assert.equal(galleryRatio('16:9',null,ratioSet),'16 / 9');
+assert.equal(galleryRatio('Custom',2.5,ratioSet),'2.5');
+assert.equal(assetRatio({width:'2559',height:'851'}),2559/851);
+assert.equal(naturalPairColumns([2559/851,2559/1052]),'minmax(0,'+(2559/851)+'fr) minmax(0,'+(2559/1052)+'fr)');
+const g=(media,extra={})=>renderToStaticMarkup(React.createElement(Gallery,{p:{media,aspect_ratio:'Original',...extra}}));
+const imageRows=ratioSet.map((r,i)=>({media:{url:'https://example.com/image-'+i+'.webp',width:r,height:1},title:i===1?'Some copy':null}));
+const galleryHTML=g(imageRows,{text_position:'Right'});
+assert(galleryHTML.includes('aspect-ratio:'+Math.min(...ratioSet)));
+assert(galleryHTML.includes('Previous media')&&galleryHTML.includes('Next media'));
+assert(galleryHTML.includes('gallerySplit')&&galleryHTML.includes('galleryCopyInactive'));
+assert(!galleryHTML.includes('fullscreen')&&!galleryHTML.includes('<dialog')&&!galleryHTML.includes('Zoom +'));
+const single=g(imageRows.slice(0,1));
+assert(!single.includes('galleryToolbar')&&!single.includes('galleryNav'));
+const clip=renderToStaticMarkup(React.createElement(Clip,{src:'https://example.com/clip.mp4',label:'Test clip'}));
+assert(clip.includes('<video')&&!clip.includes('<button')&&!clip.includes('controls'));
+console.log('PASS: fixed gallery ratio, paired natural sizing, inline navigation, optional copy and button-free muted video.');
 const regular={id:'existing',slice_type:'project_slice',variation:'default',primary:{}};
 const chapter=(id,heading,layout='Sidebar')=>({id,slice_type:'project_slice',variation:'editorialChapter',primary:{heading,layout,anchor:'origin',nav_label:heading}});
 const media={id:'media',slice_type:'project_slice',variation:'editorialMedia',primary:{layout:'Full width',media:[{media:{url:'https://example.com/original.webp'}}]}};
@@ -32,18 +54,18 @@ function value(w){
   case 'FieldContent':return w.type==='Number'?Number(w.value):w.value;
   case 'BooleanContent':return w.value;
   case 'ImageContent':return {url:w.url,dimensions:{width:w.width,height:w.height},alt:w.alt};
-  case 'LinkContent':return {url:w.value.url||({aODjrRIAACAAuMBZ:'/work/vay-da-du-xin-chua',aN5gVhIAACIAtJlC:'/vituralight'}[w.value.id]),link_type:w.value.kind==='document'?'Document':'Media'};
+  case 'LinkContent':return {url:w.value.url||({aODjrRIAACAAuMBZ:'/work/vay-da-du-xin-chua',aN5gVhIAACIAtJlC:'/vituralight'}[w.value.id]),link_type:w.value.kind==='document'?'Document':'Media',width:w.value.width,height:w.value.height};
   case 'GroupContentType':return w.value.map(row=>Object.fromEntries(row.value.map(([k,v])=>[k,value(v)])));
   default:return w.value;
  }
 }
 const asSlice=s=>({id:s.key,slice_type:s.name,variation:s.widget.variation,primary:Object.fromEntries(Object.entries(s.widget.primary).map(([k,v])=>[k,value(v)]))});
-for(const name of ['editorialOverview','editorialChapter','editorialMedia','editorialInsight','editorialCta','slidePresentation']){
+for(const name of ['editorialOverview','editorialChapter','editorialMedia','mediaGallery','editorialInsight','editorialCta','slidePresentation']){
  assert(model.variations.some(x=>x.id===name));
  const mock=mocks.find(x=>x.variation===name);assert(mock,'Missing mock for '+name);
  assert(render([asSlice({key:'mock',name:'project_slice',widget:mock})]).length>100);
 }
-console.log('PASS: six standalone previews, mixed chapter styles, ordinary slices, unique anchors, and slide selection.');
+console.log('PASS: seven standalone previews, mixed chapter styles, ordinary slices, unique anchors, and slide selection.');
 for(const filename of process.argv.slice(2)){
  const doc=JSON.parse(fs.readFileSync(filename,'utf8')),snapshot=structuredClone(doc);
  const plan=prepare(doc);assert.deepEqual(doc,snapshot,'Planner must not mutate source');
