@@ -3370,11 +3370,11 @@ export type VituralightContactSlice = prismic.SharedSlice<
 >;
 
 /**
- * Item in *VituralightDevelopment → Default → Primary → Circuit images*
+ * Item in *VituralightDevelopment → Default → Primary → Circuit media*
  */
 export interface VituralightDevelopmentSliceDefaultPrimaryImagesItem {
   /**
-   * Image field in *VituralightDevelopment → Default → Primary → Circuit images*
+   * Image or video field in *VituralightDevelopment → Default → Primary → Circuit media*
    *
    * - **Field Type**: Link to Media
    * - **Placeholder**: *None*
@@ -3409,7 +3409,7 @@ export interface VituralightDevelopmentSliceDefaultPrimary {
   description: prismic.RichTextField;
 
   /**
-   * Circuit images field in *VituralightDevelopment → Default → Primary*
+   * Circuit media field in *VituralightDevelopment → Default → Primary*
    *
    * - **Field Type**: Group
    * - **Placeholder**: *None*

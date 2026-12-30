@@ -15,23 +15,19 @@ function Clip({
   fit?: "cover" | "contain";
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const v = ref.current;
     if (!v || !url) return;
-    let visible = false,
-      active = true;
+    let visible = false;
     const sync = () => {
-      if (!visible || document.hidden || paused) {
+      if (!visible || document.hidden) {
         v.pause();
         return;
       }
       if (!v.hasAttribute("src")) v.src = url;
       v.muted = true;
-      v.play().catch((err) => {
-        if (active && visible && !document.hidden && err.name !== "AbortError")
-          setPaused(true);
-      });
+      // A blocked autoplay must not introduce a control or interrupt the layout.
+      v.play().catch(() => {});
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -40,21 +36,16 @@ function Clip({
     observer.observe(v);
     document.addEventListener("visibilitychange", sync);
     return () => {
-      active = false;
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       v.pause();
     };
-  }, [url, paused]);
+  }, [url]);
   return (
-    <button
-      type="button"
-      className="media clip"
-      aria-label={(paused ? "Play " : "Pause ") + label}
-      onClick={() => setPaused(!paused)}
-    >
+    <div className="media clip">
       <video
         ref={ref}
+        aria-label={label}
         muted
         loop
         playsInline
@@ -62,8 +53,7 @@ function Clip({
         poster={poster}
         style={{ objectFit: fit }}
       />
-      {paused && <span className="mini-play">▶</span>}
-    </button>
+    </div>
   );
 }
 const defaults = [
@@ -226,7 +216,7 @@ export default function VituralLightModule({
     url?: string;
     poster?: string;
     entries?: Entry[];
-    images?: string[];
+    developmentMedia?: { src: string; video: boolean }[];
     caption?: string;
     members?: { name: string; description: string }[];
     email?: string;
@@ -302,7 +292,7 @@ export default function VituralLightModule({
       description: [
         "Behind VituraLight is an ongoing exploration of accessible light-mapping, hardware design and creative control.",
       ],
-      images,
+      developmentMedia: images.map((src) => ({ src, video: false })),
       caption: "VituraLight · Circuit design studies",
     },
     {
@@ -395,9 +385,13 @@ export default function VituralLightModule({
             key: slice.id,
             title: lines(slice.primary.title),
             description: lines(slice.primary.description),
-            images: (slice.primary.images || []).flatMap(
-              ({ image }) => mediaURL(image) || [],
-            ),
+            developmentMedia: (slice.primary.images || []).flatMap(({ image }) => {
+              if (!image || !("url" in image) || !image.url) return [];
+              const video = image.kind === "video" ||
+                /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(image.url) ||
+                /\.(mp4|webm|mov|m4v)$/i.test(image.name || "");
+              return [{ src: image.url, video }];
+            }),
             caption: slice.primary.caption || "",
           },
         ];
@@ -556,7 +550,14 @@ export default function VituralLightModule({
               >
                 {sectionHead(section)}
                 <div className="circuit-grid">
-                  {section.images?.map((src, i) => (
+                  {section.developmentMedia?.map(({ src, video }, i) => video ? (
+                    <Clip
+                      key={src + i}
+                      url={src}
+                      label={"Circuit design video " + (i + 1)}
+                      fit="contain"
+                    />
+                  ) : (
                     <button
                       className="media"
                       key={i}

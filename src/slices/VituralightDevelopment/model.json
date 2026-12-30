@@ -33,13 +33,13 @@
         "images": {
           "type": "Group",
           "config": {
-            "label": "Circuit images",
+            "label": "Circuit media",
             "repeat": true,
             "fields": {
               "image": {
                 "type": "Link",
                 "config": {
-                  "label": "Image",
+                  "label": "Image or video",
                   "select": "media",
                   "allowText": false
                 }
