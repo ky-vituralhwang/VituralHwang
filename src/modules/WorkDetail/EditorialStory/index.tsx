@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { PrismicRichText } from "@prismicio/react";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import FullProjectVideo from "../FullProjectVideo";
 import {videoConfig, videoSources} from "../FullProjectVideo/sources";
 import StoryClip from "../VituralightStory/Clip";
@@ -12,6 +12,7 @@ import progression from "../VituralightStory/style.module.scss";
 import Gallery from "./Gallery";
 import {assetRatio,mediaRatio,naturalPairColumns} from "./mediaLayout";
 import style from "./style.module.scss";
+import { observeRevealOnApproach } from "./revealOnApproach";
 
 type Tone="sidebar"|"progression";
 type OpenDeck=(deck:Deck,viewer:Viewer)=>void;
@@ -80,6 +81,13 @@ function Rows({rows,layout}:{rows:Fields[];layout:string}){
 function Spacing({p,children}:{p:Fields;children:ReactNode}){
   return p.spacing==="Subsection"?<div className={editorial.subsection}>{children}</div>:p.spacing==="Large"?<div className={style.largeGap}>{children}</div>:<>{children}</>;
 }
+function ExpandableGallery({heading,children}:{heading:string;children:ReactNode}){
+  const ref=useRef<HTMLDetailsElement>(null);
+  useEffect(()=>{
+    if(ref.current)return observeRevealOnApproach(ref.current);
+  },[]);
+  return <details ref={ref} className={editorial.reveal}><summary>{heading||"View details"}<span aria-hidden="true"/></summary>{children}</details>;
+}
 function MediaBlock({p,ctx,embedded=false}:{p:Fields;ctx:Context;embedded?:boolean}){
   const rows=items(p.media).filter(r=>locateMedia(r,ctx.decks).src), layout=field(p,"layout")||"Full width";
   const heading=field(p,"heading"), eyebrow=field(p,"eyebrow");
@@ -93,7 +101,7 @@ function MediaBlock({p,ctx,embedded=false}:{p:Fields;ctx:Context;embedded?:boole
   if(!rows.length&&!hasCopy)return null;
   const frames=(focus=false,showCaption=true)=>rows.map((r,i)=><MediaVisual key={i} r={r} ctx={ctx} focus={focus} focusKeys={rows.map(x=>field(x,"slide_key")).filter(Boolean)} showCaption={showCaption}/>);
   const copy=<>{eyebrow&&<p className={progression.eyebrow}>{eyebrow}</p>}{heading&&<h3>{heading}</h3>}<Rich value={p.body} className={ctx.tone==="progression"?progression.body:undefined}/><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after} className={ctx.tone==="progression"?progression.body:undefined}/><Action p={p} className={progression.textLink}/></>;
-  if(layout==="Expandable gallery")return <details className={editorial.reveal}><summary>{heading||"View details"}<span aria-hidden="true"/></summary><Rich value={p.body}/><div className={rows.length>1?editorial.referenceGrid:style.singleEvidence}>{frames(true)}</div></details>;
+  if(layout==="Expandable gallery")return <ExpandableGallery heading={heading}><Rich value={p.body}/><div className={rows.length>1?editorial.referenceGrid:style.singleEvidence}>{frames(true)}</div></ExpandableGallery>;
   if(layout==="Evidence")return <figure className={style.evidenceFigure}>{frames(true,false)}{(heading||plain(p.body))&&<figcaption>{heading&&<h4>{heading}</h4>}<Rich value={p.body}/></figcaption>}</figure>;
   if((layout==="Media left"||layout==="Media right")&&hasCopy&&rows.length){
     const media=<div className={ctx.tone==="progression"?style.progressionMediaSide:style.mediaSide}>{frames(false,ctx.tone==="sidebar")}</div>;
