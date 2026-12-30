@@ -1,3 +1,5 @@
+import EditorialStory from "@/modules/WorkDetail/EditorialStory";
+import {isNative} from "@/modules/WorkDetail/EditorialStory/model";
 import VituralightStory from "@/modules/WorkDetail/VituralightStory";
 import CaseStudy from "@/modules/WorkDetail/CaseStudy";
 import detailStyle from "@/modules/WorkDetail/style.module.scss";
@@ -14,7 +16,7 @@ import WorkDetailSliceWrapper from "@/modules/WorkDetail/SliceWrapper";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
 import { asText, isFilled, type Content } from "@prismicio/client";
-import { SliceZone } from "@prismicio/react";
+import { SliceZone, type SliceComponentType } from "@prismicio/react";
 
 import { notFound } from "next/navigation";
 
@@ -46,7 +48,8 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
 
     const isYuki = uid === "yuki-chiba-vn-style"
     const isTraiDep = uid === "trai-dep-lam-do-hoa"
-    const hasCaseStudy = isTraiDep
+    const hasNativeEditorial = page.data.slices.some(isNative)
+    const hasCaseStudy = isTraiDep && !hasNativeEditorial
     const isVituralight = uid === "vituralight"
     const caseVideo = page.data.feature_media && "url" in page.data.feature_media ? page.data.feature_media.url : undefined
     const casePoster = page.data.thumbnail?.url || undefined
@@ -65,6 +68,13 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
         return !["instagramBlock", "embedVideo"].includes(slice.variation) ||
             !/DW1Vw3mD-Ti|Adv7hY3j-Kg/.test(JSON.stringify(slice.primary))
     }
+    // Preserve the original zone and index for ordinary slice components that
+    // rely on adjacent chapters or other entries in the same zone.
+    const regularSlices = hasNativeEditorial ? Object.fromEntries(slices.flatMap((slice, index) => {
+        if (isNative(slice)) return [];
+        const Component = components[slice.slice_type] as SliceComponentType<typeof slice>;
+        return Component ? [[slice.id, <Component key={slice.id} slice={slice} slices={slices} index={index} context={undefined}/>]] : [];
+    })) : undefined;
     const wrapperStyle = {
         ...(isBackgroundColorFilled && { backgroundColor: background_color }),
         ...(isYuki && !isBackgroundColorFilled && { backgroundColor: "var(--background, #0b0c0c)" }),
@@ -78,8 +88,8 @@ const WorkDetailPage = async ({ params }: { params: Promise<{ uid: any }> }) => 
                 className={uid === "aib-uap-pr38" ? detailStyle.aib : undefined}
                 style={wrapperStyle}
             >
-                <WorkdetailModule data={page} showSectionNav={!hasCaseStudy}/>
-                {hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
+                <WorkdetailModule data={page} showSectionNav={!hasCaseStudy && !hasNativeEditorial}/>
+                {hasNativeEditorial ? <EditorialStory slices={slices} regular={regularSlices}/> : hasCaseStudy ? <CaseStudy slices={page.data.slices} video={caseVideo || undefined} poster={casePoster} credits={credits.length ? <SliceZone slices={credits} components={components} /> : undefined}/> : isVituralight ? <>
                     {vituralightHero && <SliceZone slices={[vituralightHero]} components={components} />}
                     <VituralightStory slices={page.data.slices} />
                 </> : <WorkDetailSliceWrapper>

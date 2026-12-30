@@ -1,3 +1,5 @@
+import EditorialStory from "@/modules/WorkDetail/EditorialStory";
+import {isNative} from "@/modules/WorkDetail/EditorialStory/model";
 import FullProjectVideo from "@/modules/WorkDetail/FullProjectVideo";
 import { videoConfig, videoSources } from "@/modules/WorkDetail/FullProjectVideo/sources";
 import CaseStudy from "@/modules/WorkDetail/CaseStudy";
@@ -31,6 +33,7 @@ export type ProjectSliceProps = SliceComponentProps<Content.ProjectSliceSlice>;
  */
 const ProjectSlice: FC<ProjectSliceProps> = ({ slice, slices, index }) => {
   const { variation } = slice || {};
+  if (isNative(slice)) return <EditorialStory slices={[slice]} />;
   if (variation === "caseStudy") return <CaseStudy slices={[slice]} />;
 
   const firstBreakdown = !(slices as readonly Content.ProjectSliceSlice[]).slice(0,index).some(s => ["technicalBreakdown","interactiveBreakdown"].includes(s.variation));
