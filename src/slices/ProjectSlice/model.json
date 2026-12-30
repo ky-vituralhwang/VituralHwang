@@ -1374,7 +1374,9 @@
                     "9:16",
                     "21:9",
                     "1:1",
-                    "4:5"
+                    "4:5",
+                    "Original",
+                    "Custom"
                   ],
                   "default_value": "Auto"
                 }
@@ -1395,6 +1397,13 @@
                 "type": "Text",
                 "config": {
                   "label": "Presentation key (only if multiple decks)",
+                  "placeholder": ""
+                }
+              },
+              "custom_ratio": {
+                "type": "Number",
+                "config": {
+                  "label": "Custom width / height (optional)",
                   "placeholder": ""
                 }
               }
@@ -1777,6 +1786,153 @@
           "config": {
             "label": "Presentation key (optional)",
             "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "mediaGallery",
+      "name": "Media Gallery",
+      "docURL": "https://prismic.io/docs/slices",
+      "version": "initial",
+      "description": "Mixed image/video gallery with optional per-item editorial copy and fullscreen viewer.",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Gallery heading (optional)",
+            "placeholder": ""
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Gallery introduction (optional)",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+          }
+        },
+        "text_position": {
+          "type": "Select",
+          "config": {
+            "label": "Item text position",
+            "placeholder": "",
+            "options": [
+              "Below",
+              "Left",
+              "Right"
+            ],
+            "default_value": "Below"
+          }
+        },
+        "aspect_ratio": {
+          "type": "Select",
+          "config": {
+            "label": "Frame aspect ratio",
+            "placeholder": "",
+            "options": [
+              "Original",
+              "16:9",
+              "9:16",
+              "21:9",
+              "1:1",
+              "4:5",
+              "Custom"
+            ],
+            "default_value": "Original"
+          }
+        },
+        "custom_ratio": {
+          "type": "Number",
+          "config": {
+            "label": "Custom width / height (optional)",
+            "placeholder": ""
+          }
+        },
+        "fit": {
+          "type": "Select",
+          "config": {
+            "label": "Media fit",
+            "placeholder": "",
+            "options": [
+              "Contain",
+              "Cover"
+            ],
+            "default_value": "Contain"
+          }
+        },
+        "media": {
+          "type": "Group",
+          "config": {
+            "label": "Gallery items",
+            "repeat": true,
+            "fields": {
+              "media": {
+                "type": "Link",
+                "config": {
+                  "label": "Image or video",
+                  "placeholder": "",
+                  "allowText": false,
+                  "select": "media"
+                }
+              },
+              "poster": {
+                "type": "Link",
+                "config": {
+                  "label": "Video poster (media or URL, optional)",
+                  "placeholder": "",
+                  "allowText": false
+                }
+              },
+              "alt": {
+                "type": "Text",
+                "config": {
+                  "label": "Alt text / video label",
+                  "placeholder": ""
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Item title (optional)",
+                  "placeholder": ""
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption (optional)",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Item description (optional)",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,strong,em,hyperlink,heading3,heading4,list-item,o-list-item"
+                }
+              }
+            }
+          }
+        },
+        "link_label": {
+          "type": "Text",
+          "config": {
+            "label": "Link label (optional)",
+            "placeholder": ""
+          }
+        },
+        "destination": {
+          "type": "Link",
+          "config": {
+            "label": "Link destination",
+            "placeholder": "",
+            "allowText": false
           }
         }
       },

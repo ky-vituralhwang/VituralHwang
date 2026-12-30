@@ -9,6 +9,7 @@ import {HeroPreview, SlideViewer, type Viewer} from "./Presentation";
 import {compose,data,field,isNative,items,number,parseDeck,plain,rich,url,type Deck,type Fields,type SliceLike,type Unit} from "./model";
 import editorial from "../CaseStudy/style.module.scss";
 import progression from "../VituralightStory/style.module.scss";
+import Gallery, {mediaRatio} from "./Gallery";
 import style from "./style.module.scss";
 
 type Tone="sidebar"|"progression";
@@ -50,15 +51,15 @@ function MediaVisual({r,ctx,focus=false,focusKeys,showCaption=true}:{r:Fields;ct
   const crop=number(r.crop_width), aspect=number(r.crop_aspect);
   const isVideo=/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(m.src);
   const fit=r.fit==="Contain"||(!r.fit&&focus)?"contain":"cover";
-  const aspectValue=field(r,"aspect_ratio");const frameStyle=aspectValue&&aspectValue!=="Auto"?{aspectRatio:aspectValue.replace(":"," / "),height:"auto"}:undefined;
+  const aspectValue=field(r,"aspect_ratio");const ratio=mediaRatio(aspectValue,r.custom_ratio);const original=aspectValue==="Original";const frameStyle=ratio?{aspectRatio:ratio,height:"auto"}:undefined;
   const image=<img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{objectFit:fit}}/>;
   let visual:ReactNode;
   if(isVideo)visual=<StoryClip src={m.src} poster={m.poster||undefined} label={m.alt}/>;
   else if(crop&&crop>=100&&aspect&&aspect>0)visual=<div className={editorial.crop} style={{aspectRatio:aspect,"--crop-width":crop+"%","--crop-left":(number(r.crop_x)||0)+"%","--crop-top":(number(r.crop_y)||0)+"%"} as CSSProperties}>{image}</div>;
   else if(focus&&m.deck&&m.slide)visual=<button className={editorial.evidence} type="button" aria-label={"Enlarge "+m.slide.title} onClick={()=>ctx.open(m.deck!,{kind:"focus",ids:(focusKeys||[m.key]).filter(id=>m.deck!.slides.some(s=>s.id===id)),initial:m.key})}>{image}<span aria-hidden="true">↗</span></button>;
   else visual=image;
-  if(ctx.tone==="progression")return <figure className={progression.figure}><div className={progression.frame+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>{showCaption&&m.caption&&<figcaption>{m.caption}</figcaption>}</figure>;
-  if(!crop&&!focus&&(frameStyle||isVideo))visual=<div className={style.mediaFrame+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>;
+  if(ctx.tone==="progression")return <figure className={progression.figure}><div className={progression.frame+(original?" "+style.originalFrame:"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>{showCaption&&m.caption&&<figcaption>{m.caption}</figcaption>}</figure>;
+  if(!crop&&!focus&&(frameStyle||isVideo||original))visual=<div className={style.mediaFrame+(original?" "+style.originalFrame:"")+(fit==="contain"?" "+style.fitContain:"")} style={frameStyle}>{visual}</div>;
   if(showCaption&&m.caption)return <figure className={style.mediaFigure}>{visual}<figcaption>{m.caption}</figcaption></figure>;
   return visual;
 }
@@ -87,12 +88,13 @@ function MediaBlock({p,ctx,embedded=false}:{p:Fields;ctx:Context;embedded?:boole
     const video=/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(src);
     return <HeroPreview video={video?src:undefined} poster={video?poster||undefined:poster||src} blocked={ctx.blocked} label={alt}/>;
   }
-  if(!rows.length&&!heading&&!plain(p.body))return null;
+  const hasCopy=!!(heading||eyebrow||plain(p.body)||plain(p.after)||items(p.rows).length||(url(p.destination)&&field(p,"link_label")));
+  if(!rows.length&&!hasCopy)return null;
   const frames=(focus=false,showCaption=true)=>rows.map((r,i)=><MediaVisual key={i} r={r} ctx={ctx} focus={focus} focusKeys={rows.map(x=>field(x,"slide_key")).filter(Boolean)} showCaption={showCaption}/>);
   const copy=<>{eyebrow&&<p className={progression.eyebrow}>{eyebrow}</p>}{heading&&<h3>{heading}</h3>}<Rich value={p.body} className={ctx.tone==="progression"?progression.body:undefined}/><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after} className={ctx.tone==="progression"?progression.body:undefined}/><Action p={p} className={progression.textLink}/></>;
   if(layout==="Expandable gallery")return <details className={editorial.reveal}><summary>{heading||"View details"}<span aria-hidden="true"/></summary><Rich value={p.body}/><div className={rows.length>1?editorial.referenceGrid:style.singleEvidence}>{frames(true)}</div></details>;
   if(layout==="Evidence")return <figure className={style.evidenceFigure}>{frames(true,false)}{(heading||plain(p.body))&&<figcaption>{heading&&<h4>{heading}</h4>}<Rich value={p.body}/></figcaption>}</figure>;
-  if(layout==="Media left"||layout==="Media right"){
+  if((layout==="Media left"||layout==="Media right")&&hasCopy&&rows.length){
     const media=<div className={ctx.tone==="progression"?style.progressionMediaSide:style.mediaSide}>{frames(false,ctx.tone==="sidebar")}</div>;
     return <Spacing p={p}>{ctx.tone==="sidebar"&&p.spacing==="Subsection"&&heading&&<h3>{heading}</h3>}
       <div className={(ctx.tone==="sidebar"?editorial.split:progression.first)+(layout==="Media right"?" "+style.reverse:"")}>
@@ -103,7 +105,7 @@ function MediaBlock({p,ctx,embedded=false}:{p:Fields;ctx:Context;embedded?:boole
     const c=ctx.tone==="progression"?(layout==="Wide left"?progression.hardware:progression.applications):style.equalPair;
     return <Spacing p={p}>{heading&&<h3>{heading}</h3>}<Rich value={p.body}/><div className={c}>{frames()}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
   }
-  return <Spacing p={p}>{!embedded&&heading&&<h3>{heading}</h3>}{!embedded&&<Rich value={p.body}/>}<div className={style.fullMedia}>{frames()}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
+  return <Spacing p={p}>{heading&&<h3>{heading}</h3>}<Rich value={p.body}/><div className={style.fullMedia}>{frames()}</div><Rows rows={items(p.rows)} layout={field(p,"rows_style")}/><Rich value={p.after}/><Action p={p} className={progression.textLink}/></Spacing>;
 }
 function Insight({p}:{p:Fields}){
   if(p.layout==="Metric")return <div className={editorial.response}><div><strong>{field(p,"metric")}</strong><p>{field(p,"metric_label")}</p></div><Rich value={p.intro}/></div>;
@@ -113,7 +115,7 @@ function Insight({p}:{p:Fields}){
 function Block({s,ctx}:{s:SliceLike;ctx:Context}){
   const p=data(s);
   const usesSidebar=s.variation==="editorialInsight"||["Evidence","Expandable gallery"].includes(field(p,"layout"));
-  const node=s.variation==="editorialMedia"?<MediaBlock p={p} ctx={usesSidebar?{...ctx,tone:"sidebar"}:ctx}/>:<Insight p={p}/>;
+  const node=s.variation==="mediaGallery"?<Gallery p={p} blocked={ctx.blocked}/>:s.variation==="editorialMedia"?<MediaBlock p={p} ctx={usesSidebar?{...ctx,tone:"sidebar"}:ctx}/>:<Insight p={p}/>;
   return usesSidebar&&ctx.tone==="progression"?<div className={editorial.caseStudy+" "+style.block}>{node}</div>:node;
 }
 function Chapter({unit,ctx}:{unit:Unit;ctx:Context}){
@@ -121,12 +123,12 @@ function Chapter({unit,ctx}:{unit:Unit;ctx:Context}){
   const label=field(p,"eyebrow"), blocks=unit.blocks, noRule=p.divider===false?style.noRule:"";
   const body=<><Rich value={p.lead} className={layout==="Sidebar"?style.sidebarLead:progression.body}/><Rich value={p.body} className={layout==="Sidebar"?undefined:progression.body}/></>;
   const content=blocks.map((s,i)=><Block key={s.id||i} s={s} ctx={{...ctx,tone:layout==="Sidebar"?"sidebar":"progression"}}/>);
-  if(layout==="Sidebar")return <section id={id} className={editorial.chapter+" "+noRule}><TextHeading value={p.heading}/><div>{body}{content}</div></section>;
+  if(layout==="Sidebar"&&plain(p.heading))return <section id={id} className={editorial.chapter+" "+noRule}><TextHeading value={p.heading}/><div>{body}{content}</div></section>;
   const eyebrow=label&&<p className={progression.eyebrow}>{label}</p>, heading=<TextHeading value={p.heading}/>;
-  if(layout==="Media right"&&blocks[0]?.variation==="editorialMedia")return <section id={id} className={progression.inner+" "+progression.chapter+" "+noRule}>
+  if(layout==="Media right"&&(label||plain(p.heading)||plain(p.lead)||plain(p.body))&&blocks[0]?.variation==="editorialMedia")return <section id={id} className={progression.inner+" "+progression.chapter+" "+noRule}>
     <div className={progression.need}><div>{eyebrow}{heading}{body}</div><MediaBlock p={data(blocks[0])} embedded ctx={{...ctx,tone:"progression"}}/></div>{content.slice(1)}</section>;
   return <section id={id} className={progression.inner+" "+progression.chapter+" "+noRule+(layout==="Stacked"?" "+progression.more:"")}>{eyebrow}
-    {layout==="Split heading"?<div className={progression.headingRow}>{heading}<div>{body}</div></div>:<>{heading}{body}</>}{content}
+    {layout==="Split heading"&&plain(p.heading)&&(plain(p.lead)||plain(p.body))?<div className={progression.headingRow}>{heading}<div>{body}</div></div>:<>{heading}{body}</>}{content}
   </section>;
 }
 function Cta({p,id}:{p:Fields;id?:string}){
@@ -170,6 +172,7 @@ export default function EditorialStory({slices,regular={}}:{slices:readonly Slic
         case "editorialOverview":return <Overview p={p} id={u.id}/>;
         case "editorialChapter":return <Chapter unit={u} ctx={ctx}/>;
         case "editorialMedia":return p.layout==="Hero"?<MediaBlock p={p} ctx={ctx}/>:<section className={style.standalone}><MediaBlock p={p} ctx={ctx}/></section>;
+        case "mediaGallery":return <section className={style.standalone}><Gallery p={p} blocked={ctx.blocked}/></section>;
         case "editorialInsight":return <section className={style.standalone}><Insight p={p}/></section>;
         case "editorialCta":return <Cta p={p} id={u.id}/>;
         case "slidePresentation":return <PresentationTrigger deck={parseDeck(s,u.index)} open={ctx.open}/>;
@@ -185,7 +188,7 @@ export default function EditorialStory({slices,regular={}}:{slices:readonly Slic
       const tone=run.tone;
       const ctx:Context={tone,decks,open,blocked};
       return <div key={i} className={run.editorial?(tone==="sidebar"?editorial.caseStudy:progression.story)+" "+style.run:style.regularRun}>{run.units.map(u=><div className={style.unit} key={u.slice.id||u.index}>
-      {firstNav===u.index&&nav.length>0&&<nav className={editorial.nav} aria-label="Case study chapters"><div>{nav.map(n=><a href={"#"+n.id} key={n.id} aria-current={active===n.id?"location":undefined}>{field(data(n.slice),"nav_label")}</a>)}</div></nav>}
+      {firstNav===u.index&&nav.length>1&&<nav className={editorial.nav} aria-label="Case study chapters"><div>{nav.map(n=><a href={"#"+n.id} key={n.id} aria-current={active===n.id?"location":undefined}>{field(data(n.slice),"nav_label")}</a>)}</div></nav>}
       {run.editorial?render(u,ctx):regular[u.slice.id||String(u.index)]??null}
     </div>)}</div>;
     })}

@@ -1,1297 +1,1423 @@
 [
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "default",
-		"primary": {
-			"video": {
-				"key": "55b464ac-2c6d-4ac3-ae80-d102a785589e",
-				"__TYPE__": "LinkContent",
-				"value": {
-					"__TYPE__": "FileLink",
-					"id": "mock_Media_link",
-					"kind": "file",
-					"name": "mock_name",
-					"url": "https://source.unsplash.com/daily",
-					"size": "0"
-				}
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "singleImage",
-		"primary": {
-			"image": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-					"width": 6000,
-					"height": 4000
-				},
-				"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-				"width": 6000,
-				"height": 4000,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "folks",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "listImage",
-		"primary": {
-			"list_images": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "main",
-										"url": "https://images.unsplash.com/photo-1600861194802-a2b11076bc51",
-										"width": 2545,
-										"height": 2545
-									},
-									"url": "https://images.unsplash.com/photo-1600861194802-a2b11076bc51",
-									"width": 2545,
-									"height": 2545,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"alt": "high",
-									"credits": null,
-									"__TYPE__": "ImageContent",
-									"thumbnails": {}
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "detail",
-		"primary": {
-			"list_content": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"value": [
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"value": "music",
-									"type": "Text"
-								}
-							],
-							[
-								"description",
-								{
-									"__TYPE__": "StructuredTextContent",
-									"value": [
-										{
-											"type": "paragraph",
-											"content": {
-												"text": "Exercitation reprehenderit laborum non fugiat. Nulla pariatur cupidatat Lorem non mollit pariatur et amet irure cillum deserunt mollit ipsum culpa."
-											}
-										}
-									]
-								}
-							]
-						]
-					}
-				]
-			},
-			"big_title": {
-				"__TYPE__": "FieldContent",
-				"value": "president",
-				"type": "Text"
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "embedVideo",
-		"primary": {
-			"embed": {
-				"embed_url": "https://twitter.com/prismicio/status/1356293316158095361",
-				"author_name": "Prismic",
-				"author_url": "https://twitter.com/prismicio",
-				"html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">Gatsby is a popular choice for Prismic users and we work hard on delivering a CMS that plays to its strengths.<br><br>But, what makes <a href=\"https://twitter.com/GatsbyJS?ref_src=twsrc%5Etfw\">@GatsbyJS</a> so popular?<br><br>Here are some of <a href=\"https://twitter.com/mxstbr?ref_src=twsrc%5Etfw\">@mxstbr</a>&#39;s thoughts on Gatsby&#39;s success and how they&#39;re improving developer experience.<a href=\"https://t.co/ZjCPvsWWUD\">https://t.co/ZjCPvsWWUD</a> <a href=\"https://t.co/EQqzJpeNKl\">pic.twitter.com/EQqzJpeNKl</a></p>&mdash; Prismic (@prismicio) <a href=\"https://twitter.com/prismicio/status/1356293316158095361?ref_src=twsrc%5Etfw\">February 1, 2021</a></blockquote>\n<script async src=\"https://platform.twitter.com/widgets.js\" charset=\"utf-8\"></script>\n",
-				"type": "rich",
-				"cache_age": "3153600000",
-				"provider_name": "Twitter",
-				"provider_url": "http://www.twitter.com/",
-				"version": "1.0",
-				"all": {
-					"embed_url": "https://twitter.com/prismicio/status/1356293316158095361",
-					"author_name": "Prismic",
-					"author_url": "https://twitter.com/prismicio",
-					"html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">Gatsby is a popular choice for Prismic users and we work hard on delivering a CMS that plays to its strengths.<br><br>But, what makes <a href=\"https://twitter.com/GatsbyJS?ref_src=twsrc%5Etfw\">@GatsbyJS</a> so popular?<br><br>Here are some of <a href=\"https://twitter.com/mxstbr?ref_src=twsrc%5Etfw\">@mxstbr</a>&#39;s thoughts on Gatsby&#39;s success and how they&#39;re improving developer experience.<a href=\"https://t.co/ZjCPvsWWUD\">https://t.co/ZjCPvsWWUD</a> <a href=\"https://t.co/EQqzJpeNKl\">pic.twitter.com/EQqzJpeNKl</a></p>&mdash; Prismic (@prismicio) <a href=\"https://twitter.com/prismicio/status/1356293316158095361?ref_src=twsrc%5Etfw\">February 1, 2021</a></blockquote>\n<script async src=\"https://platform.twitter.com/widgets.js\" charset=\"utf-8\"></script>\n",
-					"width": 550,
-					"height": null,
-					"type": "rich",
-					"cache_age": "3153600000",
-					"provider_name": "Twitter",
-					"provider_url": "http://www.twitter.com/",
-					"version": "1.0"
-				},
-				"__TYPE__": "EmbedContent"
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "gridLayout",
-		"primary": {
-			"columns": {
-				"__TYPE__": "FieldContent",
-				"value": "36",
-				"type": "Number"
-			},
-			"list_image": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "main",
-										"url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
-										"width": 3500,
-										"height": 2338
-									},
-									"url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
-									"width": 3500,
-									"height": 2338,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"alt": "trail",
-									"credits": null,
-									"__TYPE__": "ImageContent",
-									"thumbnails": {}
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "videoGridLayout",
-		"primary": {
-			"columns": {
-				"__TYPE__": "FieldContent",
-				"value": "13",
-				"type": "Number"
-			},
-			"list_video": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"value": [
-							[
-								"media",
-								{
-									"key": "ded423b9-4ffa-47b2-9616-b7689dd36c8b",
-									"__TYPE__": "LinkContent",
-									"value": {
-										"__TYPE__": "FileLink",
-										"id": "mock_Media_link",
-										"kind": "file",
-										"name": "mock_name",
-										"url": "https://source.unsplash.com/daily",
-										"size": "0"
-									}
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "instagramBlock",
-		"primary": {
-			"link_blog_instagram": {
-				"key": "e0f0d186-d006-43f1-adfd-34178ed647c4",
-				"__TYPE__": "LinkContent",
-				"value": {
-					"__TYPE__": "ExternalLink",
-					"url": "https://slicemachine.dev"
-				}
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "split2Col",
-		"primary": {
-			"image": {
-				"origin": {
-					"id": "main",
-					"url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-					"width": 8640,
-					"height": 8640
-				},
-				"url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-				"width": 8640,
-				"height": 8640,
-				"edit": {
-					"zoom": 1,
-					"crop": {
-						"x": 0,
-						"y": 0
-					},
-					"background": "transparent"
-				},
-				"alt": "tell",
-				"credits": null,
-				"__TYPE__": "ImageContent",
-				"thumbnails": {}
-			},
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "dog",
-				"type": "Text"
-			},
-			"description": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Quis non cillum commodo eu do minim exercitation veniam. Irure ad in cillum."
-						}
-					}
-				]
-			},
-			"image_in_left_side": {
-				"__TYPE__": "BooleanContent",
-				"value": false
-			}
-		},
-		"items": [
-			{
-				"__TYPE__": "GroupItemContent",
-				"value": []
-			}
-		]
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "caseStudy",
-		"primary": {
-			"big_title": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Trai Đẹp Làm Đồ Họa"
-			},
-			"list_content": {
-				"__TYPE__": "GroupContentType",
-				"value": []
-			},
-			"list_images": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "83451819-95c6-4675-ae26-a907ae7ecd74",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY3Up5xUNkB1u-z",
-										"url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "02"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "14a208b4-f8d4-421d-b46b-cb812075ab3e",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4cJ5xUNkB1vAd",
-										"url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "21"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "5e77b82a-eaec-420b-ba5c-fda0e9c6dc72",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4c55xUNkB1vAf",
-										"url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "23"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "1454e6d5-a3a1-4e11-b5ba-97a23cb65fc0",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4d55xUNkB1vAi",
-										"url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "24"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "2df018a8-3501-4762-864f-0acab7fa24a6",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4eZ5xUNkB1vAj",
-										"url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "25"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "3bbf572b-57ed-4d12-9d41-22d909f065aa",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4mJ5xUNkB1vAv",
-										"url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "30"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "ff9b6f68-a0cc-4315-9cca-5ab9b16a77bc",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY6W55xUNkB1vCP",
-										"url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
-										"width": 4000,
-										"height": 2250
-									},
-									"width": 4000,
-									"height": 2250,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "31"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "67bba55a-133a-483c-89b5-d29af1726c24",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "aOY4pp5xUNkB1vA6",
-										"url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
-										"width": 1920,
-										"height": 1080
-									},
-									"width": 1920,
-									"height": 1080,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
-									"credits": null,
-									"alt": null,
-									"provider": "imgix",
-									"thumbnails": {},
-									"__TYPE__": "ImageContent"
-								}
-							],
-							[
-								"number",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "37"
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "fullProjectVideo",
-		"primary": {
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Watch the project."
-			},
-			"video_url": {
-				"key": "37f92660-a960-455c-9e01-41e1cff07473",
-				"__TYPE__": "LinkContent",
-				"value": {
-					"__TYPE__": "ExternalLink",
-					"url": "https://www.youtube.com/watch?v=CHsvPhdq6eY"
-				}
-			},
-			"aspect_ratio": {
-				"__TYPE__": "FieldContent",
-				"type": "Select",
-				"value": "16:9"
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "editorialOverview",
-		"primary": {
-			"layout": {
-				"__TYPE__": "FieldContent",
-				"type": "Select",
-				"value": "Full width"
-			},
-			"eyebrow": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Project overview"
-			},
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "From an idea to a solution."
-			},
-			"lead": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Introduce the project and its purpose.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			},
-			"body": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Give the reader the context they need before the details.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "editorialChapter",
-		"primary": {
-			"layout": {
-				"__TYPE__": "FieldContent",
-				"type": "Select",
-				"value": "Split heading"
-			},
-			"eyebrow": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "01 / Development"
-			},
-			"heading": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "A practical creative decision.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			},
-			"body": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Explain the challenge and how you addressed it.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			},
-			"anchor": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "development"
-			},
-			"nav_label": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Development"
-			},
-			"divider": {
-				"__TYPE__": "BooleanContent",
-				"value": true
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "editorialMedia",
-		"primary": {
-			"layout": {
-				"__TYPE__": "FieldContent",
-				"type": "Select",
-				"value": "Equal pair"
-			},
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Development and result"
-			},
-			"media": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "53623fb1-e1f9-4a72-9c46-1c58015e19c2",
-						"value": [
-							[
-								"media",
-								{
-									"__TYPE__": "LinkContent",
-									"value": {
-										"__TYPE__": "ImageLink",
-										"kind": "image",
-										"id": "mock_image",
-										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-										"name": "Sample",
-										"width": "6000",
-										"height": "4000",
-										"size": "1"
-									},
-									"key": "8009ac66-14f9-42c7-a728-ecf030a6d5ff"
-								}
-							],
-							[
-								"alt",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Sample image"
-								}
-							],
-							[
-								"caption",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Development"
-								}
-							],
-							[
-								"aspect_ratio",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Select",
-									"value": "16:9"
-								}
-							],
-							[
-								"fit",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Select",
-									"value": "Cover"
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "2179f07b-1f43-4e0a-b827-b2457d4e96d6",
-						"value": [
-							[
-								"media",
-								{
-									"__TYPE__": "LinkContent",
-									"value": {
-										"__TYPE__": "ImageLink",
-										"kind": "image",
-										"id": "mock_image",
-										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-										"name": "Sample",
-										"width": "6000",
-										"height": "4000",
-										"size": "1"
-									},
-									"key": "ab8e8655-908e-45a3-919e-91a5565e0057"
-								}
-							],
-							[
-								"alt",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Sample image"
-								}
-							],
-							[
-								"caption",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Result"
-								}
-							],
-							[
-								"aspect_ratio",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Select",
-									"value": "16:9"
-								}
-							],
-							[
-								"fit",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Select",
-									"value": "Contain"
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "editorialInsight",
-		"primary": {
-			"layout": {
-				"__TYPE__": "FieldContent",
-				"type": "Select",
-				"value": "Cards"
-			},
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "The decisions behind the work"
-			},
-			"intro": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Distill the important insights into a readable structure.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			},
-			"rows": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "09a1e48e-cf11-4ff1-8897-4e689ba6ab2f",
-						"value": [
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Context"
-								}
-							],
-							[
-								"description",
-								{
-									"__TYPE__": "StructuredTextContent",
-									"value": [
-										{
-											"type": "paragraph",
-											"content": {
-												"text": "What shaped the decision.",
-												"spans": []
-											},
-											"direction": "ltr"
-										}
-									]
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "744c85bc-894f-4432-a513-159843699f46",
-						"value": [
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Approach"
-								}
-							],
-							[
-								"description",
-								{
-									"__TYPE__": "StructuredTextContent",
-									"value": [
-										{
-											"type": "paragraph",
-											"content": {
-												"text": "How the team responded.",
-												"spans": []
-											},
-											"direction": "ltr"
-										}
-									]
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "476db8c7-ed71-4944-9cae-b031f2d16477",
-						"value": [
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Outcome"
-								}
-							],
-							[
-								"description",
-								{
-									"__TYPE__": "StructuredTextContent",
-									"value": [
-										{
-											"type": "paragraph",
-											"content": {
-												"text": "What changed as a result.",
-												"spans": []
-											},
-											"direction": "ltr"
-										}
-									]
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "editorialCta",
-		"primary": {
-			"eyebrow": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Explore further"
-			},
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "See the next step."
-			},
-			"body": {
-				"__TYPE__": "StructuredTextContent",
-				"value": [
-					{
-						"type": "paragraph",
-						"content": {
-							"text": "Link to a related project or product.",
-							"spans": []
-						},
-						"direction": "ltr"
-					}
-				]
-			},
-			"link_label": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Explore the project ↗"
-			},
-			"destination": {
-				"__TYPE__": "LinkContent",
-				"value": {
-					"__TYPE__": "ExternalLink",
-					"kind": "web",
-					"url": "https://example.com"
-				},
-				"key": "11d2c0ad-e037-42b7-8170-9a274edebde5"
-			},
-			"contrast": {
-				"__TYPE__": "BooleanContent",
-				"value": true
-			}
-		},
-		"items": []
-	},
-	{
-		"__TYPE__": "SharedSliceContent",
-		"variation": "slidePresentation",
-		"primary": {
-			"heading": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "View original presentation"
-			},
-			"title": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "Example case study"
-			},
-			"presentation_key": {
-				"__TYPE__": "FieldContent",
-				"type": "Text",
-				"value": "example"
-			},
-			"slides": {
-				"__TYPE__": "GroupContentType",
-				"value": [
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "56c71b32-884c-41b7-a38c-a2bafccba873",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "main",
-										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-										"width": 6000,
-										"height": 4000
-									},
-									"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-									"width": 6000,
-									"height": 4000,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"alt": "folks",
-									"credits": null,
-									"__TYPE__": "ImageContent",
-									"thumbnails": {}
-								}
-							],
-							[
-								"key",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "01"
-								}
-							],
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Concept"
-								}
-							],
-							[
-								"chapter",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Development"
-								}
-							],
-							[
-								"selected",
-								{
-									"__TYPE__": "BooleanContent",
-									"value": true
-								}
-							]
-						]
-					},
-					{
-						"__TYPE__": "GroupItemContent",
-						"key": "c780e334-9a9e-4357-a56a-65bd9e0f5fb0",
-						"value": [
-							[
-								"image",
-								{
-									"origin": {
-										"id": "main",
-										"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-										"width": 6000,
-										"height": 4000
-									},
-									"url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
-									"width": 6000,
-									"height": 4000,
-									"edit": {
-										"zoom": 1,
-										"crop": {
-											"x": 0,
-											"y": 0
-										},
-										"background": "transparent"
-									},
-									"alt": "folks",
-									"credits": null,
-									"__TYPE__": "ImageContent",
-									"thumbnails": {}
-								}
-							],
-							[
-								"key",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "02"
-								}
-							],
-							[
-								"title",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Additional detail"
-								}
-							],
-							[
-								"chapter",
-								{
-									"__TYPE__": "FieldContent",
-									"type": "Text",
-									"value": "Development"
-								}
-							],
-							[
-								"selected",
-								{
-									"__TYPE__": "BooleanContent",
-									"value": false
-								}
-							]
-						]
-					}
-				]
-			}
-		},
-		"items": []
-	}
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "video": {
+        "key": "55b464ac-2c6d-4ac3-ae80-d102a785589e",
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "FileLink",
+          "id": "mock_Media_link",
+          "kind": "file",
+          "name": "mock_name",
+          "url": "https://source.unsplash.com/daily",
+          "size": "0"
+        }
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "singleImage",
+    "primary": {
+      "image": {
+        "origin": {
+          "id": "main",
+          "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+          "width": 6000,
+          "height": 4000
+        },
+        "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+        "width": 6000,
+        "height": 4000,
+        "edit": {
+          "zoom": 1,
+          "crop": {
+            "x": 0,
+            "y": 0
+          },
+          "background": "transparent"
+        },
+        "alt": "folks",
+        "credits": null,
+        "__TYPE__": "ImageContent",
+        "thumbnails": {}
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "listImage",
+    "primary": {
+      "list_images": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "main",
+                    "url": "https://images.unsplash.com/photo-1600861194802-a2b11076bc51",
+                    "width": 2545,
+                    "height": 2545
+                  },
+                  "url": "https://images.unsplash.com/photo-1600861194802-a2b11076bc51",
+                  "width": 2545,
+                  "height": 2545,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "alt": "high",
+                  "credits": null,
+                  "__TYPE__": "ImageContent",
+                  "thumbnails": {}
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "detail",
+    "primary": {
+      "list_content": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "value": "music",
+                  "type": "Text"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "Exercitation reprehenderit laborum non fugiat. Nulla pariatur cupidatat Lorem non mollit pariatur et amet irure cillum deserunt mollit ipsum culpa."
+                      }
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "big_title": {
+        "__TYPE__": "FieldContent",
+        "value": "president",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "embedVideo",
+    "primary": {
+      "embed": {
+        "embed_url": "https://twitter.com/prismicio/status/1356293316158095361",
+        "author_name": "Prismic",
+        "author_url": "https://twitter.com/prismicio",
+        "html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">Gatsby is a popular choice for Prismic users and we work hard on delivering a CMS that plays to its strengths.<br><br>But, what makes <a href=\"https://twitter.com/GatsbyJS?ref_src=twsrc%5Etfw\">@GatsbyJS</a> so popular?<br><br>Here are some of <a href=\"https://twitter.com/mxstbr?ref_src=twsrc%5Etfw\">@mxstbr</a>&#39;s thoughts on Gatsby&#39;s success and how they&#39;re improving developer experience.<a href=\"https://t.co/ZjCPvsWWUD\">https://t.co/ZjCPvsWWUD</a> <a href=\"https://t.co/EQqzJpeNKl\">pic.twitter.com/EQqzJpeNKl</a></p>&mdash; Prismic (@prismicio) <a href=\"https://twitter.com/prismicio/status/1356293316158095361?ref_src=twsrc%5Etfw\">February 1, 2021</a></blockquote>\n<script async src=\"https://platform.twitter.com/widgets.js\" charset=\"utf-8\"></script>\n",
+        "type": "rich",
+        "cache_age": "3153600000",
+        "provider_name": "Twitter",
+        "provider_url": "http://www.twitter.com/",
+        "version": "1.0",
+        "all": {
+          "embed_url": "https://twitter.com/prismicio/status/1356293316158095361",
+          "author_name": "Prismic",
+          "author_url": "https://twitter.com/prismicio",
+          "html": "<blockquote class=\"twitter-tweet\"><p lang=\"en\" dir=\"ltr\">Gatsby is a popular choice for Prismic users and we work hard on delivering a CMS that plays to its strengths.<br><br>But, what makes <a href=\"https://twitter.com/GatsbyJS?ref_src=twsrc%5Etfw\">@GatsbyJS</a> so popular?<br><br>Here are some of <a href=\"https://twitter.com/mxstbr?ref_src=twsrc%5Etfw\">@mxstbr</a>&#39;s thoughts on Gatsby&#39;s success and how they&#39;re improving developer experience.<a href=\"https://t.co/ZjCPvsWWUD\">https://t.co/ZjCPvsWWUD</a> <a href=\"https://t.co/EQqzJpeNKl\">pic.twitter.com/EQqzJpeNKl</a></p>&mdash; Prismic (@prismicio) <a href=\"https://twitter.com/prismicio/status/1356293316158095361?ref_src=twsrc%5Etfw\">February 1, 2021</a></blockquote>\n<script async src=\"https://platform.twitter.com/widgets.js\" charset=\"utf-8\"></script>\n",
+          "width": 550,
+          "height": null,
+          "type": "rich",
+          "cache_age": "3153600000",
+          "provider_name": "Twitter",
+          "provider_url": "http://www.twitter.com/",
+          "version": "1.0"
+        },
+        "__TYPE__": "EmbedContent"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "gridLayout",
+    "primary": {
+      "columns": {
+        "__TYPE__": "FieldContent",
+        "value": "36",
+        "type": "Number"
+      },
+      "list_image": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "main",
+                    "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+                    "width": 3500,
+                    "height": 2338
+                  },
+                  "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+                  "width": 3500,
+                  "height": 2338,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "alt": "trail",
+                  "credits": null,
+                  "__TYPE__": "ImageContent",
+                  "thumbnails": {}
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "videoGridLayout",
+    "primary": {
+      "columns": {
+        "__TYPE__": "FieldContent",
+        "value": "13",
+        "type": "Number"
+      },
+      "list_video": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "value": [
+              [
+                "media",
+                {
+                  "key": "ded423b9-4ffa-47b2-9616-b7689dd36c8b",
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "FileLink",
+                    "id": "mock_Media_link",
+                    "kind": "file",
+                    "name": "mock_name",
+                    "url": "https://source.unsplash.com/daily",
+                    "size": "0"
+                  }
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "instagramBlock",
+    "primary": {
+      "link_blog_instagram": {
+        "key": "e0f0d186-d006-43f1-adfd-34178ed647c4",
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://slicemachine.dev"
+        }
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "split2Col",
+    "primary": {
+      "image": {
+        "origin": {
+          "id": "main",
+          "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
+          "width": 8640,
+          "height": 8640
+        },
+        "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
+        "width": 8640,
+        "height": 8640,
+        "edit": {
+          "zoom": 1,
+          "crop": {
+            "x": 0,
+            "y": 0
+          },
+          "background": "transparent"
+        },
+        "alt": "tell",
+        "credits": null,
+        "__TYPE__": "ImageContent",
+        "thumbnails": {}
+      },
+      "title": {
+        "__TYPE__": "FieldContent",
+        "value": "dog",
+        "type": "Text"
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Quis non cillum commodo eu do minim exercitation veniam. Irure ad in cillum."
+            }
+          }
+        ]
+      },
+      "image_in_left_side": {
+        "__TYPE__": "BooleanContent",
+        "value": false
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "caseStudy",
+    "primary": {
+      "big_title": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Trai Đẹp Làm Đồ Họa"
+      },
+      "list_content": {
+        "__TYPE__": "GroupContentType",
+        "value": []
+      },
+      "list_images": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "83451819-95c6-4675-ae26-a907ae7ecd74",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY3Up5xUNkB1u-z",
+                    "url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY3Up5xUNkB1u-z_TraiDepLamDoHoa-02.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "02"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "14a208b4-f8d4-421d-b46b-cb812075ab3e",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4cJ5xUNkB1vAd",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4cJ5xUNkB1vAd_TraiDepLamDoHoa-21.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "21"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "5e77b82a-eaec-420b-ba5c-fda0e9c6dc72",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4c55xUNkB1vAf",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4c55xUNkB1vAf_TraiDepLamDoHoa-23.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "23"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "1454e6d5-a3a1-4e11-b5ba-97a23cb65fc0",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4d55xUNkB1vAi",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4d55xUNkB1vAi_TraiDepLamDoHoa-24.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "24"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "2df018a8-3501-4762-864f-0acab7fa24a6",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4eZ5xUNkB1vAj",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4eZ5xUNkB1vAj_TraiDepLamDoHoa-25.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "25"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "3bbf572b-57ed-4d12-9d41-22d909f065aa",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4mJ5xUNkB1vAv",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4mJ5xUNkB1vAv_TraiDepLamDoHoa-30.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "30"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "ff9b6f68-a0cc-4315-9cca-5ab9b16a77bc",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY6W55xUNkB1vCP",
+                    "url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
+                    "width": 4000,
+                    "height": 2250
+                  },
+                  "width": 4000,
+                  "height": 2250,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY6W55xUNkB1vCP_TraiDepLamDoHoa-31.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "31"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "67bba55a-133a-483c-89b5-d29af1726c24",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "aOY4pp5xUNkB1vA6",
+                    "url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
+                    "width": 1920,
+                    "height": 1080
+                  },
+                  "width": 1920,
+                  "height": 1080,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "url": "https://images.prismic.io/vituralhwang/aOY4pp5xUNkB1vA6_TraiDepLamDoHoa-37.jpg?auto=format,compress",
+                  "credits": null,
+                  "alt": null,
+                  "provider": "imgix",
+                  "thumbnails": {},
+                  "__TYPE__": "ImageContent"
+                }
+              ],
+              [
+                "number",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "37"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "fullProjectVideo",
+    "primary": {
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Watch the project."
+      },
+      "video_url": {
+        "key": "37f92660-a960-455c-9e01-41e1cff07473",
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://www.youtube.com/watch?v=CHsvPhdq6eY"
+        }
+      },
+      "aspect_ratio": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "16:9"
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "editorialOverview",
+    "primary": {
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Full width"
+      },
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Project overview"
+      },
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "From an idea to a solution."
+      },
+      "lead": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Introduce the project and its purpose.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "body": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Give the reader the context they need before the details.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "editorialChapter",
+    "primary": {
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Split heading"
+      },
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "01 / Development"
+      },
+      "heading": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "A practical creative decision.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "body": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Explain the challenge and how you addressed it.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "anchor": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "development"
+      },
+      "nav_label": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Development"
+      },
+      "divider": {
+        "__TYPE__": "BooleanContent",
+        "value": true
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "editorialMedia",
+    "primary": {
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Equal pair"
+      },
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Development and result"
+      },
+      "media": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "53623fb1-e1f9-4a72-9c46-1c58015e19c2",
+            "value": [
+              [
+                "media",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "mock_image",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "name": "Sample",
+                    "width": "6000",
+                    "height": "4000",
+                    "size": "1"
+                  },
+                  "key": "8009ac66-14f9-42c7-a728-ecf030a6d5ff"
+                }
+              ],
+              [
+                "alt",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Sample image"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Development"
+                }
+              ],
+              [
+                "aspect_ratio",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Select",
+                  "value": "16:9"
+                }
+              ],
+              [
+                "fit",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Select",
+                  "value": "Cover"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "2179f07b-1f43-4e0a-b827-b2457d4e96d6",
+            "value": [
+              [
+                "media",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "mock_image",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "name": "Sample",
+                    "width": "6000",
+                    "height": "4000",
+                    "size": "1"
+                  },
+                  "key": "ab8e8655-908e-45a3-919e-91a5565e0057"
+                }
+              ],
+              [
+                "alt",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Sample image"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Result"
+                }
+              ],
+              [
+                "aspect_ratio",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Select",
+                  "value": "16:9"
+                }
+              ],
+              [
+                "fit",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Select",
+                  "value": "Contain"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "editorialInsight",
+    "primary": {
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Cards"
+      },
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "The decisions behind the work"
+      },
+      "intro": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Distill the important insights into a readable structure.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "rows": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "09a1e48e-cf11-4ff1-8897-4e689ba6ab2f",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Context"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "What shaped the decision.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "744c85bc-894f-4432-a513-159843699f46",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Approach"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "How the team responded.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "476db8c7-ed71-4944-9cae-b031f2d16477",
+            "value": [
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Outcome"
+                }
+              ],
+              [
+                "description",
+                {
+                  "__TYPE__": "StructuredTextContent",
+                  "value": [
+                    {
+                      "type": "paragraph",
+                      "content": {
+                        "text": "What changed as a result.",
+                        "spans": []
+                      },
+                      "direction": "ltr"
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "editorialCta",
+    "primary": {
+      "eyebrow": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Explore further"
+      },
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "See the next step."
+      },
+      "body": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Link to a related project or product.",
+              "spans": []
+            },
+            "direction": "ltr"
+          }
+        ]
+      },
+      "link_label": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Explore the project ↗"
+      },
+      "destination": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "kind": "web",
+          "url": "https://example.com"
+        },
+        "key": "11d2c0ad-e037-42b7-8170-9a274edebde5"
+      },
+      "contrast": {
+        "__TYPE__": "BooleanContent",
+        "value": true
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "slidePresentation",
+    "primary": {
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "View original presentation"
+      },
+      "title": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Example case study"
+      },
+      "presentation_key": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "example"
+      },
+      "slides": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "56c71b32-884c-41b7-a38c-a2bafccba873",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "main",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "width": 6000,
+                    "height": 4000
+                  },
+                  "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                  "width": 6000,
+                  "height": 4000,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "alt": "folks",
+                  "credits": null,
+                  "__TYPE__": "ImageContent",
+                  "thumbnails": {}
+                }
+              ],
+              [
+                "key",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "01"
+                }
+              ],
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Concept"
+                }
+              ],
+              [
+                "chapter",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Development"
+                }
+              ],
+              [
+                "selected",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": true
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "c780e334-9a9e-4357-a56a-65bd9e0f5fb0",
+            "value": [
+              [
+                "image",
+                {
+                  "origin": {
+                    "id": "main",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "width": 6000,
+                    "height": 4000
+                  },
+                  "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                  "width": 6000,
+                  "height": 4000,
+                  "edit": {
+                    "zoom": 1,
+                    "crop": {
+                      "x": 0,
+                      "y": 0
+                    },
+                    "background": "transparent"
+                  },
+                  "alt": "folks",
+                  "credits": null,
+                  "__TYPE__": "ImageContent",
+                  "thumbnails": {}
+                }
+              ],
+              [
+                "key",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "02"
+                }
+              ],
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Additional detail"
+                }
+              ],
+              [
+                "chapter",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Development"
+                }
+              ],
+              [
+                "selected",
+                {
+                  "__TYPE__": "BooleanContent",
+                  "value": false
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "items": []
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "mediaGallery",
+    "primary": {
+      "heading": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Visual exploration"
+      },
+      "media": {
+        "__TYPE__": "GroupContentType",
+        "value": [
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "fe980afe-e066-44d7-9a8e-55e9e61681a7",
+            "value": [
+              [
+                "media",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "mock_image",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "name": "Sample",
+                    "width": "6000",
+                    "height": "4000",
+                    "size": "1"
+                  },
+                  "key": "8009ac66-14f9-42c7-a728-ecf030a6d5ff"
+                }
+              ],
+              [
+                "alt",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Sample image"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Development"
+                }
+              ],
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Development"
+                }
+              ]
+            ]
+          },
+          {
+            "__TYPE__": "GroupItemContent",
+            "key": "ea71c3be-73bd-454c-a5c2-a9c04ab4e8c0",
+            "value": [
+              [
+                "media",
+                {
+                  "__TYPE__": "LinkContent",
+                  "value": {
+                    "__TYPE__": "ImageLink",
+                    "kind": "image",
+                    "id": "mock_image",
+                    "url": "https://images.unsplash.com/photo-1547394765-185e1e68f34e",
+                    "name": "Sample",
+                    "width": "6000",
+                    "height": "4000",
+                    "size": "1"
+                  },
+                  "key": "ab8e8655-908e-45a3-919e-91a5565e0057"
+                }
+              ],
+              [
+                "alt",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Sample image"
+                }
+              ],
+              [
+                "caption",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Result"
+                }
+              ],
+              [
+                "title",
+                {
+                  "__TYPE__": "FieldContent",
+                  "type": "Text",
+                  "value": "Final result"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "aspect_ratio": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "16:9"
+      },
+      "fit": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Contain"
+      },
+      "text_position": {
+        "__TYPE__": "FieldContent",
+        "type": "Select",
+        "value": "Below"
+      }
+    },
+    "items": []
+  }
 ]

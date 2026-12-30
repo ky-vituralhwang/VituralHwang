@@ -2663,7 +2663,7 @@ export type ProjectSliceSliceEditorialMedia = prismic.SharedSliceVariation<"edit
   eyebrow: prismic.KeyTextField;
   heading: prismic.KeyTextField;
   body: prismic.RichTextField;
-  media: prismic.GroupField<{ media: prismic.LinkToMediaField; poster: prismic.LinkField; alt: prismic.KeyTextField; caption: prismic.KeyTextField; slide_key: prismic.KeyTextField; crop_width: prismic.NumberField; crop_x: prismic.NumberField; crop_y: prismic.NumberField; crop_aspect: prismic.NumberField; aspect_ratio: prismic.SelectField<"Auto" | "16:9" | "9:16" | "21:9" | "1:1" | "4:5">; fit: prismic.SelectField<"Cover" | "Contain">; deck_key: prismic.KeyTextField; }>;
+  media: prismic.GroupField<{ media: prismic.LinkToMediaField; poster: prismic.LinkField; alt: prismic.KeyTextField; caption: prismic.KeyTextField; slide_key: prismic.KeyTextField; crop_width: prismic.NumberField; crop_x: prismic.NumberField; crop_y: prismic.NumberField; crop_aspect: prismic.NumberField; aspect_ratio: prismic.SelectField<"Auto" | "16:9" | "9:16" | "21:9" | "1:1" | "4:5" | "Original" | "Custom">; custom_ratio: prismic.NumberField; fit: prismic.SelectField<"Cover" | "Contain">; deck_key: prismic.KeyTextField; }>;
   rows_style: prismic.SelectField<"None" | "Quotes" | "Hooks">;
   rows: prismic.GroupField<{ label: prismic.KeyTextField; title: prismic.KeyTextField; description: prismic.RichTextField; quote: prismic.KeyTextField; translation: prismic.KeyTextField; }>;
   after: prismic.RichTextField;
@@ -2702,7 +2702,20 @@ export type ProjectSliceSliceSlidePresentation = prismic.SharedSliceVariation<"s
   presentation_key: prismic.KeyTextField;
 }, never>;
 
+export type ProjectSliceSliceMediaGallery = prismic.SharedSliceVariation<"mediaGallery", {
+  heading: prismic.KeyTextField;
+  description: prismic.RichTextField;
+  text_position: prismic.SelectField<"Below" | "Left" | "Right">;
+  aspect_ratio: prismic.SelectField<"Original" | "16:9" | "9:16" | "21:9" | "1:1" | "4:5" | "Custom">;
+  custom_ratio: prismic.NumberField;
+  fit: prismic.SelectField<"Contain" | "Cover">;
+  media: prismic.GroupField<{ media: prismic.LinkToMediaField; poster: prismic.LinkField; alt: prismic.KeyTextField; title: prismic.KeyTextField; caption: prismic.KeyTextField; description: prismic.RichTextField; }>;
+  link_label: prismic.KeyTextField;
+  destination: prismic.LinkField;
+}, never>;
+
 type ProjectSliceSliceVariation =
+  | ProjectSliceSliceMediaGallery
   | ProjectSliceSliceEditorialOverview
   | ProjectSliceSliceEditorialChapter
   | ProjectSliceSliceEditorialMedia
@@ -4069,6 +4082,7 @@ declare module "@prismicio/client" {
       ProjectSliceSliceEditorialOverview,
       ProjectSliceSliceEditorialChapter,
       ProjectSliceSliceEditorialMedia,
+      ProjectSliceSliceMediaGallery,
       ProjectSliceSliceEditorialInsight,
       ProjectSliceSliceEditorialCta,
       ProjectSliceSliceSlidePresentation,

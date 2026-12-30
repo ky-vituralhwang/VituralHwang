@@ -42,3 +42,8 @@ Phase 1 checks: TypeScript, Sass, standalone mock server rendering, mixed chapte
 - Schema sync is still required in Slice Machine before staging either document. The new variations are additive; keep the existing 22 variations.
 - TypeScript and offline rendering/migration checks pass. Actual desktop/mobile browser verification of the migrated pages, video playback and slide interactions is still pending. Do not interpret the thumbnail illustrations as browser screenshots.
 - Do not publish the migration until the compatible frontend and both release previews have been verified. Retain the legacy fallback for rollback.
+
+## Media Gallery
+Use Media Gallery after a chapter (or by itself). The group accepts any mix of image and video assets. Optional title, caption and description belong to the active item; choose Below, Left or Right for its copy. No copy means the media takes the full width. Original preserves the asset ratio, or choose a preset / Custom width divided by height. Contain is the default. Single media hides pagination and thumbnails. Fullscreen supports keyboard, swipe, original image inspection, zoom and muted video. Optional heading, introduction and destination link belong to the gallery as a whole.
+
+Editorial Media now also supports Original and Custom ratios; Auto retains its previous behavior. Chapter navigation is hidden when fewer than two labels are provided.

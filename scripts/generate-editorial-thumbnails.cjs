@@ -10,6 +10,7 @@ const line=(x,y,x2,y2,c='#444')=>`<path d="M${x} ${y}H${x2}" stroke="${c}"/>`;
 const lines=(x,y,ss,size=14,gap=21,col='#bdbdbd')=>ss.map((s,i)=>txt(x,y+i*gap,s,size,col)).join('');
 const box=(x,y,w,h)=>rect(x,y,w,h,'#242424','#444')+`<path d="M${x+12} ${y+h-12}L${x+w*.30} ${y+h*.42}L${x+w*.52} ${y+h*.65}L${x+w*.76} ${y+h*.22}L${x+w-12} ${y+h-12}Z" fill="#444"/><circle cx="${x+w*.23}" cy="${y+h*.27}" r="${Math.min(w,h)*.065}" fill="#858585"/>`;
 const cards={
+mediaGallery:txt(30,48,"Visual exploration",26)+box(30,70,660,228)+txt(602,91,"↗",19)+txt(552,322,"←   01 / 04   →",14)+[0,1,2,3].map((i)=>box(30+i*103,333,95,50)).join("")+rect(29,332,97,52,"none","#eee"),
 editorialOverview:txt(30,70,'PROJECT OVERVIEW',12,'#9e9e9e','letter-spacing="1"')+lines(30,132,['From an idea','to a solution.'],42,47,'#eee')+lines(30,249,['Introduce the project and its purpose.'],20,27,'#eee')+lines(30,306,['Give the reader the context they need','before the details.'],16,23)+line(30,365,690,365),
 editorialChapter:line(30,51,690,51,'#666')+txt(30,94,'01 / DEVELOPMENT',12,'#aaa','letter-spacing="1"')+lines(30,148,['A practical','creative decision.'],32,37,'#eee')+lines(385,148,['Explain the challenge and','how you addressed it.'],16,24)+box(30,231,400,125)+box(440,231,250,125)+txt(30,380,'Development',12,'#aaa')+txt(440,380,'Result',12,'#aaa'),
 editorialMedia:txt(30,64,'Development and result',27)+box(30,91,325,222)+box(365,91,325,222)+txt(30,338,'Development',14,'#aaa')+txt(365,338,'Result',14,'#aaa'),
@@ -22,5 +23,5 @@ for(const [variation,body] of Object.entries(cards)){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405">${rect(0,0,720,405,'#111')}${body}</svg>`;
  await sharp(Buffer.from(svg)).png({compressionLevel:9}).toFile(path.join(out,`screenshot-${variation}.png`));
 }
-console.log('Six synthetic Slice Machine thumbnails generated.');
+console.log('Synthetic Slice Machine thumbnails generated.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

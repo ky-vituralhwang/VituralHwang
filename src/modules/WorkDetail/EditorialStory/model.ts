@@ -1,10 +1,10 @@
 import { asText, type RichTextField } from "@prismicio/client";
 
-export const nativeVariations = ["editorialOverview", "editorialChapter", "editorialMedia", "editorialInsight", "editorialCta", "slidePresentation"] as const;
+export const nativeVariations = ["editorialOverview", "editorialChapter", "editorialMedia", "mediaGallery", "editorialInsight", "editorialCta", "slidePresentation"] as const;
 export type NativeVariation = typeof nativeVariations[number];
 export type SliceLike = {id?:string; slice_type?:string; variation?:string; primary:unknown};
 export const isNative = (s:SliceLike) => (!s.slice_type || s.slice_type==="project_slice") && nativeVariations.includes(s.variation as NativeVariation);
-export const isBlock = (s:SliceLike) => isNative(s) && (s.variation==="editorialMedia" || s.variation==="editorialInsight") && data(s).layout!=="Hero";
+export const isBlock = (s:SliceLike) => isNative(s) && (s.variation==="editorialMedia" || s.variation==="mediaGallery" || s.variation==="editorialInsight") && data(s).layout!=="Hero";
 export type Fields = Record<string,unknown>;
 export const data = (s:SliceLike):Fields => (s.primary || {}) as Fields;
 export const str = (v:unknown) => typeof v==="string" ? v.trim() : "";
