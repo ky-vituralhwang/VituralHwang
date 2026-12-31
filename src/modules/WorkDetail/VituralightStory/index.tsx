@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WorkImage from "../WorkImage";
 import { asText, type Content } from "@prismicio/client";
 import StoryClip from "./Clip";
 import approved from "./story.json";
@@ -41,7 +42,7 @@ function Media({src, caption, showCaption = true}: {src: string; caption: string
     <div className={styles.frame}>
       {video ? <StoryClip src={src} poster={poster} label={caption}/> :
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={src} alt={caption} loading="lazy" decoding="async"/>}
+        <WorkImage src={src} alt={caption} sizes="(min-width: 1864px) 1696px, 91vw"/>}
     </div>
     {showCaption && <figcaption>{caption}</figcaption>}
   </figure>;
