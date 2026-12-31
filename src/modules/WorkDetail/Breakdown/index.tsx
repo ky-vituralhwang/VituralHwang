@@ -107,7 +107,7 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
                   node.play().catch(() => {});
                 }
               }}/> :
-            <WorkImage fill eager={index!==0||active!==0} onReady={markReady} preview={previews[current.image!.url!]} sizes={mainSizes} containRatio={1.5}
+            <WorkImage fill eager onReady={markReady} preview={previews[current.image!.url!]} sizes={mainSizes} containRatio={1.5}
               width={current.image?.dimensions?.width} height={current.image?.dimensions?.height} src={current.image!.url!} alt={current.image?.alt || current.title || ""}/>}
         </div>
         {count > 1 && <div className={css.strip}>

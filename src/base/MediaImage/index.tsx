@@ -1,7 +1,7 @@
 "use client";
 
 import {getImageProps} from "next/image";
-import {useCallback,useEffect,useState,type CSSProperties,type RefObject} from "react";
+import {useCallback,useEffect,useRef,useState,type CSSProperties,type RefObject} from "react";
 import {canUseNextFallback,displaySizes,primarySource,type ImageSource,type MediaRequest} from "./policy";
 
 type Props = MediaRequest & {
@@ -10,6 +10,7 @@ type Props = MediaRequest & {
   style?: CSSProperties;
   cover?: boolean;
   eager?: boolean;
+  fetchPriority?: "high"|"low"|"auto";
   fill?: boolean;
   draggable?: boolean;
   fallbackLabel?: string;
@@ -87,11 +88,27 @@ export function useSlidePrefetch(
 export default function MediaImage(props:Props) {
   return <Asset key={props.src} {...props}/>;
 }
-function Asset({alt,className,style,cover,eager,fill,draggable,fallbackLabel,preview,onThumbnail,onReady,...request}:Props) {
+function Asset({alt,className,style,cover,eager,fetchPriority,fill,draggable,fallbackLabel,preview,onThumbnail,onReady,...request}:Props) {
   const {src,width,height,thumbnail}=request;
   const sources=imageSources(request);
   const [attempt,setAttempt]=useState(0);
   const [loaded,setLoaded]=useState(false);
+  const [near,setNear]=useState(false);
+  const image=useRef<HTMLImageElement|null>(null);
+  // Native lazy-loading can defer a visible image until after video and other
+  // requests. Explicitly activate approaching images without preloading the
+  // whole portfolio at page entry.
+  const active=Boolean(cover||eager||near);
+  useEffect(()=>{
+    const node=image.current;
+    if(active||!node||loaded||attempt>=sources.length)return;
+    if(typeof IntersectionObserver==="undefined"){setNear(true);return;}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){setNear(true);observer.disconnect();}
+    },{rootMargin:"480px"});
+    observer.observe(node);
+    return ()=>observer.disconnect();
+  },[active,loaded,attempt,sources.length]);
   const ready=useCallback((node:HTMLImageElement)=>{
     if(!node.naturalWidth)return;
     setLoaded(true);
@@ -103,10 +120,23 @@ function Asset({alt,className,style,cover,eager,fill,draggable,fallbackLabel,pre
     setLoaded(false);
   },[attempt]);
   const checkInitialLoad=useCallback((node:HTMLImageElement|null)=>{
+    image.current=node;
     if(!node?.complete || !node.currentSrc)return;
     if(node.naturalWidth)ready(node);
     else fail();
   },[ready,fail]);
+  // A stalled request often never fires onError. Start the deadline only
+  // once the asset is approaching the viewport or explicitly requested.
+  // Keep the final source alive on very slow connections.
+  useEffect(()=>{
+    if(!active||loaded||attempt>=sources.length-1)return;
+    const timer=setTimeout(()=>{
+      const node=image.current;
+      if(node?.complete&&node.naturalWidth){ready(node);return;}
+      fail();
+    },10000);
+    return ()=>clearTimeout(timer);
+  },[active,loaded,attempt,sources.length,ready,fail]);
   const layout:CSSProperties=fill?{position:"absolute",inset:0,width:"100%",height:"100%",...style}:{...style};
   if(attempt>=sources.length)return <span className={className} role={alt?"img":undefined}
     aria-label={alt?"Image unavailable: "+alt:undefined}
@@ -122,8 +152,8 @@ function Asset({alt,className,style,cover,eager,fill,draggable,fallbackLabel,pre
   // No JS preload of the same original and no duplicate placeholder request.
   // eslint-disable-next-line @next/next/no-img-element
   return <img key={attempt} className={className} alt={alt} width={width} height={height} draggable={draggable}
-    style={layout} loading={cover||eager?"eager":"lazy"}
-    fetchPriority={cover?"high":thumbnail?"low":"auto"} decoding="async"
+    style={layout} loading={active?"eager":"lazy"}
+    fetchPriority={fetchPriority??(cover?"high":thumbnail?"low":"auto")} decoding="async"
     sizes={source.sizes} srcSet={source.srcSet} src={source.src}
     onError={fail} onLoad={e=>ready(e.currentTarget)} ref={checkInitialLoad}/>;
 }

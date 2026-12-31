@@ -12,7 +12,7 @@ async function run(){
   mkdir("app");mkdir("src/base");mkdir("src/modules");
   for(const p of ["src/base/MediaImage","src/modules/WorkDetail","src/modules/PortfolioGrid","src/styles","package.json","tsconfig.json","prismicio-types.d.ts"])copy(p);
   fs.symlinkSync(path.join(root,"node_modules"),path.join(dir,"node_modules"),"junction");
-  write("next.config.js",'module.exports={images:{remotePatterns:[{protocol:"https",hostname:"images.prismic.io"}]},experimental:{cpus:2}}');
+  write("next.config.js",'module.exports={images:{qualities:[75,90],remotePatterns:[{protocol:"https",hostname:"images.prismic.io"}]},experimental:{cpus:2}}');
   write("app/layout.tsx",'export default function Layout({children}:{children:React.ReactNode}){return <html><body>{children}</body></html>}');
   write("app/page.tsx",`
 import {MediaGrid} from "../src/modules/PortfolioGrid";
@@ -20,9 +20,11 @@ import WorkImage from "../src/modules/WorkDetail/WorkImage";
 import Breakdown from "../src/modules/WorkDetail/Breakdown";
 import Gallery from "../src/modules/WorkDetail/EditorialStory/Gallery";
 import References from "../src/modules/WorkDetail/VisualReferences";
+import NextProject from "../src/modules/WorkDetail/NextProject";
 const url="https://images.prismic.io/vituralhwang/fixture.jpg?auto=format,compress";
 const steps=[0,1].map(i=>({title:"Slide "+i,image:{url:url+"&i="+i,dimensions:{width:2560,height:1061}}}));
-export default function Page(){return <><WorkImage cover src={url} alt="Hero" width={2560} height={1061} sizes="90vw"/><MediaGrid data={{media_1:{link_type:"Media",kind:"image",url} as any}}/><Breakdown data={{steps}}/><Gallery p={{media:steps.map(s=>({media:s.image})),aspect_ratio:"16:9"}}/><References data={{references:steps,columns:"2"} as any}/></>}
+const projects=["previous","current","next"].map(uid=>({project:{link_type:"Document",id:uid,type:"project",uid,url:"/work/"+uid,data:{title:uid,work_detail_image:{url:url+"&neighbor="+uid,dimensions:{width:2560,height:1061}}}}}));
+export default function Page(){return <><WorkImage cover src={url} alt="Hero" width={2560} height={1061} sizes="90vw"/><MediaGrid data={{media_1:{link_type:"Media",kind:"image",url} as any}}/><Breakdown data={{steps}}/><Gallery p={{media:steps.map(s=>({media:s.image})),aspect_ratio:"16:9"}}/><References data={{references:steps,columns:"2"} as any}/><div style={{height:"1800px"}}/><NextProject projects={projects as any} current="current"/></>}
 `);
   const p=await port();let logs="";
   const server=spawn(process.execPath,[require.resolve("next/dist/bin/next"),"dev","--hostname","127.0.0.1","--port",String(p)],{cwd:dir,env:{...process.env,NEXT_TELEMETRY_DISABLED:"1"},stdio:["ignore","pipe","pipe"],detached:process.platform!=="win32"});
@@ -37,8 +39,14 @@ export default function Page(){return <><WorkImage cover src={url} alt="Hero" wi
     assert.equal(response.status,200,"Server-component rendering failed");
     assert(html.includes("q=94")&&html.includes("q=90")&&html.includes("imageSrcSet"));
     assert(!html.includes("Attempted to call assetDimensions"));
-    assert((html.match(/<img /g)||[]).length>=9);
-    console.log("PASS: Next.js HTTP 200 with server MediaGrid plus cover, Breakdown, Gallery, Visual References");
+    assert((html.match(/<img /g)||[]).length>=11);
+    assert(html.includes("neighbor=previous")&&html.includes("neighbor=next"));
+    console.log("PASS: Next.js HTTP 200 with server MediaGrid plus cover, Breakdown, Gallery, Visual References, NextProject");
+    if(process.env.MEDIA_BROWSER_TEST==="1"){
+      const browser=spawn("python",[path.join(root,"scripts/test-media-browser.py"),"http://127.0.0.1:"+p+"/"],{stdio:"inherit"});
+      const result=await new Promise((resolve,reject)=>{browser.once("error",reject);browser.once("exit",resolve);});
+      assert.equal(result,0,"Browser regression failed");
+    }
   }catch(e){console.error(logs);throw e}
   finally{
     if(process.platform==="win32")spawnSync("taskkill",["/pid",String(server.pid),"/T","/F"],{stdio:"ignore"});
