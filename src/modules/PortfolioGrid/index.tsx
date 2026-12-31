@@ -1,5 +1,5 @@
 import { isFilled, type LinkToMediaField, type Content } from "@prismicio/client";
-import Image from "next/image";
+import WorkImage from "../WorkDetail/WorkImage";
 import css from "./style.module.scss";
 
 type Settings = { ratio?: string | null; custom_ratio?: number | null };
@@ -28,7 +28,7 @@ export function MediaGrid({data}: {data: MediaSettings}) {
     style={{gap: Math.max(0,data.gap || 0)}}>
     {files.map((file,i) => <div key={i} style={{aspectRatio: aspect(data)}}>
       {file.kind === "image" ?
-        <Image fill unoptimized src={file.url} alt={file.name || ""} style={{objectFit:data.fit === "Contain" ? "contain" : "cover"}}/> :
+        <WorkImage fill sizes={`(max-width: 740px) 100vw, ${Math.ceil(100/files.length)}vw`} src={file.url} alt={file.name || ""} style={{objectFit:data.fit === "Contain" ? "contain" : "cover"}}/> :
         <video muted autoPlay loop playsInline preload="metadata" src={file.url} style={{objectFit:data.fit === "Contain" ? "contain" : "cover"}}/>}
     </div>)}
   </div>;

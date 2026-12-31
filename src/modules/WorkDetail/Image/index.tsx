@@ -1,5 +1,5 @@
 
-import ImagePlaceholder from '@/base/Image';
+import WorkImage from '../WorkImage';
 import style from './style.module.scss'
 
 const WorkDetailSliceImageModule = ({ slice }: any) => {
@@ -10,11 +10,9 @@ const WorkDetailSliceImageModule = ({ slice }: any) => {
             data-slice-type={slice.slice_type}
             data-slice-variation={slice.variation}
         >
-            <ImagePlaceholder
-                src={image?.url}
-                alt={image?.alt}
-                dimensions={image?.dimensions}
-            />
+            {image?.url && <WorkImage src={image.url} alt={image.alt || ""}
+                width={image.dimensions?.width} height={image.dimensions?.height}
+                sizes="100vw" style={{display:"block",width:"100%",height:"auto"}}/>}
         </div>
     )
 }

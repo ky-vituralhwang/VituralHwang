@@ -1,4 +1,5 @@
 "use client";
+import WorkImage from "../WorkImage";
 
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent,type TouchEvent} from "react";
 import {PrismicRichText} from "@prismicio/react";
@@ -45,11 +46,11 @@ export default function Gallery({p,blocked=false}:{p:Fields;blocked?:boolean}){
     <div className={side?styles.gallerySplit+(p.text_position==="Left"?" "+styles.galleryTextLeft:""):undefined}>
       <div className={styles.galleryMedia}>
         <div className={styles.galleryFrame+(ratio?" "+styles.galleryFixed:"")} style={{aspectRatio:ratio,"--gallery-fit":fit} as CSSProperties} {...swipe}>
-          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<img key={m.src} src={m.src} alt={m.alt} loading="eager" decoding="async"/>}
+          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<WorkImage src={m.src} alt={m.alt} sizes={side ? "(max-width: 800px) 91vw, 61vw" : "(min-width: 1864px) 1696px, 91vw"}/>}
         </div>
         {count>1&&<div className={styles.galleryToolbar}>
           <div className={styles.galleryThumbs}>{media.map((item,i)=><button ref={i===index?thumb:undefined} key={i} type="button" aria-current={i===index?"true":undefined} aria-label={"View "+(item.title||item.alt)+" "+(i+1)} onClick={()=>setActive(i)}>
-            {item.poster||!item.video?<img src={item.poster||item.src} alt="" loading="lazy"/>:<VideoMark/>}
+            {item.poster||!item.video?<WorkImage thumbnail src={item.poster||item.src} alt="" sizes="(max-width: 800px) 66px, (min-width: 1547px) 116px, 7.5vw" fallbackLabel={String(i+1)}/>:<VideoMark/>}
             {item.video&&item.poster&&<span className={styles.galleryVideoBadge}><VideoMark/></span>}
           </button>)}</div>
           <div className={styles.galleryNav}>

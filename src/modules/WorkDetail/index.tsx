@@ -1,5 +1,5 @@
 import { asText, type Content, type RichTextField } from '@prismicio/client'
-import ImagePlaceholder from '@/base/Image'
+import WorkImage from './WorkImage'
 import style from './style.module.scss'
 
 function Meta({label, field}: {label: string; field: RichTextField}) {
@@ -43,7 +43,9 @@ export default function WorkdetailModule({data, showSectionNav = true}: {data: C
                 {watch ? '▶  Watch film' : live_url.text || 'Visit project'} ↗</a>}
         </div>
         <dl><Meta label="Role" field={role}/><Meta label="Scope of Work" field={responsibilities}/></dl>
-        {image?.url && <ImagePlaceholder src={image.url} alt={image.alt || title || ''}
-            dimensions={image.dimensions} optimized={false} className={style.cover}/>}
+        {image?.url && <WorkImage cover src={image.url} alt={image.alt || title || ''}
+            width={image.dimensions.width} height={image.dimensions.height}
+            sizes="(min-width: 1864px) 1696px, 91vw" className={style.cover}
+            style={{display:"block", height:"auto"}}/>}
     </section>
 }
