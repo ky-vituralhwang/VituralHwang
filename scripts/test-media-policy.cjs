@@ -72,3 +72,45 @@ assert(!render().props.style.backgroundImage);
 attempt=0;loaded=false;render().props.onLoad({currentTarget:{naturalWidth:2560,currentSrc:main.src}});
 assert.equal(render().props.style.backgroundImage,undefined);
 console.log('PASS: recovery, duplicate errors, no permanently enlarged thumbnail, preview clears after load');
+
+// Exercise the prefetch scheduling contract without live bandwidth or timers.
+{
+  const original={useState:React.useState,useEffect:React.useEffect,useCallback:React.useCallback,setTimeout:global.setTimeout,clearTimeout:global.clearTimeout};
+  const globals=['window','document','navigator','innerWidth','devicePixelRatio'];
+  const descriptors=Object.fromEntries(globals.map(k=>[k,Object.getOwnPropertyDescriptor(global,k)]));
+  const requests=[],scheduled=[];
+  class MockImage {set src(v){this.requested=v;requests.push(this)}}
+  function put(k,v){Object.defineProperty(global,k,{value:v,configurable:true,writable:true})}
+  put('window',{Image:MockImage});put('document',{visibilityState:'visible'});
+  put('navigator',{connection:{saveData:false,effectiveType:'4g'}});
+  put('innerWidth',1363);put('devicePixelRatio',1);
+  global.setTimeout=(fn,ms)=>{if(ms===180)scheduled.push(fn);return 1};
+  global.clearTimeout=()=>{};
+  const next={...image,src:src+'&step=next'};
+  function schedule(ready,near,nextRequest=next){
+    let i=0;const effects=[];
+    React.useState=()=>[i++===0?ready:near,()=>{}];
+    React.useEffect=fn=>effects.push(fn);
+    React.useCallback=fn=>fn;
+    Media.useSlidePrefetch({current:null},src,nextRequest);
+    effects[1]();
+    while(scheduled.length)scheduled.shift()();
+  }
+  try {
+    schedule('',true);schedule(src,false);assert.equal(requests.length,0);
+    navigator.connection.saveData=true;schedule(src,true);assert.equal(requests.length,0);
+    navigator.connection.saveData=false;navigator.connection.effectiveType='slow-2g';schedule(src,true);assert.equal(requests.length,0);
+    navigator.connection.effectiveType='4g';document.visibilityState='hidden';schedule(src,true);assert.equal(requests.length,0);
+    document.visibilityState='visible';schedule(src,true);
+    assert.equal(requests.length,1);assert.equal(requests[0].fetchPriority,'low');
+    assert.equal(requests[0].requested,primarySource(next).src);assert.equal(requests[0].srcset,primarySource(next).srcSet);assert.equal(requests[0].sizes,primarySource(next).sizes);
+    const other={...image,src:src+'&step=other'};
+    schedule(src,true,other);assert.equal(requests.length,1,'limit speculation to one inflight request');
+    requests[0].onload();schedule(src,true);assert.equal(requests.length,1,'deduplicate previously warmed candidates');
+    schedule(src,true,other);assert.equal(requests.length,2);requests[1].onerror();
+  } finally {
+    React.useState=original.useState;React.useEffect=original.useEffect;React.useCallback=original.useCallback;global.setTimeout=original.setTimeout;global.clearTimeout=original.clearTimeout;
+    for(const k of globals)descriptors[k]?Object.defineProperty(global,k,descriptors[k]):delete global[k];
+  }
+  console.log('PASS: prefetch readiness, visibility, data saver, low priority, exact candidate, bounded concurrency');
+}
