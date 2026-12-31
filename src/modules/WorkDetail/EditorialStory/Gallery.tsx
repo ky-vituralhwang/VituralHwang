@@ -1,5 +1,5 @@
 "use client";
-import WorkImage, {useThumbnails,useSlidePrefetch,assetDimensions} from "../WorkImage";
+import WorkImage, {useThumbnails} from "../WorkImage";
 
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent,type TouchEvent} from "react";
 import {PrismicRichText} from "@prismicio/react";
@@ -12,7 +12,7 @@ export {mediaRatio} from "./mediaLayout";
 const isVideo=(src:string)=>/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(src);
 export function galleryItems(p:Fields){return items(p.media).flatMap(row=>{
   const src=url(row.media);
-  return src?[{src,poster:url(row.poster),title:field(row,"title"),caption:field(row,"caption"),alt:field(row,"alt")||field(row,"title")||field(row,"caption")||"Project media",description:row.description,video:isVideo(src),dimensions:assetDimensions(row.media),posterDimensions:assetDimensions(row.poster),ratio:assetRatio(row.media)||assetRatio(row.poster)}]:[];
+  return src?[{src,poster:url(row.poster),title:field(row,"title"),caption:field(row,"caption"),alt:field(row,"alt")||field(row,"title")||field(row,"caption")||"Project media",description:row.description,video:isVideo(src),ratio:assetRatio(row.media)||assetRatio(row.poster)}]:[];
 });}
 function Copy({value}:{value:unknown}){return plain(value)?(typeof value==="string"?<p>{value}</p>:<PrismicRichText field={rich(value)}/>):null;}
 function Chevron({direction}:{direction:"left"|"right"}){
@@ -30,19 +30,12 @@ export default function Gallery({p,blocked=false}:{p:Fields;blocked?:boolean}){
     const item=thumb.current,parent=item?.parentElement;
     if(item&&parent){const a=item.getBoundingClientRect(),b=parent.getBoundingClientRect();if(a.left<b.left||a.right>b.right)parent.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
   },[index]);
+  if(!m)return null;
   // The frame ratio depends on the entire collection, not the selected item.
   const ratio=galleryRatio(p.aspect_ratio,p.custom_ratio,media.map(item=>item.ratio));
   const fit=p.fit==="Cover"?"cover":"contain";
   const hasCopy=media.some(item=>Boolean(item.title||item.caption||plain(item.description)));
   const side=hasCopy&&["Left","Right"].includes(field(p,"text_position"));
-  const frame=useRef<HTMLDivElement>(null);
-  const mainSizes=side ? "(max-width: 800px) 91vw, (min-width: 1864px) 1120px, 61vw" : "(min-width: 1864px) 1696px, 91vw";
-  const frameAspect=ratio?.includes("/")?Number(ratio.split("/")[0])/Number(ratio.split("/")[1]):Number(ratio);
-  const coverRatio=fit==="cover"&&frameAspect>0?frameAspect:undefined;
-  const containRatio=fit==="contain"&&frameAspect>0?frameAspect:undefined;
-  const next=count>1?media[(index+1)%count]:undefined;
-  const markReady=useSlidePrefetch(frame,m?.video?undefined:m?.src,next&&!next.video?{src:next.src,sizes:mainSizes,...next.dimensions,coverRatio,containRatio}:undefined);
-  if(!m)return null;
   const swipe={
     onTouchStart:(e:TouchEvent)=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]},
     onTouchCancel:()=>{touch.current=null},
@@ -53,12 +46,12 @@ export default function Gallery({p,blocked=false}:{p:Fields;blocked?:boolean}){
     {field(p,"heading")&&<h3>{field(p,"heading")}</h3>}<Copy value={p.description}/>
     <div className={side?styles.gallerySplit+(p.text_position==="Left"?" "+styles.galleryTextLeft:""):undefined}>
       <div className={styles.galleryMedia}>
-        <div ref={frame} className={styles.galleryFrame+(ratio?" "+styles.galleryFixed:"")} style={{aspectRatio:ratio,"--gallery-fit":fit} as CSSProperties} {...swipe}>
-          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<WorkImage eager={index!==0} onReady={markReady} preview={previews[m.src]} src={m.src} alt={m.alt} sizes={mainSizes} {...m.dimensions} coverRatio={coverRatio} containRatio={containRatio}/>}
+        <div className={styles.galleryFrame+(ratio?" "+styles.galleryFixed:"")} style={{aspectRatio:ratio,"--gallery-fit":fit} as CSSProperties} {...swipe}>
+          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<WorkImage preview={previews[m.src]} src={m.src} alt={m.alt} sizes={side ? "(max-width: 800px) 91vw, 61vw" : "(min-width: 1864px) 1696px, 91vw"}/>}
         </div>
         {count>1&&<div className={styles.galleryToolbar}>
           <div className={styles.galleryThumbs}>{media.map((item,i)=><button ref={i===index?thumb:undefined} key={i} type="button" aria-current={i===index?"true":undefined} aria-label={"View "+(item.title||item.alt)+" "+(i+1)} onClick={()=>setActive(i)}>
-            {item.poster||!item.video?<WorkImage thumbnail onThumbnail={remember} src={item.poster||item.src} alt="" {...(item.poster?item.posterDimensions:item.dimensions)} sizes="(max-width: 800px) 66px, (min-width: 1547px) 116px, 7.5vw" fallbackLabel={String(i+1)}/>:<VideoMark/>}
+            {item.poster||!item.video?<WorkImage thumbnail onThumbnail={remember} src={item.poster||item.src} alt="" sizes="(max-width: 800px) 66px, (min-width: 1547px) 116px, 7.5vw" fallbackLabel={String(i+1)}/>:<VideoMark/>}
             {item.video&&item.poster&&<span className={styles.galleryVideoBadge}><VideoMark/></span>}
           </button>)}</div>
           <div className={styles.galleryNav}>

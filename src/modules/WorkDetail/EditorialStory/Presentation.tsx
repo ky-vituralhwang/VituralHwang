@@ -1,5 +1,5 @@
 "use client";
-import WorkImage, {useSlidePrefetch} from "../WorkImage";
+import WorkImage from "../WorkImage";
 import {useEffect, useMemo, useRef, useState} from "react";
 import styles from "../CaseStudy/style.module.scss";
 export type Slide = {id:string;title:string;chapter:string;url:string;alt:string};
@@ -36,7 +36,7 @@ export function HeroPreview({video,poster,blocked,label = "Project preview"}:{vi
     }
   }, [video, blocked, failed]);
   return <div className={styles.hero}>
-    {video && !failed ? <video ref={ref} src={video} poster={poster} muted loop playsInline preload="metadata" aria-label={label + ", muted"} onError={()=>setFailed(true)}/> : poster && <WorkImage cover sizes="(min-width: 1864px) 1696px, 91vw" src={poster} alt={label}/>}
+    {video && !failed ? <video ref={ref} src={video} poster={poster} muted loop playsInline preload="metadata" aria-label={label + ", muted"} onError={()=>setFailed(true)}/> : poster && <img src={poster} alt={label}/>}
   </div>
 }
 
@@ -56,8 +56,6 @@ export function SlideViewer({slides,viewer,close,title}:{slides:Slide[];viewer:V
   },[deck]);
   useEffect(()=>{const item=thumbs.current?.children[index] as HTMLElement|undefined;if(item&&thumbs.current)thumbs.current.scrollLeft=Math.max(0,item.offsetLeft-thumbs.current.offsetLeft-thumbs.current.clientWidth/2+item.clientWidth/2)},[index]);
   const pinch=useRef({x:0,y:0});
-  const next=deck[index+1];
-  const markReady=useSlidePrefetch(stage,current?.url,next?{src:next.url,sizes:"100vw",original:true}:undefined);
   if(!current)return null;
   const zoomTo=(n:number)=>{clearWheel();setZoom(Math.min(4,Math.max(1,n)));if(n===1)stage.current?.scrollTo(0,0)};
   return <dialog className={styles.dialog} ref={dialog} aria-label="Slide viewer" data-lenis-prevent onCancel={e=>{e.preventDefault();close()}} onKeyDown={e=>{if(zoom!==1||e.target instanceof HTMLSelectElement)return;if(["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();move(index+(/Right|Down/.test(e.key)?1:-1))}}}>
@@ -69,7 +67,7 @@ export function SlideViewer({slides,viewer,close,title}:{slides:Slide[];viewer:V
         <div ref={stage} className={styles.stage} data-zoom={zoom>1}
           onTouchStart={e=>{pinch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{if(zoom>1)return;const dx=e.changedTouches[0].clientX-pinch.current.x,dy=e.changedTouches[0].clientY-pinch.current.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)move(index+(dx<0?1:-1))}}
           onPointerDown={e=>{if(zoom<=1||e.pointerType!=="mouse"||e.button!==0)return;drag.current={x:e.clientX,y:e.clientY,left:e.currentTarget.scrollLeft,top:e.currentTarget.scrollTop};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{const d=drag.current;if(d){e.currentTarget.scrollLeft=d.left+d.x-e.clientX;e.currentTarget.scrollTop=d.top+d.y-e.clientY}}} onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} onLostPointerCapture={()=>drag.current=null}>
-          <WorkImage original eager onReady={markReady} sizes="100vw" src={current.url} alt={current.alt} draggable={false} style={zoom>1?{width:fit*zoom}:undefined}/>
+          <img src={current.url} alt={current.alt} draggable={false} style={zoom>1?{width:fit*zoom}:undefined}/>
         </div>
         <div className={styles.controls} data-viewer-controls><button disabled={index===0} onClick={()=>move(index-1)}>‹ <span>Previous</span></button><div>{deck.length>1&&<span aria-live="polite">{String(index+1).padStart(2,"0")} / {deck.length}</span>}<div className={styles.zoom}><button disabled={zoom<=1} aria-label="Zoom out" onClick={()=>zoomTo(zoom-.5)}>−</button><button aria-label="Fit slide" onClick={()=>zoomTo(1)}>{zoom===1?"Fit":Math.round(zoom*100)+"%"}</button><button disabled={zoom>=4} aria-label="Zoom in" onClick={()=>zoomTo(zoom+.5)}>+</button></div></div><button disabled={index===deck.length-1} onClick={()=>move(index+1)}><span>Next</span> ›</button></div>
         {deck.length>1&&<div ref={thumbs} className={styles.thumbs} data-viewer-controls data-lenis-prevent>{deck.map((s,i)=><button key={s.id} onClick={()=>move(i)} aria-label={"Slide "+(i+1)+": "+s.title} aria-current={i===index?"page":undefined}><WorkImage thumbnail src={s.url} alt="" sizes="100px"/><span>{String(i+1).padStart(2,"0")}</span></button>)}</div>}

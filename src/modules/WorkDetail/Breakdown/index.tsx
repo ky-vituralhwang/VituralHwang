@@ -1,14 +1,14 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import WorkImage, {useThumbnails,useSlidePrefetch} from "../WorkImage";
+import WorkImage, {useThumbnails} from "../WorkImage";
 import css from "./style.module.scss";
 
 type Step = {
   chapterIndex?: number;
   chapter?: string | null;
   video?: { link_type: string; url?: string | null };
-  image?: { url?: string | null; alt?: string | null; dimensions?: {width: number; height?: number} | null };
+  image?: { url?: string | null; alt?: string | null; dimensions?: {width: number} | null };
   title?: string | null;
   description?: string | null;
   highlight?: string | null;
@@ -51,15 +51,9 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
   const start = useRef<[number, number] | null>(null);
   const id = useId();
   const {previews, remember} = useThumbnails();
+  if (!count) return null;
   const index = selected >= 0 && selected < count ? selected : 0;
   const current = steps[index];
-  const frame=useRef<HTMLDivElement>(null);
-  const mainSizes="(max-width: 960px) 91vw, (min-width: 1864px) 1052px, 57vw";
-  const next = index+1<count ? steps[index+1] : grouped ? chapters.get(names[(active+1)%names.length])?.[0] : undefined;
-  const nextImage=next?.image?.url && !next.video?.url ? {src:next.image.url,sizes:mainSizes,containRatio:1.5,width:next.image.dimensions?.width,height:next.image.dimensions?.height}:undefined;
-  const markReady=useSlidePrefetch(frame,current?.video?.url?undefined:current?.image?.url||undefined,nextImage);
-  if (!count) return null;
-  const thumbSizes = `(max-width: 960px) ${Math.ceil(91/count)}vw, (min-width: 1864px) ${Math.ceil(1052/count)}px, ${Math.ceil(57/count)}vw`;
   function move(delta: number) {
     const next = index + delta;
     if (next >= 0 && next < count) return select(next);
@@ -85,7 +79,7 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
     </div>}
     <div className={css.grid}>
       <div>
-        <div ref={frame} className={css.frame}
+        <div className={css.frame}
           onTouchStart={e => {
             const t = e.touches[0];
             start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
@@ -107,14 +101,14 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
                   node.play().catch(() => {});
                 }
               }}/> :
-            <WorkImage fill eager={index!==0||active!==0} onReady={markReady} preview={previews[current.image!.url!]} sizes={mainSizes} containRatio={1.5}
-              width={current.image?.dimensions?.width} height={current.image?.dimensions?.height} src={current.image!.url!} alt={current.image?.alt || current.title || ""}/>}
+            <WorkImage fill preview={previews[current.image!.url!]} sizes="(max-width: 960px) 91vw, (min-width: 1864px) 1052px, 57vw"
+              width={current.image?.dimensions?.width} src={current.image!.url!} alt={current.image?.alt || current.title || ""}/>}
         </div>
         {count > 1 && <div className={css.strip}>
           {steps.map((step,i) => <button type="button" key={i} aria-label={step.title || String(i+1)}
             aria-pressed={i === index} onClick={() => select(i)}>
             {step.image?.url && <WorkImage thumbnail onThumbnail={remember} fill src={step.image.url} alt="" width={step.image.dimensions?.width}
-              height={step.image.dimensions?.height} coverRatio={1.5} sizes={thumbSizes}
+              sizes={`(max-width: 960px) ${Math.ceil(91/count)}vw, (min-width: 1864px) ${Math.ceil(1052/count)}px, ${Math.ceil(57/count)}vw`}
               fallbackLabel={String(i+1).padStart(2,"0")}/>}
             {step.video?.url && <span aria-hidden="true">▶</span>}
           </button>)}
