@@ -69,36 +69,77 @@ function loadInstagram() {
   return instagramReady;
 }
 
-function InstagramPost({permalink, link, onUnavailable}: {permalink: string; link: string; onUnavailable: () => void}) {
+function InstagramPost({permalink, link}: {permalink: string; link: string}) {
   const root = useRef<HTMLDivElement>(null);
+  const [pending, setPending] = useState(true);
   const [failed, setFailed] = useState(false);
-  const unavailable = useRef(onUnavailable);
-  unavailable.current = onUnavailable;
   useEffect(() => {
     const host = root.current;
     if (!host) return;
-    let disposed = false;
+    let disposed = false, started = false;
+    let approach: IntersectionObserver | undefined;
+    let frames: MutationObserver | undefined;
+    let timeout: number | undefined;
+    setPending(true);
     setFailed(false);
-    const quote = document.createElement("blockquote");
-    quote.className = "instagram-media";
-    quote.setAttribute("data-instgrm-permalink", permalink);
-    quote.setAttribute("data-instgrm-version", "14");
-    const anchor = document.createElement("a");
-    anchor.href = link;
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-    anchor.textContent = "View original post on Instagram ↗";
-    quote.append(anchor);
-    host.replaceChildren(quote);
-    const fail = () => { if (!disposed) { setFailed(true); unavailable.current(); } };
-    const observer = new MutationObserver(() => { if (host.querySelector("iframe")) setFailed(false); });
-    observer.observe(host, { childList: true, subtree: true });
-    const timeout = window.setTimeout(() => { if (!host.querySelector("iframe")) fail(); }, 12000);
-    loadInstagram().then(() => { if (!disposed) (window as InstagramWindow).instgrm?.Embeds.process(); }).catch(fail);
-    return () => { disposed = true; window.clearTimeout(timeout); observer.disconnect(); host.replaceChildren(); };
+
+    const stopWaiting = () => {
+      if (timeout !== undefined) window.clearTimeout(timeout);
+    };
+    const fail = () => {
+      if (!disposed) { setPending(false); setFailed(true); }
+      stopWaiting();
+    };
+    const load = () => {
+      if (disposed || started) return;
+      started = true;
+      approach?.disconnect();
+      const quote = document.createElement("blockquote");
+      quote.className = "instagram-media";
+      quote.setAttribute("data-instgrm-permalink", permalink);
+      quote.setAttribute("data-instgrm-version", "14");
+      const anchor = document.createElement("a");
+      anchor.href = link;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      anchor.textContent = "View original post on Instagram ↗";
+      quote.append(anchor);
+      host.replaceChildren(quote);
+
+      frames = new MutationObserver(() => {
+        if (!disposed && host.querySelector("iframe")) {
+          setPending(false);
+          setFailed(false);
+          stopWaiting();
+        }
+      });
+      frames.observe(host, { childList: true, subtree: true });
+      timeout = window.setTimeout(() => { if (!host.querySelector("iframe")) fail(); }, 12000);
+      loadInstagram().then(() => {
+        if (!disposed) (window as InstagramWindow).instgrm?.Embeds.process();
+      }).catch(fail);
+    };
+
+    // Start before the post enters view, not on click. Keep the embed mounted
+    // after loading so scrolling away and back never reloads the post.
+    if ("IntersectionObserver" in window) {
+      approach = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) load();
+      }, { rootMargin: "700px 0px" });
+      approach.observe(host);
+    } else {
+      load();
+    }
+    return () => {
+      disposed = true;
+      approach?.disconnect();
+      frames?.disconnect();
+      stopWaiting();
+      host.replaceChildren();
+    };
   }, [permalink, link]);
-  return <div className={styles.instagram}>
-    <div ref={root}/>
+  return <div className={styles.instagram} data-pending={pending}>
+    <div ref={root} aria-busy={pending}/>
     {failed && <p role="status">The embedded post is unavailable here. <a href={link} target="_blank" rel="noopener noreferrer">Open in Instagram ↗</a></p>}
   </div>;
 }
@@ -218,7 +259,7 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
   const active=(value:boolean)=>callback.current?.(value);
   useEffect(()=>{setSelected(undefined);setOpened(false);setFailed(false);active(false);return ()=>active(false)},[videoUrl,threadsUrl]);
   if (!source) return null;
-  const select=(kind:string)=>{if(kind===source.kind)return;setSelected(kind);setOpened(isSocial(kind));setFailed(false);active(isSocial(kind))};
+  const select=(kind:string)=>{if(kind===source.kind)return;setSelected(kind);setOpened(kind==="threads");setFailed(false);active(kind==="threads")};
   const open=()=>{setOpened(true);setFailed(false);active(true)};
   const close=()=>{setOpened(false);setFailed(false);active(false)};
   const playbackError=()=>{setFailed(true);active(false)};
@@ -233,7 +274,7 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
       {source.kind==="threads"
         ? opened ? <ThreadsPost permalink={source.permalink} link={source.url} onUnavailable={()=>active(false)}/> : <button className={styles.openThreads} type="button" onClick={open}>Load Threads post</button>
         : source.kind==="instagram"
-          ? opened ? <InstagramPost permalink={source.permalink} link={source.url} onUnavailable={()=>active(false)}/> : <button className={styles.openThreads} type="button" onClick={open}>Load Instagram post</button>
+          ? <InstagramPost key={source.permalink} permalink={source.permalink} link={source.url}/>
         : <div className={styles.frame} style={frameStyle}>
             {opened
               ? source.kind==="direct"
@@ -247,7 +288,7 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
       {failed&&<p className={styles.error} role="status">This video could not be played here. Use the link below to watch it.</p>}
       <div className={styles.links}>
         <a href={source.url} target="_blank" rel="noopener noreferrer">{isSocial(source.kind)?"Open original post":source.kind==="direct"?"Open video":"Open on "+labels[source.kind]} ↗</a>
-        {opened&&<button type="button" onClick={close}>{isSocial(source.kind)?"Close post":"Close video"} ×</button>}
+        {opened&&source.kind!=="instagram"&&<button type="button" onClick={close}>{isSocial(source.kind)?"Close post":"Close video"} ×</button>}
       </div>
     </div>
   </div>;
