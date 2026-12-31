@@ -1,4 +1,5 @@
 "use client";
+import WorkImage from "../WorkImage";
 import Link from "next/link";
 import { PrismicRichText } from "@prismicio/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -54,7 +55,8 @@ function MediaVisual({r,ctx,focus=false,focusKeys,showCaption=true}:{r:Fields;ct
   const isVideo=/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(m.src);
   const fit=r.fit==="Contain"||(!r.fit&&focus)?"contain":"cover";
   const aspectValue=field(r,"aspect_ratio");const ratio=mediaRatio(aspectValue,r.custom_ratio);const original=aspectValue==="Original";const intrinsic=original?assetRatio(r.media)||assetRatio(r.poster):undefined;const frameStyle=ratio?{aspectRatio:ratio,height:"auto"}:intrinsic?{aspectRatio:String(intrinsic),height:"auto"}:undefined;
-  const image=<img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{objectFit:fit}}/>;
+  const image=crop ? <img src={m.src} alt={m.alt} loading="lazy" decoding="async" style={{objectFit:fit}}/>
+    : <WorkImage src={m.src} alt={m.alt} sizes="auto, (min-width: 1864px) 1696px, 91vw" style={{objectFit:fit}}/>;
   let visual:ReactNode;
   if(isVideo)visual=<StoryClip src={m.src} poster={m.poster||undefined} label={m.alt}/>;
   else if(crop&&crop>=100&&aspect&&aspect>0)visual=<div className={editorial.crop} style={{aspectRatio:aspect,"--crop-width":crop+"%","--crop-left":(number(r.crop_x)||0)+"%","--crop-top":(number(r.crop_y)||0)+"%"} as CSSProperties}>{image}</div>;

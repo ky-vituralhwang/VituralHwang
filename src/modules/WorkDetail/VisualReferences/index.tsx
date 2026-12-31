@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import WorkImage from "../WorkImage";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@prismicio/client";
 import css from "./style.module.scss";
@@ -26,14 +27,17 @@ export default function VisualReferences({ data }: { data: Data }) {
     setActive(i => i === null ? null : (i + delta + rows.length) % rows.length);
   }
   if (!rows.length) return null;
+  const columns = rows.length === 1 ? 1 : data.columns === "2" ? 2 : 3;
   const current = active !== null ? rows[active] : undefined;
   return <section className={css.root} aria-label="Visual References" data-slice-type="project_slice" data-slice-variation="visualReferences">
     <h3>Visual References</h3>
-    <div className={css.grid} data-columns={rows.length === 1 ? 1 : data.columns === "2" ? 2 : 3}>
+    <div className={css.grid} data-columns={columns}>
       {rows.map((row, i) => <figure key={i}>
         <button type="button" className={css.imageButton} aria-label={`Enlarge ${row.title || row.image.alt || `reference ${i+1}`}`}
           onClick={e => { trigger.current = e.currentTarget; setActive(i); }}>
-          <Image src={row.image.url!} width={row.image.dimensions?.width || 1200} height={row.image.dimensions?.height || 675} alt={row.image.alt || row.title || ""} unoptimized />
+          <WorkImage src={row.image.url!} width={row.image.dimensions?.width} height={row.image.dimensions?.height}
+            sizes={`(max-width: 740px) 91vw, (min-width: 1864px) ${Math.ceil(1696/columns)}px, ${Math.ceil(91/columns)}vw`}
+            alt={row.image.alt || row.title || ""} />
         </button>
         <figcaption><span className={css.number}>{String(i + 1).padStart(2, "0")}</span><div>
           {row.title && <strong>{row.title}</strong>}{row.caption && <p>{row.caption}</p>}

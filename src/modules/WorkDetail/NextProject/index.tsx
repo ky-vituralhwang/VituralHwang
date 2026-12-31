@@ -1,4 +1,4 @@
-import Image from "next/image";
+import WorkImage from "../WorkImage";
 import Link from "next/link";
 import { isFilled } from "@prismicio/client";
 import type { Content } from "@prismicio/client";
@@ -29,7 +29,7 @@ export default function NextProjectModule({projects, current}: Props) {
       {cards.map(item => (
         <Link href={item.href} key={item.id}>
           <figure>
-            {item.image && <Image unoptimized fill src={item.image} alt="" />}
+            {item.image && <WorkImage fill sizes={cards.length === 1 ? "100vw" : "50vw"} src={item.image} alt="" />}
             <strong>{item.title}</strong>
           </figure>
           <span className={s.direction}>{item === next ? "Next ›" : "‹ Previous"}</span>

@@ -1,4 +1,5 @@
 "use client";
+import WorkImage from "../WorkImage";
 import {useEffect, useMemo, useRef, useState} from "react";
 import styles from "../CaseStudy/style.module.scss";
 export type Slide = {id:string;title:string;chapter:string;url:string;alt:string};
@@ -69,7 +70,7 @@ export function SlideViewer({slides,viewer,close,title}:{slides:Slide[];viewer:V
           <img src={current.url} alt={current.alt} draggable={false} style={zoom>1?{width:fit*zoom}:undefined}/>
         </div>
         <div className={styles.controls} data-viewer-controls><button disabled={index===0} onClick={()=>move(index-1)}>‹ <span>Previous</span></button><div>{deck.length>1&&<span aria-live="polite">{String(index+1).padStart(2,"0")} / {deck.length}</span>}<div className={styles.zoom}><button disabled={zoom<=1} aria-label="Zoom out" onClick={()=>zoomTo(zoom-.5)}>−</button><button aria-label="Fit slide" onClick={()=>zoomTo(1)}>{zoom===1?"Fit":Math.round(zoom*100)+"%"}</button><button disabled={zoom>=4} aria-label="Zoom in" onClick={()=>zoomTo(zoom+.5)}>+</button></div></div><button disabled={index===deck.length-1} onClick={()=>move(index+1)}><span>Next</span> ›</button></div>
-        {deck.length>1&&<div ref={thumbs} className={styles.thumbs} data-viewer-controls data-lenis-prevent>{deck.map((s,i)=><button key={s.id} onClick={()=>move(i)} aria-label={"Slide "+(i+1)+": "+s.title} aria-current={i===index?"page":undefined}><img src={s.url} alt="" loading="lazy"/><span>{String(i+1).padStart(2,"0")}</span></button>)}</div>}
+        {deck.length>1&&<div ref={thumbs} className={styles.thumbs} data-viewer-controls data-lenis-prevent>{deck.map((s,i)=><button key={s.id} onClick={()=>move(i)} aria-label={"Slide "+(i+1)+": "+s.title} aria-current={i===index?"page":undefined}><WorkImage thumbnail src={s.url} alt="" sizes="100px"/><span>{String(i+1).padStart(2,"0")}</span></button>)}</div>}
       </div>
     </div>
   </dialog>
