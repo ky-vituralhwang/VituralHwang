@@ -53,6 +53,56 @@ function ThreadsPost({ permalink, link, onUnavailable }: { permalink: string; li
 }
 
 
+type InstagramWindow = Window & { instgrm?: { Embeds: { process: () => void } } };
+let instagramReady: Promise<void> | undefined;
+function loadInstagram() {
+  const w = window as InstagramWindow;
+  if (w.instgrm?.Embeds) return Promise.resolve();
+  if (!instagramReady) instagramReady = new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = () => w.instgrm?.Embeds ? resolve() : reject(new Error("Instagram embed unavailable"));
+    script.onerror = () => { script.remove(); reject(new Error("Instagram embed unavailable")); };
+    document.head.append(script);
+  }).catch(error => { instagramReady = undefined; throw error; });
+  return instagramReady;
+}
+
+function InstagramPost({permalink, link, onUnavailable}: {permalink: string; link: string; onUnavailable: () => void}) {
+  const root = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const unavailable = useRef(onUnavailable);
+  unavailable.current = onUnavailable;
+  useEffect(() => {
+    const host = root.current;
+    if (!host) return;
+    let disposed = false;
+    setFailed(false);
+    const quote = document.createElement("blockquote");
+    quote.className = "instagram-media";
+    quote.setAttribute("data-instgrm-permalink", permalink);
+    quote.setAttribute("data-instgrm-version", "14");
+    const anchor = document.createElement("a");
+    anchor.href = link;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.textContent = "View original post on Instagram ↗";
+    quote.append(anchor);
+    host.replaceChildren(quote);
+    const fail = () => { if (!disposed) { setFailed(true); unavailable.current(); } };
+    const observer = new MutationObserver(() => { if (host.querySelector("iframe")) setFailed(false); });
+    observer.observe(host, { childList: true, subtree: true });
+    const timeout = window.setTimeout(() => { if (!host.querySelector("iframe")) fail(); }, 12000);
+    loadInstagram().then(() => { if (!disposed) (window as InstagramWindow).instgrm?.Embeds.process(); }).catch(fail);
+    return () => { disposed = true; window.clearTimeout(timeout); observer.disconnect(); host.replaceChildren(); };
+  }, [permalink, link]);
+  return <div className={styles.instagram}>
+    <div ref={root}/>
+    {failed && <p role="status">The embedded post is unavailable here. <a href={link} target="_blank" rel="noopener noreferrer">Open in Instagram ↗</a></p>}
+  </div>;
+}
+
 type YouTubePlayer = { destroy: () => void };
 type YouTubeAPI = { Player: new (element: HTMLIFrameElement, options: {
   events: { onStateChange: (event: {data: number}) => void; onError: () => void }
@@ -154,7 +204,8 @@ type Props = {
   ratio?: string | null;
   onActiveChange?: (active: boolean) => void;
 };
-const labels={youtube:"YouTube",vimeo:"Vimeo",direct:"Video",threads:"Threads"};
+const labels={youtube:"YouTube",vimeo:"Vimeo",direct:"Video",threads:"Threads",instagram:"Instagram"};
+const isSocial=(kind:string)=>kind==="threads"||kind==="instagram";
 
 export default function FullProjectVideo({ title="Project video", videoUrl, threadsUrl, poster, ratio, onActiveChange }: Props) {
   const sources=videoSources(videoUrl,threadsUrl);
@@ -167,7 +218,7 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
   const active=(value:boolean)=>callback.current?.(value);
   useEffect(()=>{setSelected(undefined);setOpened(false);setFailed(false);active(false);return ()=>active(false)},[videoUrl,threadsUrl]);
   if (!source) return null;
-  const select=(kind:string)=>{if(kind===source.kind)return;setSelected(kind);setOpened(kind==="threads");setFailed(false);active(kind==="threads")};
+  const select=(kind:string)=>{if(kind===source.kind)return;setSelected(kind);setOpened(isSocial(kind));setFailed(false);active(isSocial(kind))};
   const open=()=>{setOpened(true);setFailed(false);active(true)};
   const close=()=>{setOpened(false);setFailed(false);active(false)};
   const playbackError=()=>{setFailed(true);active(false)};
@@ -178,9 +229,11 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
     {sources.length>1&&<div className={styles.sources} role="group" aria-label="Video source">
       {sources.map(s=><button key={s.kind} type="button" aria-pressed={source.kind===s.kind} onClick={()=>select(s.kind)}>{labels[s.kind]}</button>)}
     </div>}
-    <div className={source.kind==="threads"?styles.threadsWrap:styles.video} data-ratio={aspect} data-portrait={portrait} data-provider={source.kind}>
+    <div className={isSocial(source.kind)?styles.threadsWrap:styles.video} data-ratio={aspect} data-portrait={portrait} data-provider={source.kind}>
       {source.kind==="threads"
         ? opened ? <ThreadsPost permalink={source.permalink} link={source.url} onUnavailable={()=>active(false)}/> : <button className={styles.openThreads} type="button" onClick={open}>Load Threads post</button>
+        : source.kind==="instagram"
+          ? opened ? <InstagramPost permalink={source.permalink} link={source.url} onUnavailable={()=>active(false)}/> : <button className={styles.openThreads} type="button" onClick={open}>Load Instagram post</button>
         : <div className={styles.frame} style={frameStyle}>
             {opened
               ? source.kind==="direct"
@@ -193,8 +246,8 @@ export default function FullProjectVideo({ title="Project video", videoUrl, thre
           </div>}
       {failed&&<p className={styles.error} role="status">This video could not be played here. Use the link below to watch it.</p>}
       <div className={styles.links}>
-        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.kind==="threads"?"Open original post":source.kind==="direct"?"Open video":"Open on "+labels[source.kind]} ↗</a>
-        {opened&&<button type="button" onClick={close}>{source.kind==="threads"?"Close post":"Close video"} ×</button>}
+        <a href={source.url} target="_blank" rel="noopener noreferrer">{isSocial(source.kind)?"Open original post":source.kind==="direct"?"Open video":"Open on "+labels[source.kind]} ↗</a>
+        {opened&&<button type="button" onClick={close}>{isSocial(source.kind)?"Close post":"Close video"} ×</button>}
       </div>
     </div>
   </div>;
