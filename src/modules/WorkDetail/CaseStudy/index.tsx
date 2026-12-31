@@ -1,4 +1,5 @@
 "use client";
+import WorkImage from "../WorkImage";
 
 import { asText, type RichTextField } from "@prismicio/client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -89,8 +90,8 @@ export default function CaseStudy({slices,video,poster,credits}: {slices:readonl
     const onScroll=()=>{let current:string=sections[0][0];for(const [id] of sections){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.35)current=id}setActive(current)};
     window.addEventListener("scroll",onScroll,{passive:true});onScroll();return()=>window.removeEventListener("scroll",onScroll);
   },[]);
-  const evidence=(id:string,ids=[id])=>{const s=slide(id);return s&&<button className={styles.evidence} type="button" onClick={()=>reveal(id,ids)} aria-label={"Enlarge "+s.title}><img src={s.url} alt={s.alt} loading="lazy"/><span aria-hidden="true">↗</span></button>};
-  const crop=(id:string,variant:string)=>{const s=slide(id);return s&&<div className={styles.crop+" "+variant}><img src={s.url} alt={s.alt} loading="lazy"/></div>};
+  const evidence=(id:string,ids=[id])=>{const s=slide(id);return s&&<button className={styles.evidence} type="button" onClick={()=>reveal(id,ids)} aria-label={"Enlarge "+s.title}><WorkImage original src={s.url} alt={s.alt} sizes="(min-width: 1864px) 1696px, 91vw"/><span aria-hidden="true">↗</span></button>};
+  const crop=(id:string,variant:string)=>{const s=slide(id);return s&&<div className={styles.crop+" "+variant}><WorkImage original src={s.url} alt={s.alt} sizes="(min-width: 1864px) 1696px, 91vw"/></div>};
   return <div className={styles.caseStudy} data-slice-type="project_slice" data-slice-variation="caseStudy">
     {(video||poster)&&<HeroPreview video={video} poster={poster} blocked={fullVideoActive}/>}
     <section className={styles.chapter}><h2>Project Overview.</h2><div><p className={styles.lead}>{c["Overview headline"]}</p><div className={styles.body}><p>{c["Overview paragraph 1"]}</p><p>{c["Overview paragraph 2"]}</p></div><a className={styles.stat} href="#case-response"><strong>{c["Repost metric"]}</strong><span>{c["Repost metric label"]} ↓</span></a></div></section>
