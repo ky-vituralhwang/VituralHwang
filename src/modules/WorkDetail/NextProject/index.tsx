@@ -1,4 +1,5 @@
 import WorkImage from "../WorkImage";
+import {assetDimensions} from "../../../base/MediaImage/policy";
 import Link from "next/link";
 import { isFilled } from "@prismicio/client";
 import type { Content } from "@prismicio/client";
@@ -15,7 +16,7 @@ export default function NextProjectModule({projects, current}: Props) {
     const data = project.data;
     return [{
       id:project.id, href:project.url, title:data?.title || project.uid,
-      image:data?.work_detail_image?.url || data?.thumbnail?.url,
+      image:data?.work_detail_image?.url ? data.work_detail_image : data?.thumbnail,
     }];
   });
   const index = items.findIndex(item => item.id === current);
@@ -29,7 +30,7 @@ export default function NextProjectModule({projects, current}: Props) {
       {cards.map(item => (
         <Link href={item.href} key={item.id}>
           <figure>
-            {item.image && <WorkImage fill sizes={cards.length === 1 ? "100vw" : "50vw"} src={item.image} alt="" />}
+            {item.image?.url && <WorkImage fill {...assetDimensions(item.image)} sizes={cards.length === 1 ? "100vw" : "50vw"} src={item.image.url} alt="" fetchPriority="low" coverRatio={1.3} />}
             <strong>{item.title}</strong>
           </figure>
           <span className={s.direction}>{item === next ? "Next ›" : "‹ Previous"}</span>

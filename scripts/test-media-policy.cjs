@@ -45,10 +45,11 @@ assert.match(hero,/rel="preload" as="image"/);assert.match(hero,/imageSrcSet=/i)
 const steps=[0,1,2].map(i=>({title:'Step '+i,chapter:'Chapter',image:{url:src+'&test='+i,dimensions:{width:2560,height:1061}}}));
 const breakdown=ssr(React.createElement(Breakdown,{data:{steps}}));
 assert.equal((breakdown.match(/<img /g)||[]).length,4);
-assert.equal((breakdown.match(/srcSet=/gi)||[]).length,4);
+assert.equal((breakdown.match(/<img [^>]*srcSet=/gi)||[]).length,4);
 assert.equal((breakdown.match(/fetchPriority="low"/gi)||[]).length,3);
+assert.match(breakdown,/loading="eager"/);
 const gallery=ssr(React.createElement(Gallery,{p:{media:steps.map(s=>({media:s.image})),aspect_ratio:'16:9',fit:'Contain'}}));
-assert.equal((gallery.match(/<img /g)||[]).length,4);assert.equal((gallery.match(/srcSet=/gi)||[]).length,4);
+assert.equal((gallery.match(/<img /g)||[]).length,4);assert.equal((gallery.match(/<img [^>]*srcSet=/gi)||[]).length,4);
 assert.match(gallery,/aspect-ratio:16 \/ 9/);
 const references=ssr(React.createElement(References,{data:{references:steps,columns:'3'}}));
 assert.equal((references.match(/srcSet=/gi)||[]).length,3);
@@ -56,10 +57,10 @@ const grid=ssr(React.createElement(MediaGrid,{data:{media_1:{link_type:'Media',u
 assert.match(grid,/<video/);assert.match(grid,/autoPlay/i);
 console.log('PASS: SSR preload, Breakdown, Gallery, Visual References, mixed image/video grid');
 
-const previousState=React.useState, previousCallback=React.useCallback;
+const previousState=React.useState, previousCallback=React.useCallback, previousRef=React.useRef, previousEffect=React.useEffect;
 const element=Image({...image,alt:'Slide',preview:src+'&w=240'});
-let attempt=0,loaded=false;
-function render(){let i=0;React.useState=()=>i++===0?[attempt,fn=>attempt=fn(attempt)]:[loaded,fn=>loaded=fn];React.useCallback=fn=>fn;try{return element.type(element.props)}finally{React.useState=previousState;React.useCallback=previousCallback;}}
+let attempt=0,loaded=false,near=false;
+function render(){let i=0;React.useState=()=>{const n=i++;return n===0?[attempt,fn=>attempt=fn(attempt)]:n===1?[loaded,fn=>loaded=fn]:[near,fn=>near=fn(near)]};React.useCallback=fn=>fn;React.useRef=()=>({current:null});React.useEffect=()=>{};try{return element.type(element.props)}finally{React.useState=previousState;React.useCallback=previousCallback;React.useRef=previousRef;React.useEffect=previousEffect;}}
 const first=render();
 assert.match(first.props.style.backgroundImage,/w=240/);
 first.props.ref({complete:true,currentSrc:first.props.src,naturalWidth:0});first.props.onError();
@@ -113,4 +114,41 @@ console.log('PASS: recovery, duplicate errors, no permanently enlarged thumbnail
     for(const k of globals)descriptors[k]?Object.defineProperty(global,k,descriptors[k]):delete global[k];
   }
   console.log('PASS: prefetch readiness, visibility, data saver, low priority, exact candidate, bounded concurrency');
+}
+
+// Simulate a lazy image reaching the viewport, a request that never fires
+// load/error, a cached image completing at the deadline, and exhaustion.
+{
+  const original={useState:React.useState,useEffect:React.useEffect,useCallback:React.useCallback,useRef:React.useRef,setTimeout:global.setTimeout,clearTimeout:global.clearTimeout,observer:global.IntersectionObserver};
+  const element=Image({...image,alt:"Intermittent",thumbnail:true});
+  const state=[0,false,false],ref={current:null},timers=[];
+  let intersection,disconnects=0;
+  global.IntersectionObserver=class{constructor(cb,options){intersection=cb;assert.equal(options.rootMargin,"480px")} observe(node){assert.equal(node,ref.current)} disconnect(){disconnects++}};
+  global.setTimeout=(fn,ms)=>{assert.equal(ms,10000);timers.push(fn);return timers.length};
+  global.clearTimeout=()=>{};
+  function render(){
+    let i=0;const effects=[];
+    React.useState=()=>{const n=i++;return [state[n],v=>state[n]=typeof v==="function"?v(state[n]):v]};
+    React.useCallback=fn=>fn;React.useRef=()=>ref;React.useEffect=fn=>effects.push(fn);
+    const result=element.type(element.props);
+    if(result.type==="img")result.props.ref({complete:false,naturalWidth:0,currentSrc:result.props.src});
+    effects.forEach(fn=>fn());
+    return result;
+  }
+  try{
+    assert.equal(render().props.loading,"lazy");assert.equal(timers.length,0);
+    intersection([{isIntersecting:false}]);assert.equal(state[2],false);
+    intersection([{isIntersecting:true}]);assert.equal(state[2],true);assert.equal(disconnects,1);
+    assert.equal(render().props.loading,"eager");assert.equal(timers.length,1);
+    timers.shift()();assert.equal(state[0],1);
+    const retry=render();assert.equal(retry.props.src,src);
+    retry.props.ref({complete:true,naturalWidth:2560,currentSrc:src});
+    timers.shift()();assert.equal(state[0],1);assert.equal(state[1],true);
+    render();assert.equal(timers.length,0);
+    state[0]=2;state[1]=false;render();assert.equal(timers.length,0,"leave final source alive");
+    console.log("PASS: viewport promotion, hung request deadline, cached success at deadline, final source not abandoned");
+  }finally{
+    const {observer,setTimeout,clearTimeout,...hooks}=original;Object.assign(React,hooks);global.setTimeout=setTimeout;global.clearTimeout=clearTimeout;
+    if(observer)global.IntersectionObserver=observer;else delete global.IntersectionObserver;
+  }
 }
