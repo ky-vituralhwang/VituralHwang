@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import WorkImage from "../WorkImage";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@prismicio/client";
@@ -35,7 +34,7 @@ export default function VisualReferences({ data }: { data: Data }) {
       {rows.map((row, i) => <figure key={i}>
         <button type="button" className={css.imageButton} aria-label={`Enlarge ${row.title || row.image.alt || `reference ${i+1}`}`}
           onClick={e => { trigger.current = e.currentTarget; setActive(i); }}>
-          <WorkImage src={row.image.url!} width={row.image.dimensions?.width} height={row.image.dimensions?.height}
+          <WorkImage src={row.image.url!} width={row.image.dimensions?.width} height={row.image.dimensions?.height} coverRatio={16/9}
             sizes={`(max-width: 740px) 91vw, (min-width: 1864px) ${Math.ceil(1696/columns)}px, ${Math.ceil(91/columns)}vw`}
             alt={row.image.alt || row.title || ""} />
         </button>
@@ -51,7 +50,7 @@ export default function VisualReferences({ data }: { data: Data }) {
       }}>
       {current && <div className={css.viewer}>
         <button type="button" className={css.close} onClick={close} aria-label="Close viewer">×</button>
-        <Image src={current.image.url!} width={current.image.dimensions?.width || 1200} height={current.image.dimensions?.height || 675} alt={current.image.alt || current.title || ""} unoptimized />
+        <WorkImage original eager sizes="100vw" src={current.image.url!} width={current.image.dimensions?.width || 1200} height={current.image.dimensions?.height || 675} alt={current.image.alt || current.title || ""} />
         <div className={css.controls}>
           <button type="button" onClick={() => move(-1)} disabled={rows.length < 2} aria-label="Previous reference">←</button>
           <div aria-live="polite">{String(active! + 1).padStart(2, "0")} / {String(rows.length).padStart(2, "0")}{current.title && <> · {current.title}</>}{current.caption && <p>{current.caption}</p>}</div>
