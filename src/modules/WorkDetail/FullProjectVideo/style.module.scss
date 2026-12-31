@@ -84,6 +84,7 @@
   min-height: 100px;
   width: 100%;
   > div { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  &[data-pending="true"] > div { min-height: clamp(260px, 55vw, 420px); }
   blockquote, iframe { max-width: 100% !important; min-width: 0 !important; margin-inline: auto !important; }
   blockquote { margin: 0; padding: 25px 0; }
   iframe { color-scheme: dark; }
