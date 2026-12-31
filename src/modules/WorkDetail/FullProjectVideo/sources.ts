@@ -1,6 +1,6 @@
 export const aspectRatios = ["Auto", "16:9", "9:16", "4:5", "1:1", "2.39:1"] as const;
 export type VideoRatio = typeof aspectRatios[number];
-export type VideoKind = "youtube" | "vimeo" | "direct" | "threads";
+export type VideoKind = "youtube" | "vimeo" | "direct" | "threads" | "instagram";
 
 function urlFrom(value?: string) {
   try {
@@ -27,6 +27,15 @@ export function threadsSource(value?: string) {
   return path ? { kind: "threads" as const, url: u.href, permalink: "https://www.threads.com" + path[0] } : null;
 }
 
+export function instagramSource(value?: string) {
+  const u = urlFrom(value);
+  if (!u || !["instagram.com", "www.instagram.com", "m.instagram.com"].includes(u.hostname)) return null;
+  const path = u.pathname.match(/^\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)(?:\/embed(?:\/captioned)?)?\/?$/);
+  if (!path) return null;
+  const permalink = `https://www.instagram.com/${path[1]}/${path[2]}/`;
+  return {kind: "instagram" as const, url: permalink, permalink};
+}
+
 function vimeoSource(value?: string) {
   const u = urlFrom(value);
   if (!u || !["vimeo.com","www.vimeo.com","player.vimeo.com"].includes(u.hostname)) return null;
@@ -46,7 +55,7 @@ function directSource(value?: string) {
 }
 
 export function videoSources(videoUrl?: string, threadsUrl?: string) {
-  const main = youtubeSource(videoUrl) || vimeoSource(videoUrl) || directSource(videoUrl) || threadsSource(videoUrl);
+  const main = youtubeSource(videoUrl) || vimeoSource(videoUrl) || directSource(videoUrl) || threadsSource(videoUrl) || instagramSource(videoUrl);
   const thread = threadsSource(threadsUrl);
   return [...(main ? [main] : []), ...(thread && main?.kind !== "threads" ? [thread] : [])];
 }

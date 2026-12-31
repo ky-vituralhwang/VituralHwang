@@ -164,7 +164,12 @@ export default function EditorialStory({slices,regular={}}:{slices:readonly Slic
   const units=useMemo(()=>compose(slices),[slices]);
   const decks=useMemo(()=>slices.flatMap((s,i)=>isNative(s)&&s.variation==="slidePresentation"?[parseDeck(s,i)]:[]),[slices]);
   const nav=units.filter(u=>u.id&&field(data(u.slice),"nav_label"));
-  const [active,setActive]=useState(nav[0]?.id||""),[viewer,setViewer]=useState<{deck:Deck;viewer:Viewer}|null>(null),[blocked,setBlocked]=useState(false);
+  const [active,setActive]=useState(nav[0]?.id||""),[viewer,setViewer]=useState<{deck:Deck;viewer:Viewer}|null>(null),[activeMedia,setActiveMedia]=useState<Set<number>>(()=>new Set());
+  const blocked=activeMedia.size>0;
+  const updateMedia=(index:number,active:boolean)=>setActiveMedia(previous=>{
+    if(previous.has(index)===active)return previous;
+    const next=new Set(previous);if(active)next.add(index);else next.delete(index);return next;
+  });
   const firstNav=nav[0]?.index;
   const runs:{editorial:boolean;tone:Tone;units:Unit[]}[]=[];
   for(const unit of units){
@@ -199,7 +204,7 @@ export default function EditorialStory({slices,regular={}}:{slices:readonly Slic
       }
     }
     if(s.slice_type==="project_slice"&&s.variation==="fullProjectVideo"){
-      const m=videoConfig(p);const hero=units.find(x=>x.slice.variation==="editorialMedia"&&data(x.slice).layout==="Hero");const poster=hero?url(items(data(hero.slice).media)[0]?.poster):undefined;return videoSources(m.videoUrl,m.threadsUrl).length?<section className={editorial.chapter} id="watch-project"><h2>{m.heading}</h2><FullProjectVideo {...m} poster={m.poster||poster} title={m.heading} onActiveChange={setBlocked}/></section>:null;
+      const m=videoConfig(p);const hero=units.find(x=>x.slice.variation==="editorialMedia"&&data(x.slice).layout==="Hero");const poster=hero?url(items(data(hero.slice).media)[0]?.poster):undefined;return videoSources(m.videoUrl,m.threadsUrl).length?<section className={editorial.chapter} id={u.index===units.find(x=>x.slice.variation==="fullProjectVideo")?.index?"watch-project":`watch-project-${u.index}`}><h2>{m.heading}</h2><FullProjectVideo {...m} poster={m.poster||poster} title={m.heading} onActiveChange={active=>updateMedia(u.index,active)}/></section>:null;
     }
     return regular[s.id||String(u.index)]??null;
   };

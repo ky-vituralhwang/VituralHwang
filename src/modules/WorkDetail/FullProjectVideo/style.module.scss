@@ -79,3 +79,14 @@
 }
 
 .error { font-size: 13px !important; margin: 12px 0 0 !important; }
+
+.instagram {
+  min-height: 100px;
+  width: 100%;
+  > div { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  blockquote, iframe { max-width: 100% !important; min-width: 0 !important; margin-inline: auto !important; }
+  blockquote { margin: 0; padding: 25px 0; }
+  iframe { color-scheme: dark; }
+  a { text-decoration: underline; }
+  p { font-size: 13px; margin-top: 18px; }
+}
