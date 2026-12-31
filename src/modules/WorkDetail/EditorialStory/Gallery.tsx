@@ -1,5 +1,5 @@
 "use client";
-import WorkImage from "../WorkImage";
+import WorkImage, {useThumbnails} from "../WorkImage";
 
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent,type TouchEvent} from "react";
 import {PrismicRichText} from "@prismicio/react";
@@ -22,6 +22,7 @@ function VideoMark(){return <svg width="16" height="16" viewBox="0 0 16 16" fill
 
 export default function Gallery({p,blocked=false}:{p:Fields;blocked?:boolean}){
   const media=galleryItems(p),[active,setActive]=useState(0);
+  const {previews,remember}=useThumbnails();
   const thumb=useRef<HTMLButtonElement>(null),touch=useRef<[number,number]|null>(null);
   const count=media.length,index=Math.min(active,Math.max(0,count-1)),m=media[index];
   const change=(step:number)=>{if(count>1)setActive(current=>(Math.min(current,count-1)+step+count)%count)};
@@ -46,11 +47,11 @@ export default function Gallery({p,blocked=false}:{p:Fields;blocked?:boolean}){
     <div className={side?styles.gallerySplit+(p.text_position==="Left"?" "+styles.galleryTextLeft:""):undefined}>
       <div className={styles.galleryMedia}>
         <div className={styles.galleryFrame+(ratio?" "+styles.galleryFixed:"")} style={{aspectRatio:ratio,"--gallery-fit":fit} as CSSProperties} {...swipe}>
-          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<WorkImage src={m.src} alt={m.alt} sizes={side ? "(max-width: 800px) 91vw, 61vw" : "(min-width: 1864px) 1696px, 91vw"}/>}
+          {m.video?(blocked?<video src={m.src} poster={m.poster||undefined} muted playsInline preload="none" aria-label={m.alt}/>:<StoryClip key={m.src} src={m.src} poster={m.poster||undefined} label={m.alt}/>):<WorkImage preview={previews[m.src]} src={m.src} alt={m.alt} sizes={side ? "(max-width: 800px) 91vw, 61vw" : "(min-width: 1864px) 1696px, 91vw"}/>}
         </div>
         {count>1&&<div className={styles.galleryToolbar}>
           <div className={styles.galleryThumbs}>{media.map((item,i)=><button ref={i===index?thumb:undefined} key={i} type="button" aria-current={i===index?"true":undefined} aria-label={"View "+(item.title||item.alt)+" "+(i+1)} onClick={()=>setActive(i)}>
-            {item.poster||!item.video?<WorkImage thumbnail src={item.poster||item.src} alt="" sizes="(max-width: 800px) 66px, (min-width: 1547px) 116px, 7.5vw" fallbackLabel={String(i+1)}/>:<VideoMark/>}
+            {item.poster||!item.video?<WorkImage thumbnail onThumbnail={remember} src={item.poster||item.src} alt="" sizes="(max-width: 800px) 66px, (min-width: 1547px) 116px, 7.5vw" fallbackLabel={String(i+1)}/>:<VideoMark/>}
             {item.video&&item.poster&&<span className={styles.galleryVideoBadge}><VideoMark/></span>}
           </button>)}</div>
           <div className={styles.galleryNav}>

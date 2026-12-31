@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import WorkImage from "../WorkImage";
+import WorkImage, {useThumbnails} from "../WorkImage";
 import css from "./style.module.scss";
 
 type Step = {
@@ -50,6 +50,7 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
   const [selected, select] = useState(0);
   const start = useRef<[number, number] | null>(null);
   const id = useId();
+  const {previews, remember} = useThumbnails();
   if (!count) return null;
   const index = selected >= 0 && selected < count ? selected : 0;
   const current = steps[index];
@@ -100,13 +101,13 @@ export default function Breakdown({ data, anchor }: { data: BreakdownData; ancho
                   node.play().catch(() => {});
                 }
               }}/> :
-            <WorkImage fill sizes="(max-width: 960px) 91vw, (min-width: 1864px) 1052px, 57vw"
+            <WorkImage fill preview={previews[current.image!.url!]} sizes="(max-width: 960px) 91vw, (min-width: 1864px) 1052px, 57vw"
               width={current.image?.dimensions?.width} src={current.image!.url!} alt={current.image?.alt || current.title || ""}/>}
         </div>
         {count > 1 && <div className={css.strip}>
           {steps.map((step,i) => <button type="button" key={i} aria-label={step.title || String(i+1)}
             aria-pressed={i === index} onClick={() => select(i)}>
-            {step.image?.url && <WorkImage thumbnail fill src={step.image.url} alt="" width={step.image.dimensions?.width}
+            {step.image?.url && <WorkImage thumbnail onThumbnail={remember} fill src={step.image.url} alt="" width={step.image.dimensions?.width}
               sizes={`(max-width: 960px) ${Math.ceil(91/count)}vw, (min-width: 1864px) ${Math.ceil(1052/count)}px, ${Math.ceil(57/count)}vw`}
               fallbackLabel={String(i+1).padStart(2,"0")}/>}
             {step.video?.url && <span aria-hidden="true">▶</span>}
